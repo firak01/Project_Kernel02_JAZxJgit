@@ -8,7 +8,7 @@ import org.eclipse.jgit.api.MergeResult.MergeStatus;
 
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.IConstantZZZ;
-import basic.zBasic.ReflectCodeZZZ;
+import basic.zBasic.reflection.ReflectCodeZZZ;
 import use.jgit.util.JgitUtilZZZ;
 
 public class GitPostMergeAnalyse implements IConstantZZZ{
