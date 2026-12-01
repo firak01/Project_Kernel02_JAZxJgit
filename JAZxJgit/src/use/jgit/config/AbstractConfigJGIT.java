@@ -19,23 +19,23 @@ public abstract class AbstractConfigJGIT extends AbstractConfigZZZ implements IC
 		
 		//### aus IConfigZZZ
 		@Override
-		public String getProjectNameDefault() throws ExceptionZZZ {
+		public String getEclipseProjectNameDefault() throws ExceptionZZZ {
 			return IConfigJGIT.sPROJECT_NAME;
 		}
 		
 		@Override
-		public String getProjectName() throws ExceptionZZZ {
-			return this.getProjectNameDefault();
+		public String getRepoProjectName() throws ExceptionZZZ {
+			return this.getEclipseProjectNameDefault();
 		}
 		
 		@Override
-		public String getProjectDirectoryDefault() throws ExceptionZZZ {
+		public String getRepoProjectNameDefault() throws ExceptionZZZ {
 			return IConfigJGIT.sPROJECT_DIRECTORY;
 		}
 		
 		@Override
-		public String getProjectDirectory() throws ExceptionZZZ {
-			return this.getProjectDirectoryDefault();
+		public String getEclipseProjectName() throws ExceptionZZZ {
+			return this.getRepoProjectNameDefault();
 		}
 		
 	

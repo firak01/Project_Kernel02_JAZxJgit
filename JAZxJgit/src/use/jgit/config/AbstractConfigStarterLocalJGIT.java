@@ -108,7 +108,7 @@ public abstract class AbstractConfigStarterLocalJGIT extends AbstractConfigJGIT 
 	//++++++++++++++++++++++++++++++++++++++++++++
 	@Override
 	public String getRepositoryProjectNameDefault() throws ExceptionZZZ {		
-		return this.getProjectName(); //Einfach als Default, kann ja überschrieben werden.
+		return this.getRepoProjectName(); //Einfach als Default, kann ja überschrieben werden.
 	}
 		
 	//++++++++++++++++++++++++++++++++++++++
