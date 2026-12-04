@@ -6,7 +6,7 @@ import org.eclipse.jgit.api.CheckoutCommand;
 import org.eclipse.jgit.merge.MergeStrategy;
 
 import basic.zBasic.ExceptionZZZ;
-import basic.zBasic.reflection.ReflectCodeZZZ;
+import basic.zBasic.reflection.code.ReflectCodeZZZ;
 import basic.zBasic.util.abstractEnum.IEnumSetFactoryZZZ;
 import basic.zBasic.util.datatype.enums.EnumSetUtilZZZ;
 import use.jgit.IJgitStarterEnabledZZZ;
