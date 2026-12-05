@@ -20,7 +20,7 @@ public abstract class AbstractConfigJGIT extends AbstractConfigZZZ implements IC
 		//### aus IConfigZZZ
 		@Override
 		public String getEclipseProjectNameDefault() throws ExceptionZZZ {
-			return IConfigJGIT.sPROJECT_NAME;
+			return IConfigJGIT.sECLIPSE_PROJECT_NAME;
 		}
 		
 		@Override
@@ -30,7 +30,7 @@ public abstract class AbstractConfigJGIT extends AbstractConfigZZZ implements IC
 		
 		@Override
 		public String getRepoProjectNameDefault() throws ExceptionZZZ {
-			return IConfigJGIT.sPROJECT_DIRECTORY;
+			return IConfigJGIT.sREPO_PROJECT_NAME;
 		}
 		
 		@Override

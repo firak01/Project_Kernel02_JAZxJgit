@@ -183,7 +183,7 @@ public class JgitStarterGITTest extends AbstractJgitGITTest{
 			//+++++++++++++++++++++++++++++++++++++++++++++++
 			//3. Führe den STATUS aus... sichere ihn, zum Vergleich.
 			IJgitStarterGIT objStarter = (IJgitStarterGIT) ctx.getStarter();
-			objStarter.setProjectStartingName(IConfigJGIT.sPROJECT_NAME);
+			objStarter.setProjectStartingName(IConfigJGIT.sECLIPSE_PROJECT_NAME);
 			objStarter.statusit();
 			String sStatusXmlPreCommit = objStarter.getStatusStringXml();
 			Syso.println(sStatusXmlPreCommit);
@@ -254,7 +254,7 @@ public class JgitStarterGITTest extends AbstractJgitGITTest{
 			//3. Führe den STATUS aus... sichere ihn, zum Vergleich.
 			//Hole erst einmal die für das neu erstellte lokale Repo die passende RemoteStarter Konfiguration				
 			IJgitStarterGIT objStarter = (IJgitStarterGIT) ctx.getStarter();
-			objStarter.setProjectStartingName(IConfigJGIT.sPROJECT_NAME);
+			objStarter.setProjectStartingName(IConfigJGIT.sECLIPSE_PROJECT_NAME);
 			objStarter.statusit();
 			String sStatusXmlPreCommit = objStarter.getStatusStringXml();
 			Syso.println(sStatusXmlPreCommit);

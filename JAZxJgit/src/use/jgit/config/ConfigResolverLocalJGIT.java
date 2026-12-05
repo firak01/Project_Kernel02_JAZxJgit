@@ -85,7 +85,7 @@ public class ConfigResolverLocalJGIT extends AbstractConfigStarterLocalJGIT impl
 			listaReturn.add(objHelp);
 			
 			//Diese werden auch im Starter genutzt
-			objHeaderLine= new KernelConfigHeaderLineZZZ("Allgemeine Argumente aus: " + IConfigResolverJGIT.sPROJECT_NAME);						
+			objHeaderLine= new KernelConfigHeaderLineZZZ("Allgemeine Argumente aus: " + IConfigResolverJGIT.sECLIPSE_PROJECT_NAME);						
 			objHelp = new KernelConfigHelpLineZZZ("comment:","Kommentar","Kommentar für den Commit");
 			objHelp.setHeaderLine(objHeaderLine);
 			listaReturn.add(objHelp);
@@ -94,7 +94,7 @@ public class ConfigResolverLocalJGIT extends AbstractConfigStarterLocalJGIT impl
 			objHelp = new KernelConfigHelpLineZZZ("rl:","Dateipfad","Pfad zum lokalen Repository");
 			listaReturn.add(objHelp);
 			
-			objHeaderLine= new KernelConfigHeaderLineZZZ(1,"Aktionen aus: " + IConfigResolverJGIT.sPROJECT_NAME);
+			objHeaderLine= new KernelConfigHeaderLineZZZ(1,"Aktionen aus: " + IConfigResolverJGIT.sECLIPSE_PROJECT_NAME);
 			objHelp = new KernelConfigHelpLineZZZ("commit","Commit","Änderungen an das lokale Repository übertragen");		
 			objHelp.setHeaderLine(objHeaderLine);
 			listaReturn.add(objHelp);

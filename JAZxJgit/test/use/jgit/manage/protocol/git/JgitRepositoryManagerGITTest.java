@@ -177,7 +177,7 @@ public class JgitRepositoryManagerGITTest extends AbstractJgitGITTest{
 			//Hole erst einmal die für das neu erstellte lokale Repo die passende RemoteStarter Konfiguration	
 			try {
 				IJgitStarterGIT objStarter = new JgitStarterGIT(configStarter);
-				objStarter.setProjectStartingName(IConfigJGIT.sPROJECT_NAME);
+				objStarter.setProjectStartingName(IConfigJGIT.sECLIPSE_PROJECT_NAME);
 			}catch(ExceptionZZZ ez){
 				fail("Method throws an exception." + ez.getMessageLast());
 			}
