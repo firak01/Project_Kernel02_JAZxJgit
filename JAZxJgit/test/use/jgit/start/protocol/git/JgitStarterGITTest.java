@@ -15,6 +15,7 @@ import test.jgit.config.RepositoryContext;
 import test.jgit.config.TestHelperGIT;
 import test.jgit.config.TestRepositoryFactoryGIT;
 import use.jgit.config.IConfigJGIT;
+import use.jgit.config.IWorkspaceProjectJazXJgitZZZ;
 
 /**
  	Konfigurationen, je nach Entwicklungsumgebung eine andere
@@ -183,7 +184,7 @@ public class JgitStarterGITTest extends AbstractJgitGITTest{
 			//+++++++++++++++++++++++++++++++++++++++++++++++
 			//3. Führe den STATUS aus... sichere ihn, zum Vergleich.
 			IJgitStarterGIT objStarter = (IJgitStarterGIT) ctx.getStarter();
-			objStarter.setProjectStartingName(IConfigJGIT.sECLIPSE_PROJECT_NAME);
+			objStarter.setProjectStartingName(IWorkspaceProjectJazXJgitZZZ.sECLIPSE_PROJECT_NAME);
 			objStarter.statusit();
 			String sStatusXmlPreCommit = objStarter.getStatusStringXml();
 			Syso.println(sStatusXmlPreCommit);
@@ -254,7 +255,7 @@ public class JgitStarterGITTest extends AbstractJgitGITTest{
 			//3. Führe den STATUS aus... sichere ihn, zum Vergleich.
 			//Hole erst einmal die für das neu erstellte lokale Repo die passende RemoteStarter Konfiguration				
 			IJgitStarterGIT objStarter = (IJgitStarterGIT) ctx.getStarter();
-			objStarter.setProjectStartingName(IConfigJGIT.sECLIPSE_PROJECT_NAME);
+			objStarter.setProjectStartingName(IWorkspaceProjectJazXJgitZZZ.sECLIPSE_PROJECT_NAME);
 			objStarter.statusit();
 			String sStatusXmlPreCommit = objStarter.getStatusStringXml();
 			Syso.println(sStatusXmlPreCommit);

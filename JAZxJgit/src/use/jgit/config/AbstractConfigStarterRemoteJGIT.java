@@ -51,12 +51,12 @@ public abstract class AbstractConfigStarterRemoteJGIT extends AbstractConfigStar
 	
 	@Override
 	public String getEclipseProjectName() throws ExceptionZZZ {
-		return IConfigJGIT.sREPO_PROJECT_NAME;
+		return IWorkspaceProjectJazXJgitZZZ.sREPO_PROJECT_NAME;
 	}
 	
 	@Override
 	public String getRepoProjectName() throws ExceptionZZZ {
-		return IConfigJGIT.sECLIPSE_PROJECT_NAME;
+		return IWorkspaceProjectJazXJgitZZZ.sECLIPSE_PROJECT_NAME;
 	}
 	
 
@@ -80,7 +80,7 @@ public abstract class AbstractConfigStarterRemoteJGIT extends AbstractConfigStar
 			objHelp.setHeaderLine(objHeaderLine);
 			listaReturn.add(objHelp);
 			
-			objHeaderLine= new KernelConfigHeaderLineZZZ("Argumente aus: " + IConfigStarterRemoteJGIT.sECLIPSE_PROJECT_NAME);		
+			objHeaderLine= new KernelConfigHeaderLineZZZ("Argumente aus: " + IWorkspaceProjectJazXJgitZZZ.sECLIPSE_PROJECT_NAME);		
 			
 			objHelp = new KernelConfigHelpLineZZZ("ssh","SSH Protokol","Nutze das SSH Protokol in der URL für Aktionen. (noch todo)");
 			objHelp.setHeaderLine(objHeaderLine);

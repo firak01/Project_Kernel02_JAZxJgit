@@ -23,6 +23,7 @@ import basic.zKernel.flag.json.FlagContainerZZZ;
 import use.jgit.config.ConfigStarterRemoteJGIT;
 import use.jgit.config.IConfigJGIT;
 import use.jgit.config.IConfigStarterLocalJGIT;
+import use.jgit.config.IWorkspaceProjectJazXJgitZZZ;
 import use.jgit.start.protocol.git.JgitStarterGIT;
 import use.jgit.start.protocol.https.JgitStarterHTTPS;
 import use.jgit.start.protocol.ssh.JgitStarterSSH;
@@ -322,7 +323,7 @@ public class JgitStarterMain implements IConstantZZZ{
 					//##############################################################
 					//Starte die passende Klasse mit der passenden Methode
 					JgitStarterGIT objStarterGIT = new JgitStarterGIT();
-					objStarterGIT.setProjectStartingName(IConfigJGIT.sECLIPSE_PROJECT_NAME);
+					objStarterGIT.setProjectStartingName(IWorkspaceProjectJazXJgitZZZ.sECLIPSE_PROJECT_NAME);
 					
 					//Ggfs. uebergebene Flags setzen
 					hmFlag = objConfig.getHashMapFlagPassed();
@@ -392,7 +393,7 @@ public class JgitStarterMain implements IConstantZZZ{
 					//##############################################################
 					//Starte die passende Klasse mit der passenden Methode
 					JgitStarterSSH objStarterSSH = new JgitStarterSSH();
-					objStarterSSH.setProjectStartingName(IConfigJGIT.sECLIPSE_PROJECT_NAME);
+					objStarterSSH.setProjectStartingName(IWorkspaceProjectJazXJgitZZZ.sECLIPSE_PROJECT_NAME);
 					
 					//Ggfs. uebergebene Flags setzen
 					hmFlag = objConfig.getHashMapFlagPassed();
@@ -462,7 +463,7 @@ public class JgitStarterMain implements IConstantZZZ{
 					//##############################################################
 					//Starte die passende Klasse mit der passenden Methode
 					JgitStarterHTTPS objStarterHTTPS = new JgitStarterHTTPS();
-					objStarterHTTPS.setProjectStartingName(IConfigJGIT.sECLIPSE_PROJECT_NAME);
+					objStarterHTTPS.setProjectStartingName(IWorkspaceProjectJazXJgitZZZ.sECLIPSE_PROJECT_NAME);
 					
 					//Ggfs. uebergebene Flags setzen
 					hmFlag = objConfig.getHashMapFlagPassed();

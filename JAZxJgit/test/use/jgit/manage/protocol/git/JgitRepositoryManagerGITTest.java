@@ -27,6 +27,7 @@ import test.jgit.config.TestHelper;
 import test.jgit.config.TestHelperGIT;
 import use.jgit.config.IConfigJGIT;
 import use.jgit.config.IConfigRepositoryManagerJGIT;
+import use.jgit.config.IWorkspaceProjectJazXJgitZZZ;
 import use.jgit.manage.protocol.git.JgitRepositoryManagerGIT;
 import use.jgit.resolve.JgitResolverLocalGIT;
 import use.jgit.start.protocol.git.IJgitStarterGIT;
@@ -177,7 +178,7 @@ public class JgitRepositoryManagerGITTest extends AbstractJgitGITTest{
 			//Hole erst einmal die für das neu erstellte lokale Repo die passende RemoteStarter Konfiguration	
 			try {
 				IJgitStarterGIT objStarter = new JgitStarterGIT(configStarter);
-				objStarter.setProjectStartingName(IConfigJGIT.sECLIPSE_PROJECT_NAME);
+				objStarter.setProjectStartingName(IWorkspaceProjectJazXJgitZZZ.sECLIPSE_PROJECT_NAME);
 			}catch(ExceptionZZZ ez){
 				fail("Method throws an exception." + ez.getMessageLast());
 			}

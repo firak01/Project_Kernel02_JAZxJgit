@@ -6,6 +6,9 @@ import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.config.AbstractConfigZZZ;
 import basic.zKernel.config.help.IKernelConfigHelpLineZZZ;
 
+//import static use.jgit.config.IWorkspaceProjectJazXJgitZZZ.sREPO_PROJECT_NAME;
+//import static use.jgit.config.IWorkspaceProjectJazXJgitZZZ.sECLIPSE_PROJECT_NAME;
+
 public abstract class AbstractConfigJGIT extends AbstractConfigZZZ implements IConfigJGIT{
 
 		public AbstractConfigJGIT() throws ExceptionZZZ{
@@ -20,7 +23,7 @@ public abstract class AbstractConfigJGIT extends AbstractConfigZZZ implements IC
 		//### aus IConfigZZZ
 		@Override
 		public String getEclipseProjectNameDefault() throws ExceptionZZZ {
-			return IConfigJGIT.sECLIPSE_PROJECT_NAME;
+			return IWorkspaceProjectJazXJgitZZZ.sECLIPSE_PROJECT_NAME;//.sECLIPSE_PROJECT_NAME;
 		}
 		
 		@Override
@@ -30,7 +33,7 @@ public abstract class AbstractConfigJGIT extends AbstractConfigZZZ implements IC
 		
 		@Override
 		public String getRepoProjectNameDefault() throws ExceptionZZZ {
-			return IConfigJGIT.sREPO_PROJECT_NAME;
+			return IWorkspaceProjectJazXJgitZZZ.sREPO_PROJECT_NAME;
 		}
 		
 		@Override

@@ -16,6 +16,7 @@ import test.jgit.config.TestHelperHTTPS;
 import test.jgit.config.TestRepositoryFactoryGIT;
 import test.jgit.config.TestRepositoryFactoryHTTPS;
 import use.jgit.config.IConfigJGIT;
+import use.jgit.config.IWorkspaceProjectJazXJgitZZZ;
 
 /** 
  * 
@@ -186,7 +187,7 @@ public class JgitStarterHTTPSTest extends AbstractJgitHTTPSTest{
 			//3. Führe den STATUS aus... sichere ihn, zum Vergleich.
 			//Hole erst einmal die für das neu erstellte lokale Repo die passende RemoteStarter Konfiguration						
 			IJgitStarterHTTPS objStarter = (IJgitStarterHTTPS) ctx.getStarter();//new JgitStarterHTTPS(configStarter);
-			objStarter.setProjectStartingName(IConfigJGIT.sECLIPSE_PROJECT_NAME);
+			objStarter.setProjectStartingName(IWorkspaceProjectJazXJgitZZZ.sECLIPSE_PROJECT_NAME);
 			objStarter.statusit();
 			String sStatusXmlPreCommit = objStarter.getStatusStringXml();
 			Syso.println(sStatusXmlPreCommit);
@@ -255,7 +256,7 @@ public class JgitStarterHTTPSTest extends AbstractJgitHTTPSTest{
 			//+++++++++++++++++++++++++++++++++++++++++++++++
 			//3. Führe den STATUS aus... sichere ihn, zum Vergleich.
 			IJgitStarterHTTPS objStarter = (IJgitStarterHTTPS) ctx.getStarter();
-			objStarter.setProjectStartingName(IConfigJGIT.sECLIPSE_PROJECT_NAME);
+			objStarter.setProjectStartingName(IWorkspaceProjectJazXJgitZZZ.sECLIPSE_PROJECT_NAME);
 			objStarter.statusit();
 			String sStatusXmlPreCommit = objStarter.getStatusStringXml();
 			Syso.println(sStatusXmlPreCommit);
