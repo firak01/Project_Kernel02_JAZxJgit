@@ -9,15 +9,15 @@ public interface IConfigWithAuthentificationJGIT  extends IConfigStarterLocalJGI
 	//Auslesen von Argumenten aus der Kommandozeile
 	public String getConnectionTypeDefault() throws ExceptionZZZ;
 	public String readConnectionType() throws ExceptionZZZ;	
+	
 	public boolean isConnectionTypeSSH() throws ExceptionZZZ;
 	public boolean isConnectionTypeHTTPS() throws ExceptionZZZ;
 	public boolean isConnectionTypeGIT() throws ExceptionZZZ;
 	
+	//### Zur Authentifizierung
 	public String readPersonalAccessToken() throws ExceptionZZZ;
 	public String getPersonalAccessTokenDefault() throws ExceptionZZZ;
 
-	
-	
 	//Die URL zum Repository direkte angeben als Alternative zum in .git/config ueber einen Alias definierte remote Repository.
 	//Hier erst einmal eine Basis URL/ein Basis Verzeichnis....
 	public String readRepositoryRemoteHost() throws ExceptionZZZ;

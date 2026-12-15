@@ -362,6 +362,7 @@ public abstract class AbstractJgitStarterLocal<T> extends AbstractObjectWithFlag
 			
 			//Der Vollständigkeit halber: Eclipse Projektname
 			String sProjectNameLocal = objConfig.readProjectName();
+						
 			if(StringZZZ.isEmpty(sProjectNameLocal)){
 				ExceptionZZZ ez = new ExceptionZZZ("Projektname des Eclipse Projekts", iERROR_PARAMETER_MISSING, JgitStarterSSH.class, ReflectCodeZZZ.getMethodCurrentName());
 				throw ez;
