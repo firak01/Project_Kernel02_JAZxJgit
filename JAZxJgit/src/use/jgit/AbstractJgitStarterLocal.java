@@ -576,9 +576,7 @@ public abstract class AbstractJgitStarterLocal<T> extends AbstractObjectWithFlag
 	public boolean createGit(IConfigStarterLocalJGIT objConfig) throws ExceptionZZZ{
 		boolean bReturn = false;
 		main:{			
-			bReturn = this.configureGit(objConfig);			
-			bReturn = this.configureGitCustom(objConfig);
-				
+			bReturn = this.configureGit(objConfig);							
 			bReturn = this.createGit();			
 		}//end main:
 		return bReturn;		

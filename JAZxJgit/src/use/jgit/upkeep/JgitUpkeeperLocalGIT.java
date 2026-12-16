@@ -7,6 +7,7 @@ import java.util.List;
 
 import org.eclipse.jgit.api.Git;
 import org.eclipse.jgit.api.errors.GitAPIException;
+import org.eclipse.jgit.lib.Repository;
 
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.config.IConfigZZZ;
@@ -22,6 +23,7 @@ import use.jgit.AbstractJgitStarterLocal;
 import use.jgit.JgitResolverMain;
 import use.jgit.JgitStarterMain;
 import use.jgit.config.IConfigWithAuthentificationJGIT;
+import use.jgit.start.protocol.ssh.JgitStarterSSH;
 import use.jgit.config.IConfigResolverJGIT;
 import use.jgit.config.IConfigStarterLocalJGIT;
 import use.jgit.config.IConfigUpkeeperJGIT;
@@ -62,50 +64,7 @@ public class JgitUpkeeperLocalGIT<T> extends AbstractJgitStarterLocal<T> impleme
 	//### aus IJgitUpkeeper
 	
 	
-	@Override
-	public boolean ensureConnectionType(IConfigUpkeeperJGIT objConfig, String sConnectionTypeIn) throws ExceptionZZZ {
-		boolean bReturn = false;
-		main:{
-			try{
-				if(objConfig==null) {
-					ExceptionZZZ ez = new ExceptionZZZ("Konfigurationsobjekt mit den entgegengenommenen Argumente der Kommandozeile.", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
-					throw ez;
-				}
-				
-				//### Die benoetigten Parameter aus dem Argumenten des Aufrufs holen
-
-				//+++++++++++++++++++++++++++++++
-				//Konfiguriere JGit
-				//braucht man das hier, man ruft doch nur den Status ab???
-				//Ja, zum initialisieren des Git-Objects				
-				boolean bSuccess = this.createGit(objConfig);
-				if(bSuccess) {
-					System.out.println("Git erfolgreich konfiguriert und erstellt.");
-				}else {
-					System.out.println("Git NICHT erfolgreich konfiguriert und erstellt.");
-					break main;
-				}
-			
-				
-				//+++++++++++++++++++++++++++++++
-				//Finde geaenderte und neue Dateien fuer den commit
-				Git git = this.getGitObject();
-				bReturn = this.ensureConnectionType(git,sConnectionTypeIn);
-				if(bReturn) {
-					System.out.println("STATUS REQUEST: SUCCESSFUL");				
-				}else {
-					System.out.println("STATUS REQUEST: FAILED");				
-				}
-			
-			    git.close();
-			}catch(IllegalStateException ie) {
-				ExceptionZZZ ez = new ExceptionZZZ(ie);
-				throw ez;		
-			}
-			//bReturn = true;
-		}//end main:
-		return bReturn;
-	}
+	
 	
 	@Override
 	public boolean ensureConnectionTypeit(IConfigUpkeeperJGIT objConfig, String sConnectionTypeIn) throws ExceptionZZZ {
@@ -165,8 +124,48 @@ public class JgitUpkeeperLocalGIT<T> extends AbstractJgitStarterLocal<T> impleme
 				throw ez;
 			}
 			String sConnectionType = sConnectionTypeIn.toUpperCase();
-						
-						
+				
+			
+			
+			
+			//+++++++++
+			//+++ Prüfe, ob https oder ssh in der .git\config Datei steht
+			//Stelle sicher, dass das gewünschte Protokoll passt. Also: Die URL in die Konfiguration eintragen.
+			String sDirectoryRepositoryTotalLocal = this.getRepositoryLocalTotal();			
+			if(StringZZZ.isEmpty(sDirectoryRepositoryTotalLocal)) {
+				ExceptionZZZ ez = new ExceptionZZZ("Remote Alias nicht vorhanden für Verzeichnis '" + sDirectoryRepositoryTotalLocal + "'" , iERROR_PARAMETER_MISSING, JgitStarterSSH.class, ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+			
+			String sRepositoryRemoteAlias = this.getRepositoryRemoteAlias();
+			if(StringZZZ.isEmpty(sRepositoryRemoteAlias)) {
+				ExceptionZZZ ez = new ExceptionZZZ("Remote Alias nicht vorhanden für Verzeichnis '" + sDirectoryRepositoryTotalLocal + "'" , iERROR_PARAMETER_MISSING, JgitStarterSSH.class, ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+	
+	
+			String sRepositoryRemoteBranch = this.getRepositoryBranch();
+					if(StringZZZ.isEmpty(sRepositoryRemoteBranch)) {
+						ExceptionZZZ ez = new ExceptionZZZ("Remote Branch nicht vorhanden für Verzeichnis '" + sDirectoryRepositoryTotalLocal + "'" , iERROR_PARAMETER_MISSING, JgitStarterSSH.class, ReflectCodeZZZ.getMethodCurrentName());
+						throw ez;
+					}
+	
+	
+			//In das lokale Repository soll nun unbedingt der passende Eintrag in die GIT-Konfigurationsdatei 'config' gemacht werden
+			Repository repo = JgitUtilZZZ.getRepositoryObject(sDirectoryRepositoryTotalLocal, true);
+			
+			//Das Ziel ist es die aktuelle RepoUrl für den Branch und den RepositoryRemoteAlias auszulesen.
+			String sRepositoryRemoteUrl = JgitUtilZZZ.readRemoteUrl(repo, sRepositoryRemoteAlias, sRepositoryRemoteBranch);
+			System.out.println(ReflectCodeZZZ.getPositionCurrent() + "RemotUrl alt: " + sRepositoryRemoteUrl);
+			
+			//Dann die neue URL generieren, die alte wird dabei zuerst zerlegt und dann neu zusammengebaut
+			String sRepositoryRemoteUrlNew = JgitUtilZZZ.changeRepositoryUrlTotalToProtocol(sConnectionType, sRepositoryRemoteUrl);
+			System.out.println(ReflectCodeZZZ.getPositionCurrent() + "RemotUrl neu: " + sRepositoryRemoteUrlNew);
+			
+			boolean bOverwrite = true;
+			JgitUtilZZZ.ensureRemoteExists(repo, sRepositoryRemoteAlias, sRepositoryRemoteUrlNew, sRepositoryRemoteBranch, bOverwrite);
+			
+			bReturn = true;
 		}//end main:
 		return bReturn;
 	}

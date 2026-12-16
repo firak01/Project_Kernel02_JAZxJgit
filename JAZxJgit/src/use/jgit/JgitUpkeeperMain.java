@@ -215,14 +215,10 @@ public class JgitUpkeeperMain implements IConstantZZZ{
 					throw ez;				
 				}
 				String sConnectionType = sConnectionTypeIn.toLowerCase();
-				
-				TODOGOON20261215;//Den DummyProjektnamen übergeben, beim Dummy Test!!!!
-				
+					
 				//...die Suchaktionen immer voranstellen, die anderen Aktionen bauen ggfs. darauf auf.
 				sAction = objConfig.readActionEnsureConnectionType();
 				if(!StringZZZ.isEmpty(sAction))listasAction.add(sAction);
-				
-				
 				
 				//++++++++++++++++++++++++++++++++
 				//-z  Flags:

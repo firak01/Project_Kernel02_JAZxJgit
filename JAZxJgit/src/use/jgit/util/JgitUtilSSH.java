@@ -71,25 +71,25 @@ public class JgitUtilSSH implements IConstantZZZ{
 	}
 	
 	//Z.B. SSH Version: 	git@github.com:firak01/Projekt_Kernel02_JAZDummy.git
-		public static String computeRepositoryProjectFromUrlSSH(String sUrlRepo) throws ExceptionZZZ{
-			return JgitUtilSSH.getProjectFromUrl(sUrlRepo);
-		}
-	
+	public static String computeRepositoryProjectFromUrlSSH(String sUrlRepo) throws ExceptionZZZ{
+		return JgitUtilSSH.getProjectFromUrl(sUrlRepo);
+	}
+
 	//Z.B. SSH Version: 	git@github.com:firak01   also ohne das Projekt
-		public static String computeRepositoryUrlBaseFromUrlSSH(String sUrlRepo) throws ExceptionZZZ{
-			String sReturn = null;
-			main:{
-				if(StringZZZ.isEmpty(sUrlRepo)){
-					ExceptionZZZ ez = new ExceptionZZZ("Url des Remote Repository", iERROR_PARAMETER_MISSING, JgitUtilHTTPS.class, ReflectCodeZZZ.getMethodCurrentName());
-					throw ez;
-				}
-									
-				String sHost = JgitUtilSSH.computeRepositoryHostFromUrlSSH(sUrlRepo);			
-				String sAccount = JgitUtilSSH.computeRepositoryAccountFromUrlSSH(sUrlRepo);				
-				sReturn = JgitUtilSSH.computeRepositoryUrlBaseSSH(sHost, sAccount);
-			}//end main:
-			return sReturn;
-		}
+	public static String computeRepositoryUrlBaseFromUrlSSH(String sUrlRepo) throws ExceptionZZZ{
+		String sReturn = null;
+		main:{
+			if(StringZZZ.isEmpty(sUrlRepo)){
+				ExceptionZZZ ez = new ExceptionZZZ("Url des Remote Repository", iERROR_PARAMETER_MISSING, JgitUtilHTTPS.class, ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+								
+			String sHost = JgitUtilSSH.computeRepositoryHostFromUrlSSH(sUrlRepo);			
+			String sAccount = JgitUtilSSH.computeRepositoryAccountFromUrlSSH(sUrlRepo);				
+			sReturn = JgitUtilSSH.computeRepositoryUrlBaseSSH(sHost, sAccount);
+		}//end main:
+		return sReturn;
+	}
 		
 	//Z.B. SSH Version: 	git@github.com:firak01   also ohne das Projekt
 	public static String computeRepositoryUrlBaseSSH(String sHostIn, String sAccountIn) throws ExceptionZZZ{

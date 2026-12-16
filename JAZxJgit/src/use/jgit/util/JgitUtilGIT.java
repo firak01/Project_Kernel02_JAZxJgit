@@ -179,6 +179,14 @@ public class JgitUtilGIT implements IConstantZZZ{
 		return JgitUtilGIT.getProjectFromUrl(sUrlRepo);
 	}
 	
+	//Z.B. GIT Version: 	git@github.com:firak01   also ohne das Projekt
+	public static String computeRepositoryProtocolFromUrlGIT(String sUrlRepo) throws ExceptionZZZ{
+		return JgitUtilGIT.getProtocolFromUrl(sUrlRepo);
+	}
+	
+	
+
+		
 	/** Z.B.  von Z.B. von git@github.com:firak01/Projekt_Kernel02_JAZDummy.git
 	 * @param sRepositoryRemoteUrlGIT
 	 * @return
@@ -267,6 +275,10 @@ public class JgitUtilGIT implements IConstantZZZ{
 		}//end main:
 		return sReturn;
 	}
+	
+	
+	
+	
 	//###########################
 	//Z.B. GIT Version: 	git@github.com:firak01   also ohne das Projekt
 	public static String computeRepositoryUrlBaseGIT(String sHostIn, String sAccountIn) throws ExceptionZZZ{
@@ -286,6 +298,23 @@ public class JgitUtilGIT implements IConstantZZZ{
 			String sAccount = sAccountIn;
 			
 			sReturn = JgitStarterGIT.sPROTOCOL + "@" + sHost + ":" + sAccount;
+		}//end main:
+		return sReturn;
+	}
+	
+	
+	//Z.B. GIT Version: 	git@github.com:firak01   also ohne das Projekt
+	public static String computeRepositoryUrlBaseFromUrlGIT(String sUrlRepo) throws ExceptionZZZ{
+		String sReturn = null;
+		main:{
+			if(StringZZZ.isEmpty(sUrlRepo)){
+				ExceptionZZZ ez = new ExceptionZZZ("Url des Remote Repository", iERROR_PARAMETER_MISSING, JgitUtilHTTPS.class, ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+								
+			String sHost = JgitUtilGIT.computeRepositoryHostFromUrlGIT(sUrlRepo);			
+			String sAccount = JgitUtilGIT.computeRepositoryAccountFromUrlGIT(sUrlRepo);				
+			sReturn = JgitUtilGIT.computeRepositoryUrlBaseGIT(sHost, sAccount);
 		}//end main:
 		return sReturn;
 	}

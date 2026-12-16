@@ -37,6 +37,7 @@ import org.eclipse.jgit.transport.RemoteConfig;
 import org.eclipse.jgit.transport.RemoteRefUpdate;
 import org.eclipse.jgit.transport.URIish;
 
+
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.IConstantZZZ;
 import basic.zBasic.reflection.code.ReflectCodeZZZ;
@@ -232,6 +233,8 @@ public class JgitUtilZZZ implements IConstantZZZ {
 				sReturn = JgitUtilHTTPS.computeRepositoryProtocolFromUrlHTTPS(sUrlRepo);
 			}else if(JgitUtilZZZ.isUrlSSH(sUrlRepo)) {
 				sReturn = JgitUtilSSH.computeRepositoryProtocolFromUrlSSH(sUrlRepo);
+			}else if(JgitUtilZZZ.isUrlGIT(sUrlRepo)) {
+				sReturn = JgitUtilGIT.computeRepositoryProtocolFromUrlGIT(sUrlRepo);
 			}else {
 				ExceptionZZZ ez = new ExceptionZZZ("Remote Repository URL. Unbekannter Typ: '" + sUrlRepo + "'", iERROR_PARAMETER_VALUE, JgitUtilZZZ.class, ReflectCodeZZZ.getMethodCurrentName());
 				throw ez;
@@ -334,6 +337,55 @@ public class JgitUtilZZZ implements IConstantZZZ {
 				ExceptionZZZ ez = new ExceptionZZZ("Remote Repository URL. Unbekannter Typ: '" + sUrlRepo + "'", iERROR_PARAMETER_VALUE, JgitUtilZZZ.class, ReflectCodeZZZ.getMethodCurrentName());
 				throw ez;
 			}
+			
+		}//end main:
+		return sReturn;
+	}
+	
+	public static String changeRepositoryUrlTotalToProtocol(String sProtocolTypeNew, String sUrlTotalRemoteIn) throws ExceptionZZZ{
+		String sReturn = null;
+		main:{
+			if(StringZZZ.isEmpty(sProtocolTypeNew)){
+				ExceptionZZZ ez = new ExceptionZZZ("New ProtocolType", iERROR_PARAMETER_MISSING, JgitUtilZZZ.class, ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+			
+			if(StringZZZ.isEmpty(sUrlTotalRemoteIn)){
+				ExceptionZZZ ez = new ExceptionZZZ("Total Url Remote Repository", iERROR_PARAMETER_MISSING, JgitUtilZZZ.class, ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+			
+						
+			String sUrlTotalRemote = sUrlTotalRemoteIn;
+			String sProtocolType = JgitUtilZZZ.computeRepositoryProtocolFromUrlRepo(sUrlTotalRemoteIn);
+			
+
+			String sRepositoryProject  = null;
+			String sRepositoryRemoteHost = null;
+			String sRepositoryRemoteAccount = null;
+			if(sProtocolType.equalsIgnoreCase("https")) {				
+				sRepositoryProject = JgitUtilHTTPS.computeRepositoryProjectFromUrlHTTPS(sUrlTotalRemote);
+				sRepositoryRemoteHost = JgitUtilHTTPS.computeRepositoryHostFromUrlHTTPS(sUrlTotalRemote);
+				sRepositoryRemoteAccount = JgitUtilHTTPS.computeRepositoryAccountFromUrlHTTPS(sUrlTotalRemote);
+				//String sUrlBase = JgitUtilHTTPS.computeRepositoryUrlBaseFromUrlHTTPS(sUrlTotalRemote);
+				//sReturn = JgitUtilHTTPS.computeRepositoryUrlTotalHTTPS(sUrlBase, sRepositoryProject);
+			}else if(sProtocolType.equalsIgnoreCase("ssh")) {				
+				sRepositoryProject = JgitUtilSSH.computeRepositoryProjectFromUrlSSH(sUrlTotalRemote);
+				sRepositoryRemoteHost = JgitUtilSSH.computeRepositoryHostFromUrlSSH(sUrlTotalRemote);
+				sRepositoryRemoteAccount = JgitUtilSSH.computeRepositoryAccountFromUrlSSH(sUrlTotalRemote);				
+				//String sUrlBase = JgitUtilSSH.computeRepositoryUrlBaseFromUrlSSH(sUrlTotalRemote);
+				//sReturn = JgitUtilSSH.computeRepositoryUrlTotalSSH(sUrlBase, sRepositoryProject);
+			}else if(sProtocolType.equalsIgnoreCase("git")) {						
+				sRepositoryProject = JgitUtilGIT.computeRepositoryProjectFromUrlGIT(sUrlTotalRemote);
+				sRepositoryRemoteHost = JgitUtilGIT.computeRepositoryHostFromUrlGIT(sUrlTotalRemote);
+				sRepositoryRemoteAccount = JgitUtilGIT.computeRepositoryAccountFromUrlGIT(sUrlTotalRemote);
+				//String sUrlBase = JgitUtilGIT.computeRepositoryUrlBaseFromUrlGIT(sUrlTotalRemote);
+				//sReturn = JgitUtilGIT.computeRepositoryUrlTotalGIT(sUrlBase, sRepositoryProject);
+			}else {
+				ExceptionZZZ ez = new ExceptionZZZ("Remote Repository URL. Unbekannter Protokol Typ: '" + sProtocolType + "'", iERROR_PARAMETER_VALUE, JgitUtilZZZ.class, ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+			sReturn = JgitUtilZZZ.computeRepositoryUrlTotalFor(sProtocolTypeNew, sRepositoryRemoteHost, sRepositoryRemoteAccount, sRepositoryProject);
 			
 		}//end main:
 		return sReturn;
@@ -1984,6 +2036,107 @@ Repository existingRepo = new FileRepositoryBuilder()
 			}		
 		}//end main:
 		return objReturn;
+	}
+	
+	
+	
+	/** In der .config Datei eines Git sieht z.B. der Eintrag so aus:
+
+[core]
+	symlinks = false
+	repositoryformatversion = 0
+	filemode = false
+	logallrefupdates = true
+[remote "origin"]
+	url = git@github.com:firak01/Projekt_Kernel02_JAZDummy.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[branch "master"]
+	remote = origin
+	merge = refs/heads/master 
+	 
+	  Diese Methode macht folgendes:
+	 * ermittle aus der .config Datei den Wert für die url=
+	 * Z.B. aus so einem String
+	 * url = git@github.com:firak01/Projekt_Kernel02_JAZDummy.git
+	 * 
+	In JGit kannst du dafür direkt die Klasse StoredConfig bzw. deren Basisklasse Config verwenden.
+
+	Wichtig ist dabei, dass die Zuordnung über zwei Schritte erfolgt:
+	1. Über [branch "master"] den zugehörigen Remote-Namen ermitteln (origin).
+	2. Über [remote "origin"] die URL auslesen.
+	JGit stellt dafür bereits passende Methoden zur Verfügung.
+	Static-Methode (Java 1.7)
+	import org.eclipse.jgit.lib.Repository;
+	import org.eclipse.jgit.lib.Config;
+
+
+	 * @param objRepository
+	 * @param sBranchName
+	 * @return
+	 * @throws Exception
+	 */
+	public static String readRemoteUrl(Repository objRepository, String sBranchName) throws ExceptionZZZ {
+		return readRemoteUrl(objRepository, null, sBranchName);
+	}
+	
+	/** ermittle aus der .config Datei den Wert für die url=
+	 * Z.B. aus so einem String
+	 * url = git@github.com:firak01/Projekt_Kernel02_JAZDummy.git
+	 * 
+	In JGit kannst du dafür direkt die Klasse StoredConfig bzw. deren Basisklasse Config verwenden.
+
+	Wichtig ist dabei, dass die Zuordnung über zwei Schritte erfolgt:
+	1. Über [branch "master"] den zugehörigen Remote-Namen ermitteln (origin).
+	2. Über [remote "origin"] die URL auslesen.
+	JGit stellt dafür bereits passende Methoden zur Verfügung.
+	Static-Methode (Java 1.7)
+	import org.eclipse.jgit.lib.Repository;
+	import org.eclipse.jgit.lib.Config;
+
+
+	 * @param objRepository
+	 * @param sBranchName
+	 * @return
+	 * @throws Exception
+	 */
+	public static String readRemoteUrl(Repository objRepository, String sRemoteNameIn, String sBranchName) throws ExceptionZZZ {
+
+	    String sReturn = null;
+	    main:{
+	    	try {
+		        if(objRepository == null) break main;
+		        if(sBranchName == null) break main;
+	
+		        Config objConfig = objRepository.getConfig();
+	
+		        String sRemoteName = null;
+		        if(StringZZZ.isEmpty(sRemoteNameIn)) {
+			        // 1. Remote-Namen des Branches ermitteln
+			        // Beispiel: master -> origin
+			        sRemoteName = objConfig.getString(
+			                "branch",
+			                sBranchName,
+			                "remote"
+			        );
+		        }else {
+		        	sRemoteName = sRemoteNameIn;
+		        }	        
+		        if(sRemoteName == null) break main;
+	
+		        // 2. URL des Remote-Repositories ermitteln
+		        // Beispiel: origin -> git@github.com:firak01/Projekt_Kernel02_JAZDummy.git
+		        sReturn = objConfig.getString(
+		                "remote",
+		                sRemoteName,
+		                "url"
+		        );
+	    	}catch(Exception e) {
+	    		ExceptionZZZ ez = new ExceptionZZZ(e);
+	    		throw ez;
+	    	}
+	    }
+
+	    return sReturn;
 	}
 	
 	
