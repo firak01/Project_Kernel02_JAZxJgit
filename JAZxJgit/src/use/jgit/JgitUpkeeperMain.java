@@ -26,6 +26,16 @@ import use.jgit.resolve.JgitResolverLocalGIT;
 import use.jgit.upkeep.JgitUpkeeperLocalGIT;
 
 public class JgitUpkeeperMain implements IConstantZZZ{
+	
+	/* #####################################
+	 * 20261216
+	Merke: Commit und Push unter Eclipse geht nach GitHub auch mit HTTPS.
+	       Dann muss aber der Benutzername eingegeben werden und das geheime sPAT - Token.
+	       
+	       Hintergrund ist die Tatsache, das SSL, bzw. einer der verwendeten Algorithmen wohl 
+	       bald unter dem Eclipse Oxygen nicht mehr so wie bisher funktioniert.
+	    #####################################
+	 */
 
 	//#######################################
 	//### Eintragen von github.com in die C:\Users\<User>\.ssh\known_hosts Datei
@@ -132,8 +142,7 @@ public class JgitUpkeeperMain implements IConstantZZZ{
 	b) PULL
 	
 	 */
-	 
-	 
+	
 	 /*
 	 * @param args
 	 * @author Fritz Lindhauer, 22.03.2026, 07:01:47
