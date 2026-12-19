@@ -216,16 +216,9 @@ public class JgitUpkeeperMain implements IConstantZZZ{
 				//          commit hinter den resolve Actions und (woanders) z.B. vor pull oder push.
 				//          status immer hinten.
 				//TODO: Die erstellte ArrayList sortieren nach einem Schema....
-				
-				//Steuerung der Verbindung
-				String sConnectionTypeIn = objConfig.readConnectionType();
-				if(StringZZZ.isEmpty(sConnectionTypeIn)){
-					ExceptionZZZ ez = new ExceptionZZZ("Verbindungstyp", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
-					throw ez;				
-				}
-				String sConnectionType = sConnectionTypeIn.toLowerCase();
 					
-				//...die Suchaktionen immer voranstellen, die anderen Aktionen bauen ggfs. darauf auf.
+				//...die möglichen Suchaktionen immer voranstellen, die anderen Aktionen bauen ggfs. darauf auf.
+				//Beim Upkeep gibt es (noch) keine Suchaktionen
 				sAction = objConfig.readActionEnsureConnectionType();
 				if(!StringZZZ.isEmpty(sAction))listasAction.add(sAction);
 				
@@ -302,7 +295,14 @@ public class JgitUpkeeperMain implements IConstantZZZ{
 				for(String sActionTemp : listasAction) {				
 					switch(sActionTemp) {
 					case "ensureConnectionType":
-						bReturn = objUpkeeper.ensureConnectionTypeit(objConfig, sConnectionTypeIn);
+						String sConnectionTypeEnsuredIn = objConfig.readConnectionTypeEnsured();
+						if(StringZZZ.isEmpty(sConnectionTypeEnsuredIn)){
+							ExceptionZZZ ez = new ExceptionZZZ("Verbindungstyp Ensured", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
+							throw ez;				
+						}
+						String sConnectionTypeEnsured = sConnectionTypeEnsuredIn.toLowerCase();
+						
+						bReturn = objUpkeeper.ensureConnectionTypeit(objConfig, sConnectionTypeEnsured);
 						break;	
 					
 					default:

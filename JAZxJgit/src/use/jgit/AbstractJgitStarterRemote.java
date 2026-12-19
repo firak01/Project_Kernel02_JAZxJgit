@@ -34,6 +34,7 @@ import basic.zBasic.util.file.FileEasyZZZ;
 import basic.zBasic.util.machine.EnvironmentZZZ;
 import use.jgit.IJgitStarterEnabledZZZ.FLAGZLOCAL;
 import use.jgit.config.IConfigJGIT;
+import use.jgit.config.IConfigLocalJGIT;
 import use.jgit.config.IConfigWithAuthentificationJGIT;
 import use.jgit.start.protocol.ssh.JGitSshConfigZZZ;
 import use.jgit.start.protocol.ssh.JgitStarterSSH;
@@ -188,7 +189,21 @@ public abstract class AbstractJgitStarterRemote<T> extends AbstractJgitStarterAu
 	
 	
 	//######################################
-	//### aus IJgitStarterRemote			
+	//### aus IJgitStarterRemote		
+	//#################################################################################
+
+	@Override
+	public boolean createGit(IConfigStarterRemoteJGIT objConfig) throws ExceptionZZZ{
+		boolean bReturn = false;
+		main:{			
+			bReturn = this.configureGit(objConfig);							
+			bReturn = this.createGit();			
+		}//end main:
+		return bReturn;		
+	}
+	
+	
+	
 	
 	@Override
 	public boolean fetchit(Git git) throws ExceptionZZZ {

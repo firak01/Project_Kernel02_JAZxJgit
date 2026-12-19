@@ -19,11 +19,14 @@ import basic.zBasic.util.file.txt.stream.FileTextReaderZZZ;
 import basic.zBasic.util.file.txt.stream.FileTextWriterZZZ;
 import basic.zBasic.util.system.Syso;
 import basic.zBasic.util.system.SystemSingletonZZZ;
+import use.jgit.AbstractJgitLocal;
 import use.jgit.AbstractJgitStarterLocal;
 import use.jgit.JgitResolverMain;
 import use.jgit.JgitStarterMain;
 import use.jgit.config.IConfigWithAuthentificationJGIT;
 import use.jgit.start.protocol.ssh.JgitStarterSSH;
+import use.jgit.config.IConfigJGIT;
+import use.jgit.config.IConfigLocalJGIT;
 import use.jgit.config.IConfigResolverJGIT;
 import use.jgit.config.IConfigStarterLocalJGIT;
 import use.jgit.config.IConfigUpkeeperJGIT;
@@ -31,23 +34,17 @@ import use.jgit.tool.resolve.JgitResolverConflictPostUtilZZZ;
 import use.jgit.tool.resolve.JgitResolverDeletedUtilZZZ;
 import use.jgit.util.JgitUtilZZZ;
 
-
-//Die Ausgangsklasse konnte zwar Konflikte auflösen, aber nicht diese Änderung committen.
-//public class JgitResolver<T> extends AbstractObjectWithFlagZZZ<T> implements IJgitResolver, IJgitResolverEnabled{
-
-//Zwar muss nun auch ein Commit gemacht werden, aber das ist zuviel
-//public class JgitResolver<T> extends AbstractJgitStarter<T> implements IJgitResolver, IJgitResolverEnabled{
-
-//Also nutze daraus alles was für den Commit wichtig ist.
-public class JgitUpkeeperLocalGIT<T> extends AbstractJgitStarterLocal<T> implements IJgitUpkeeper, IJgitUpkeeperEnabled{
+//Hier muss nur auf das Repository zugegriffen werden. 
+//Also kein Commit, kein Status.
+public class JgitUpkeeperLocalGIT<T> extends AbstractJgitLocal<T> implements IJgitUpkeeper, IJgitUpkeeperEnabled{
 	private static final long serialVersionUID = 521157607363069534L;	
-	private List<File> listFile=null; //Liste von Dateien, hier die Dateien mit Konfliktmarker
-	private List<String> listasFileSuccess=null; //Liste von Strings, als absoluter Dateipfad
-	private List<String> listasFileFailed=null; //Liste von Strings, als absoluter Dateipfad	
-	
-	private List<String> listasRepositoryPaths=null; //Liste von Strings, die Dateipfaden im Repository entsprechen.
-	private List<String> listasRepositoryPathsSuccess=null; //Liste von Strings, die Dateipfaden im Repository entsprechen.
-	private List<String> listasRepositoryPathsFailed=null; //Liste von Strings, die Dateipfaden im Repository entsprechen.	
+//	private List<File> listFile=null; //Liste von Dateien, hier die Dateien mit Konfliktmarker
+//	private List<String> listasFileSuccess=null; //Liste von Strings, als absoluter Dateipfad
+//	private List<String> listasFileFailed=null; //Liste von Strings, als absoluter Dateipfad	
+//	
+//	private List<String> listasRepositoryPaths=null; //Liste von Strings, die Dateipfaden im Repository entsprechen.
+//	private List<String> listasRepositoryPathsSuccess=null; //Liste von Strings, die Dateipfaden im Repository entsprechen.
+//	private List<String> listasRepositoryPathsFailed=null; //Liste von Strings, die Dateipfaden im Repository entsprechen.	
 	
 	//### Konstruktor
 	public JgitUpkeeperLocalGIT() throws ExceptionZZZ {	
@@ -62,10 +59,6 @@ public class JgitUpkeeperLocalGIT<T> extends AbstractJgitStarterLocal<T> impleme
 	
 	//#########################################################################
 	//### aus IJgitUpkeeper
-	
-	
-	
-	
 	@Override
 	public boolean ensureConnectionTypeit(IConfigUpkeeperJGIT objConfig, String sConnectionTypeIn) throws ExceptionZZZ {
 		boolean bReturn = false;
@@ -85,7 +78,7 @@ public class JgitUpkeeperLocalGIT<T> extends AbstractJgitStarterLocal<T> impleme
 			//### Die benoetigten Parameter aus dem Argumenten des Aufrufs holen												
 			
 			//Hole irgendwie das lokale Git								
-			boolean bSuccess = this.createGit(objConfig);
+			boolean bSuccess = this.createGit((IConfigLocalJGIT) objConfig);
 			if(bSuccess) {
 				System.out.println("Git erfolgreich konfiguriert und erstellt.");
 			}else {
@@ -99,11 +92,16 @@ public class JgitUpkeeperLocalGIT<T> extends AbstractJgitStarterLocal<T> impleme
 			//String sProjectName = objConfig.readRepositoryProjectName();
 						
 			boolean bPrintOutput = SystemSingletonZZZ.getInstance().getPrintLevelOverall()>=objConfig.getPrintLevelOverall();//IConfigZZZ.iPRINT_LEVEL_ALL;
-			bReturn = this.ensureConnectionType(git, sConnectionType);
-			if(!bReturn) break main;
+			bReturn = this.ensureConnectionType(git, sConnectionType);			
+			if(bReturn) {
+				System.out.println("ensureConnectionType für '" + sConnectionType + "' erfolgreich");
+			}else {
+				System.out.println("ensureConnectionType für '" + sConnectionType + "' NICHT erfolgreich");
+				break main;
+			}			
 			
-			
-				
+	   
+			git.close();			
 			bReturn = true;
 				
 		}//end main:

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import basic.zBasic.ExceptionZZZ;
+import basic.zBasic.reflection.code.ReflectCodeZZZ;
 import basic.zBasic.reflection.workspace.IProjectZZZ;
 import basic.zBasic.util.datatype.string.StringZZZ;
 import basic.zKernel.GetOptZZZ;
@@ -11,6 +12,10 @@ import basic.zKernel.config.help.IKernelConfigHeaderLineZZZ;
 import basic.zKernel.config.help.IKernelConfigHelpLineZZZ;
 import basic.zKernel.config.help.KernelConfigHeaderLineZZZ;
 import basic.zKernel.config.help.KernelConfigHelpLineZZZ;
+import use.jgit.JgitStarterMain;
+import use.jgit.start.protocol.git.JgitStarterGIT;
+import use.jgit.start.protocol.https.JgitStarterHTTPS;
+import use.jgit.start.protocol.ssh.JgitStarterSSH;
 
 
 /**Klasse enthaelt die Werte, die im Kernel als default angesehen werden.
@@ -53,7 +58,8 @@ public class ConfigUpkeeperLocalJGIT extends AbstractConfigStarterAuthentificate
 	@Override
 	public String[] getArgumentArrayDefault() {
 		String[] saArg = new String[8];
-		saArg[0] = "-ensureConnectionType";		 		 
+		saArg[0] = "-ensureConnectionType";
+		saArg[1] = "https"; 
 		saArg[6] = "-z";
 		saArg[7] = this.getConfigFlagzJsonDefault();
 	
@@ -85,42 +91,14 @@ public class ConfigUpkeeperLocalJGIT extends AbstractConfigStarterAuthentificate
 			
 			//Diese werden auch im Starter genutzt
 			objHeaderLine= new KernelConfigHeaderLineZZZ("Allgemeine Argumente aus: " + IWorkspaceProjectJazXJgitZZZ.sECLIPSE_PROJECT_NAME);						
-			objHelp = new KernelConfigHelpLineZZZ("comment:","Kommentar","Kommentar für den Commit");
-			objHelp.setHeaderLine(objHeaderLine);
-			listaReturn.add(objHelp);
 			objHelp = new KernelConfigHelpLineZZZ("project:","Projekt","Name des Projekts im Repository");		
 			listaReturn.add(objHelp);
 			objHelp = new KernelConfigHelpLineZZZ("rl:","Dateipfad","Pfad zum lokalen Repository");
 			listaReturn.add(objHelp);
 			
+			//Nur fuer den UpkeeperLocal
 			objHeaderLine= new KernelConfigHeaderLineZZZ(1,"Aktionen aus: " + IWorkspaceProjectJazXJgitZZZ.sECLIPSE_PROJECT_NAME);
-			objHelp = new KernelConfigHelpLineZZZ("commit","Commit","Änderungen an das lokale Repository übertragen");		
-			objHelp.setHeaderLine(objHeaderLine);
-			listaReturn.add(objHelp);
-			objHelp = new KernelConfigHelpLineZZZ("resolveConflict","Konfliktauflösung per Konflikttyp","Löse den Konflikt. Berücksichtige dabei per Flag übergebene Strategien. Optionen sind a) ALL b) 1 Wert aus NONE, CONTENT, DELETE_BY_THEIRS, DELETE_BY_OURS, ADD_ADD, RENAME_DELETE, RENAME_RENAME, BINARY  C) MARKED Zum Auslesen der Konfliktmarker in Dateien D) ALL_MARKED als Kombination von MARKED und ALL");
-			listaReturn.add(objHelp);
-			objHelp = new KernelConfigHelpLineZZZ("resolveConflictByScanner","Konfliktauflösung per Konflikttyp STAGE im Repository.","Löse den Konflikt auf für Dateien, die den entsprechenden Status im internen Verzeichis von GIT haben. 1 Wert aus 1 Wert aus NONE, CONTENT, DELETE_BY_THEIRS, DELETE_BY_OURS, ADD_ADD, RENAME_DELETE, RENAME_RENAME, BINARY. Werte entsprechen dem Enum EnumGitConflictTypeZZZ.");
-			listaReturn.add(objHelp);
-			
-			objHelp = new KernelConfigHelpLineZZZ("resolveConflictMarked","Konfliktauflösung per Markierung","Löse den Konflikt anhand der Markierungen in der angegebenen Datei auf, brücksichtige dabei per Flag übergebene Strategien.");
-			listaReturn.add(objHelp);			
-			objHelp = new KernelConfigHelpLineZZZ("resolveConflictMarkedCommit","Konfliktauflösung per Markierung und Commit","Löse den Konflikt anhand der Markierungen in der angegebenen Datei auf, brücksichtige dabei per Flag übergebene Strategien UND sofort die Änderungen an das lokale Repository übertragen");
-			listaReturn.add(objHelp);
-
-			objHelp = new KernelConfigHelpLineZZZ("searchConflictFiles:","Suche nach Konfliktdateien. Optionen sind a) Marked b)... siehe searchConflictFilesByScan","Suche nach Dateien, die Konfliktmarkierungen enthalten entweder in der Datei selbst (marked) oder im internen Verzeichnis von GIT");
-			listaReturn.add(objHelp);	
-			objHelp = new KernelConfigHelpLineZZZ("searchConflictFilesByScan","Suche nach Konfliktdateien per STAGE im Repository","Suche nach Dateien, die den entsprechenden Status im internen Verzeichis von GIT haben. 1 Wert aus NONE, CONTENT, DELETE_BY_THEIRS, DELETE_BY_OURS, ADD_ADD, RENAME_DELETE, RENAME_RENAME, BINARY. Werte entsprechen dem Enum EnumGitConflictTypeZZZ.");
-			listaReturn.add(objHelp);
-			objHelp = new KernelConfigHelpLineZZZ("searchConflictMarkedFiles","Suche nach Dateien mit Konfliktmarkierung","Suche nach Dateien, die Konfliktmarkierungen enthalten");
-			listaReturn.add(objHelp);	
-			objHelp = new KernelConfigHelpLineZZZ("searchConflictFilesDeleted","Suche nach 'Deleted_Theirs' Konfliktdateien","Suche nach Dateien, die den Status 'DELTED_THEIRS' im Repository haben.");
-			listaReturn.add(objHelp);	
-			objHelp = new KernelConfigHelpLineZZZ("status","Status","Status des rl: Repositories");		
-			listaReturn.add(objHelp);
-			
-			
-			//Nur fuer den ConflictResolver
-			objHelp = new KernelConfigHelpLineZZZ("filepath:","Dateipfad","Pfad zur Datei mit dem Konflikt");
+			objHelp = new KernelConfigHelpLineZZZ("ensureConnectionType","Stelle das Repository um","Repository auf angegebenen Verbindungstyp umstellen. Definierte Verbindungstypen sind: " + JgitStarterSSH.sPROTOCOL +", " + JgitStarterHTTPS.sPROTOCOL + ", " + JgitStarterGIT.sPROTOCOL);
 			listaReturn.add(objHelp);
 		}//end main:
 		return listaReturn;
@@ -141,8 +119,110 @@ public class ConfigUpkeeperLocalJGIT extends AbstractConfigStarterAuthentificate
 			if(objOpt==null) break main;
 			if(objOpt.getFlag("isLoaded")==false) break main;
 			
-			sReturn = objOpt.readValue("ensureConnectionType");			
+			String sTargetConnectionType = objOpt.readValue("ensureConnectionType");
+			switch(sTargetConnectionType) {
+				case JgitStarterSSH.sPROTOCOL:
+					sReturn = "ensureConnectionType";
+					break;
+				case JgitStarterHTTPS.sPROTOCOL:
+					sReturn = "ensureConnectionType";
+					break;
+				case JgitStarterGIT.sPROTOCOL:
+					sReturn = "ensureConnectionType";
+					break;				
+				default:
+					ExceptionZZZ ez = new ExceptionZZZ("Connection type not handled yet '" + sTargetConnectionType, iERROR_PARAMETER_VALUE, ConfigUpkeeperLocalJGIT.class, ReflectCodeZZZ.getMethodCurrentName());
+					throw ez;
+			}
 		}//end main:		
 		return sReturn;
 	}	
+	
+	@Override
+	public String readConnectionTypeEnsured() throws ExceptionZZZ{
+		String sReturn = null;
+		main:{
+			boolean bReturn = false;
+			
+			GetOptZZZ objOpt = this.getOptObject();
+			if(objOpt==null) break main;
+			if(objOpt.getFlag("isLoaded")==false) break main;
+			
+			bReturn = this.isConnectionTypeEnsuredGIT();
+			if(bReturn) {
+				sReturn = JgitStarterGIT.sPROTOCOL;
+				break main;
+			}
+			
+			bReturn = this.isConnectionTypeEnsuredHTTPS();
+			if(bReturn) {
+				sReturn = JgitStarterHTTPS.sPROTOCOL;
+				break main;
+			}
+			
+			bReturn = this.isConnectionTypeEnsuredSSH();
+			if(bReturn) {
+				sReturn = JgitStarterSSH.sPROTOCOL;
+				break main;
+			}
+			
+			sReturn = this.getConnectionTypeEnsuredDefault();			
+		}//end main:		
+		return sReturn;
+	}
+	
+	//++++++++++++++++++++++++++++++++++++++++++++++++
+	@Override
+	public String getConnectionTypeEnsuredDefault() throws ExceptionZZZ{
+		return "ssh";
+	}
+	
+	
+	@Override
+	public boolean isConnectionTypeEnsuredSSH() throws ExceptionZZZ{
+		boolean bReturn = false;
+		main:{
+			GetOptZZZ objOpt = this.getOptObject();
+			if(objOpt==null) break main;
+			if(objOpt.getFlag("isLoaded")==false) break main;
+			
+			String sReturn = objOpt.readValue("ensureConnectionType");			
+			if(StringZZZ.isEmpty(sReturn)) break main;
+			if(sReturn.equalsIgnoreCase(JgitStarterSSH.sPROTOCOL)) bReturn = true;
+			
+		}//end main:		
+		return bReturn;
+	}
+	
+	@Override
+	public boolean isConnectionTypeEnsuredHTTPS() throws ExceptionZZZ{
+		boolean bReturn = false;
+		main:{
+			GetOptZZZ objOpt = this.getOptObject();
+			if(objOpt==null) break main;
+			if(objOpt.getFlag("isLoaded")==false) break main;
+			
+			String sReturn = objOpt.readValue("ensureConnectionType");			
+			if(StringZZZ.isEmpty(sReturn)) break main;
+			if(sReturn.equalsIgnoreCase(JgitStarterHTTPS.sPROTOCOL)) bReturn = true;
+			
+		}//end main:		
+		return bReturn;
+	}
+	
+	@Override
+	public boolean isConnectionTypeEnsuredGIT() throws ExceptionZZZ{
+		boolean bReturn = false;
+		main:{
+			GetOptZZZ objOpt = this.getOptObject();
+			if(objOpt==null) break main;
+			if(objOpt.getFlag("isLoaded")==false) break main;
+
+			String sReturn = objOpt.readValue("ensureConnectionType");			
+			if(StringZZZ.isEmpty(sReturn)) break main;
+			if(sReturn.equalsIgnoreCase(JgitStarterGIT.sPROTOCOL)) bReturn = true;
+			
+		}//end main:		
+		return bReturn;
+	}
 }

@@ -25,6 +25,7 @@ import use.jgit.AbstractJgitStarterRemote;
 import use.jgit.IJgitStarterEnabledZZZ;
 import use.jgit.JgitStarterMain;
 import use.jgit.common.IMergeResultResolvedZZZ;
+import use.jgit.config.IConfigLocalJGIT;
 import use.jgit.config.IConfigStarterLocalJGIT;
 import use.jgit.config.IConfigStarterRemoteJGIT;
 import use.jgit.manage.protocol.git.JgitRepositoryManagerGIT;
@@ -64,7 +65,7 @@ public class JgitStarterGIT<T> extends AbstractJgitStarterRemote<T> implements I
 	}
 	
 	@Override
-	public boolean createGit(IConfigStarterLocalJGIT objConfig) throws ExceptionZZZ{
+	public boolean createGit(IConfigLocalJGIT objConfig) throws ExceptionZZZ{
 		boolean bReturn = false;
 		main:{	
 			//Wichtig: Konfiguration der sshFactory

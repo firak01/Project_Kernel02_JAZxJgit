@@ -35,7 +35,7 @@ import use.jgit.util.JgitUtilZZZ;
 //Zwar muss nun auch ein Commit gemacht werden, aber das ist zuviel
 //public class JgitResolver<T> extends AbstractJgitStarter<T> implements IJgitResolver, IJgitResolverEnabled{
 
-//Also nutze daraus alles was für den Commit wichtig ist.
+//Also nutze daraus alles was für den Commit wichtig ist. Darum von "StarterLocal" erben und nicht lediglich von "Local".
 public class JgitResolverLocalGIT<T> extends AbstractJgitStarterLocal<T> implements IJgitResolver, IJgitResolverEnabled{
 	private static final long serialVersionUID = 521157607363069534L;	
 	private List<File> listFile=null; //Liste von Dateien, hier die Dateien mit Konfliktmarker

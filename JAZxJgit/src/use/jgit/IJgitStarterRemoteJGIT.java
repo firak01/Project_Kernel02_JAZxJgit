@@ -3,18 +3,23 @@ package use.jgit;
 import org.eclipse.jgit.api.Git;
 import org.eclipse.jgit.api.errors.CheckoutConflictException;
 import org.eclipse.jgit.api.errors.TransportException;
+import org.eclipse.jgit.lib.Repository;
 import org.eclipse.jgit.transport.CredentialsProvider;
 
 import basic.zBasic.ExceptionZZZ;
 import use.jgit.config.IConfigJGIT;
 import use.jgit.config.IConfigStarterLocalJGIT;
 import use.jgit.config.IConfigStarterRemoteJGIT;
+import use.jgit.config.IConfigWithAuthentificationJGIT;
 
 public interface IJgitStarterRemoteJGIT extends IJgitStarterAuthentificated {
 	final static String sREPOSITORY_REMOTE_ALIAS_DEFAULT = IConfigStarterRemoteJGIT.sREPOSITORY_REMOTE_ALIAS_DEFAULT;
 		
 	//+++ Arbeiten mit dem REMOTE Repository-Object, etc.
+	//+++ Wichtig diese Methoden zu überschreiben, denn hier wird aufgerufen JGitUtilZZZ.ensureRemoteExists(Repository repo, String sRepositoryRemoteAliasIn, String sRepositoryRemoteUrl, String sRepositoryRemoteBranchIn, boolean bOverwrite)
+	//                                             Damit wird sichergestellt, das das gewünschte Protokoll im Repository eingestellt und verwendet wird.
 	public boolean configureGit(IConfigStarterRemoteJGIT objConfig) throws ExceptionZZZ;	
+	public boolean createGit(IConfigStarterRemoteJGIT objConfig) throws ExceptionZZZ;
 	
 	//+++ Arbeit mit dem GitObject, etc.	
 	//nur HTTPS+SSH Objekte

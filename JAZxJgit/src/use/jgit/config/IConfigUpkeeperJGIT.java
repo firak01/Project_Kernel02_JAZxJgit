@@ -7,7 +7,7 @@ import use.jgit.start.protocol.git.JgitStarterGIT;
 import use.jgit.start.protocol.https.JgitStarterHTTPS;
 import use.jgit.start.protocol.ssh.JgitStarterSSH;
 
-public interface IConfigUpkeeperJGIT extends IConfigStarterLocalJGIT{
+public interface IConfigUpkeeperJGIT extends IConfigJGIT{//IConfigStarterLocalJGIT{
 
 	//#####################################################################
 	//####### Konfiguration der Argumgentuebergabe von aussen an das Program (s. GetOptZZZ).
@@ -16,13 +16,14 @@ public interface IConfigUpkeeperJGIT extends IConfigStarterLocalJGIT{
 	//        Entsprechend wird ein Wert ohne "|" gesehen.
 	//Merke2: Es ist auch moeglich Argumente mit mehr als 2 Zeichen zu definieren.
 	//final static String sPATTERN4GIT_RESOLVER_DEFAULT="help|?|printLevel:status|commit|searchConflictFiles:searchConflictFilesByScan:searchConflictFilesMarked|searchConflictFilesDeleted|resolveConflict:resolveSearchedConflict:resolveConflictByScanner:resolveSearchedConflictDeleted|resolveSearchedConflictMarked|resolveSearchedConflictMarkedCommit|rl:project:filepath:comment.";
-	final static String sPATTERN4GIT_UPKEEPER_DEFAULT=IKernelConfigZZZ.sPATTERN4CONFIG_DEFAULT + "rl:project:"  + JgitStarterSSH.sPROTOCOL +"|" + JgitStarterHTTPS.sPROTOCOL + "|" + JgitStarterGIT.sPROTOCOL +"|" +"ensureConnectionType|"; 
+	
+	//Merke: 20261219: Das Protokoll wird nun als Wert übergeben. Damit kann von der Architektur her diese Action beliebig kombiniert werden.
+	//final static String sPATTERN4GIT_UPKEEPER_DEFAULT=IKernelConfigZZZ.sPATTERN4CONFIG_DEFAULT + "rl:project:"  + JgitStarterSSH.sPROTOCOL +"|" + JgitStarterHTTPS.sPROTOCOL + "|" + JgitStarterGIT.sPROTOCOL +"|" +"ensureConnectionType|"; 
+	final static String sPATTERN4GIT_UPKEEPER_DEFAULT=IKernelConfigZZZ.sPATTERN4CONFIG_DEFAULT + "rl:project:ensureConnectionType:";
 	                                                //Aktionen;
-													//conflict = löse in einer angegebenen die angezeigten Konflikte automatisch
-	                                                //           Konflikte werden in einer Datei mit <<<< oder >>>> angezeigt, etc.
 													//rl       = Pfad zum lokalen repository
 													//project  = Name des Projekts... gleich Verzeichnis unterhalb des lokalen Repositories
-													//filepath = Gefolgt von dem Pfad zu der Datei, die den Konflikt hat. 
+													//ensureConnectionType = Name des neuen ConnectionType, entweder JgitStarterSSH.sPROTOCOL, JgitStarterHTTPS.sPROTOCOL oder JgitStarterGIT.sPROTOCOL
 	
 													//Merke: sPATTERN4FLAG_DEFAULT besteht aus
 	                                              	//z = Flags, die dann JSON aehnlich uebergeben werden
@@ -36,12 +37,12 @@ public interface IConfigUpkeeperJGIT extends IConfigStarterLocalJGIT{
 	//Problem: gleiche wie IConfigWithAuthentificationJGIT "REDUNDANZ"!!!
 	//Es müsste also so etwas wie IConfigWithAUthentficateion extends IConfigWithConnectionType extends IConfigSTarterLocal 
 	//                            als Vererbungshierarchie aufgebaut werden.
-	public String getConnectionTypeDefault() throws ExceptionZZZ;
-	public String readConnectionType() throws ExceptionZZZ;	
+	public String getConnectionTypeEnsuredDefault() throws ExceptionZZZ;
+	public String readConnectionTypeEnsured() throws ExceptionZZZ;	
 	
-	public boolean isConnectionTypeSSH() throws ExceptionZZZ;
-	public boolean isConnectionTypeHTTPS() throws ExceptionZZZ;
-	public boolean isConnectionTypeGIT() throws ExceptionZZZ;
+	public boolean isConnectionTypeEnsuredSSH() throws ExceptionZZZ;
+	public boolean isConnectionTypeEnsuredHTTPS() throws ExceptionZZZ;
+	public boolean isConnectionTypeEnsuredGIT() throws ExceptionZZZ;
 	
 	public String readActionEnsureConnectionType() throws ExceptionZZZ;
 	
