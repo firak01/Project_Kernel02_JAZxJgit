@@ -40,7 +40,7 @@ import use.jgit.start.protocol.ssh.JgitStarterSSH;
  * @author lindhauer
  *
  */
-public class ConfigUpkeeperLocalJGIT extends AbstractConfigStarterAuthentificatedJGIT implements IConfigUpkeeperJGIT{
+public class ConfigUpkeeperLocalJGIT extends AbstractConfigStarterLocalJGIT implements IConfigUpkeeperJGIT{
 	private static final long serialVersionUID = 5176350334837106190L;
 
 	public ConfigUpkeeperLocalJGIT() throws ExceptionZZZ{

@@ -6,9 +6,10 @@ import java.util.List;
 import org.eclipse.jgit.api.Git;
 
 import basic.zBasic.ExceptionZZZ;
+import use.jgit.IJgitStarterLocal;
 import use.jgit.config.IConfigResolverJGIT;
 
-public interface IJgitResolver {
+public interface IJgitResolver extends IJgitStarterLocal{
 	
 	//#### Konflikte aufgrund des StageState auflösen, also entweder Deletedid... oder Conflictid...
 	public boolean resolveConflictit(IConfigResolverJGIT objConfig, String sConflictType) throws ExceptionZZZ;	

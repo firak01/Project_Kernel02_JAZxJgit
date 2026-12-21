@@ -5,7 +5,7 @@ import org.eclipse.jgit.transport.CredentialsProvider;
 
 import basic.zBasic.ExceptionZZZ;
 import use.jgit.config.IConfigStarterLocalJGIT;
-import use.jgit.config.IConfigWithAuthentificationJGIT;
+import use.jgit.config.IConfigAuthentificatedJGIT;
 
 public interface IJgitStarterAuthentificated  extends IJgitStarterLocal{
 	
@@ -50,10 +50,10 @@ public interface IJgitStarterAuthentificated  extends IJgitStarterLocal{
 	
 	
 	//+++ Konfiguration mit Konfigurationsobjekt
-	public boolean configureGit(IConfigWithAuthentificationJGIT objConfig) throws ExceptionZZZ;
-	public boolean configureRepositoryLocal(IConfigWithAuthentificationJGIT objConfig) throws ExceptionZZZ;
+	public boolean configureGit(IConfigAuthentificatedJGIT objConfig) throws ExceptionZZZ;
+	public boolean configureRepositoryLocal(IConfigAuthentificatedJGIT objConfig) throws ExceptionZZZ;
 	
 	//+++ Zusätzliche Konfiguration, z.B isBareRepository
 	//    Diese wird pro Klasse überschreibbar gemacht.
-	public boolean configureGitCustom(IConfigWithAuthentificationJGIT objConfig) throws ExceptionZZZ;	
+	public boolean configureGitCustom(IConfigAuthentificatedJGIT objConfig) throws ExceptionZZZ;	
 }

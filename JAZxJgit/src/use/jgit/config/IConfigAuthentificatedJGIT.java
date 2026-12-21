@@ -4,7 +4,7 @@ import java.io.File;
 
 import basic.zBasic.ExceptionZZZ;
 
-public interface IConfigWithAuthentificationJGIT  extends IConfigStarterLocalJGIT{
+public interface IConfigAuthentificatedJGIT  extends IConfigLocalJGIT{
 	//##################################
 	//Auslesen von Argumenten aus der Kommandozeile
 	public String getConnectionTypeDefault() throws ExceptionZZZ;

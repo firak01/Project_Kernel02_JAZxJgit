@@ -24,9 +24,9 @@ public class TestHelperGIT extends TestHelper {
 		//Für die unterschiedlichen Entwicklungsumgebungen die passende Konfiguration bereitstellen.
 		//IDEE: ArrayList der möglichen Konfigurationsobjekte erstellen und durchgehen.
 		List<IConfigRepositoryManagerLocalJGIT> listConfig = new ArrayList<IConfigRepositoryManagerLocalJGIT>();
-		listConfig.add(new ConfigRepositoryManager4TestGIT_onAny());
-		listConfig.add(new ConfigRepositoryManager4TestGIT_onDEV04());
-		listConfig.add(new ConfigRepositoryManager4TestGIT_onTUBAF());
+		listConfig.add(new ConfigRepositoryManagerLocal4TestGIT_onAny());
+		listConfig.add(new ConfigRepositoryManagerLocal4TestGIT_onDEV04());
+		listConfig.add(new ConfigRepositoryManagerLocal4TestGIT_onTUBAF());
 		
 		for(IConfigRepositoryManagerLocalJGIT objConfigRepoManagerTemp : listConfig) {
 			String sRepoLocalBase = objConfigRepoManagerTemp.readRepositoryLocalBaseDirectory();

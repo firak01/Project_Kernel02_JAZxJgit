@@ -10,7 +10,7 @@ import basic.zBasic.ExceptionZZZ;
 import use.jgit.config.IConfigJGIT;
 import use.jgit.config.IConfigStarterLocalJGIT;
 import use.jgit.config.IConfigStarterRemoteJGIT;
-import use.jgit.config.IConfigWithAuthentificationJGIT;
+import use.jgit.config.IConfigAuthentificatedJGIT;
 
 public interface IJgitStarterRemoteJGIT extends IJgitStarterAuthentificated {
 	final static String sREPOSITORY_REMOTE_ALIAS_DEFAULT = IConfigStarterRemoteJGIT.sREPOSITORY_REMOTE_ALIAS_DEFAULT;

@@ -6,7 +6,7 @@ import use.jgit.start.protocol.git.JgitStarterGIT;
 import use.jgit.start.protocol.https.JgitStarterHTTPS;
 import use.jgit.start.protocol.ssh.JgitStarterSSH;
 
-public interface IConfigStarterRemoteJGIT extends IConfigWithAuthentificationJGIT{
+public interface IConfigStarterRemoteJGIT extends IConfigStarterLocalJGIT{
 
 	//#####################################################################
 	//####### Konfiguration der Argumgentuebergabe von aussen an das Program (s. GetOptZZZ).

@@ -9,14 +9,14 @@ import use.jgit.manage.protocol.https.JgitRepositoryManagerHTTPS;
  * @author Fritz Lindhauer
  *
  */
-public class ConfigRepositoryManager4TestHTTPS_onAny  extends ConfigRepositoryManager4TestGIT_onAny{
+public class ConfigRepositoryManagerLocal4TestHTTPS_onAnyB  extends ConfigRepositoryManagerLocal4TestGIT_onAny{
 	private static final long serialVersionUID = 662451230649662545L;
 
-	public ConfigRepositoryManager4TestHTTPS_onAny() throws ExceptionZZZ {
+	public ConfigRepositoryManagerLocal4TestHTTPS_onAnyB() throws ExceptionZZZ {
 		super();		
 	}
 	
-	public ConfigRepositoryManager4TestHTTPS_onAny(String[] saArg) throws ExceptionZZZ {
+	public ConfigRepositoryManagerLocal4TestHTTPS_onAnyB(String[] saArg) throws ExceptionZZZ {
 		super(saArg); 
 	} 
 	
@@ -53,10 +53,6 @@ public class ConfigRepositoryManager4TestHTTPS_onAny  extends ConfigRepositoryMa
 		return JgitRepositoryManagerHTTPS.sPROTOCOL;
 	}
 	
-	@Override
-	public String readPersonalAccessToken() throws ExceptionZZZ{
-		return System.getenv("sPATZZZ");
-	}
 	
 	//### aus IConfigRepositoryManagerJGIT
 	

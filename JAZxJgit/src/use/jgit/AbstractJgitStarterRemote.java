@@ -35,7 +35,7 @@ import basic.zBasic.util.machine.EnvironmentZZZ;
 import use.jgit.IJgitStarterEnabledZZZ.FLAGZLOCAL;
 import use.jgit.config.IConfigJGIT;
 import use.jgit.config.IConfigLocalJGIT;
-import use.jgit.config.IConfigWithAuthentificationJGIT;
+import use.jgit.config.IConfigAuthentificatedJGIT;
 import use.jgit.start.protocol.ssh.JGitSshConfigZZZ;
 import use.jgit.start.protocol.ssh.JgitStarterSSH;
 import use.jgit.config.IConfigStarterLocalJGIT;
@@ -54,7 +54,7 @@ public abstract class AbstractJgitStarterRemote<T> extends AbstractJgitStarterAu
 		boolean bReturn = false;
 		main:{		
 			//bReturn = super.configureGit((IConfigStarterLocalJGIT) objConfig);
-			bReturn = super.configureGit((IConfigWithAuthentificationJGIT) objConfig);
+			bReturn = super.configureGit((IConfigAuthentificatedJGIT) objConfig);
 			
 			//+++ Prüfe, ob https oder ssh in der .git\config Datei steht
 			//Stelle sicher, dass das gewünschte Protokoll passt. Also: Die URL in die Konfiguration eintragen.

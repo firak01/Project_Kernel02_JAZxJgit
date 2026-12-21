@@ -33,15 +33,15 @@ import basic.zKernel.config.help.IKernelConfigHelpLineZZZ;
  * @author lindhauer
  *
  */
-public abstract class AbstractConfigRepositoryManagerJGIT extends AbstractConfigStarterAuthentificatedJGIT implements IConfigRepositoryManagerLocalJGIT{
+public abstract class AbstractConfigRepositoryManagerLocalJGIT extends AbstractConfigAuthentificatedLocalJGIT  implements IConfigRepositoryManagerLocalJGIT{ //AbstractConfigStarterLocalJGIT implements IConfigRepositoryManagerLocalJGIT{ 
 	private static final long serialVersionUID = 1229381223690096548L;
 	
 	protected boolean bRepositoryBare = false;
 	
-	public AbstractConfigRepositoryManagerJGIT() throws ExceptionZZZ{
+	public AbstractConfigRepositoryManagerLocalJGIT() throws ExceptionZZZ{
 		super();
 	}
-	public AbstractConfigRepositoryManagerJGIT(String[] saArg) throws ExceptionZZZ {
+	public AbstractConfigRepositoryManagerLocalJGIT(String[] saArg) throws ExceptionZZZ {
 		super(saArg); 
 	} 
 			

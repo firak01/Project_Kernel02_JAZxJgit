@@ -5,7 +5,7 @@ import java.io.File;
 import basic.zBasic.ExceptionZZZ;
 import basic.zKernel.IKernelConfigZZZ;
 
-public interface IConfigStarterLocalJGIT extends IConfigLocalJGIT{
+public interface IConfigStarterLocalJGIT extends IConfigAuthentificatedJGIT{
 	//##################################
 	//Auslesen von Argumenten aus der Kommandozeile
 	

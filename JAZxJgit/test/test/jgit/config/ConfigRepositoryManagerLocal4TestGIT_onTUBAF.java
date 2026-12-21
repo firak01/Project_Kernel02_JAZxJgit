@@ -1,16 +1,16 @@
 package test.jgit.config;
 
 import basic.zBasic.ExceptionZZZ;
-import use.jgit.config.AbstractConfigRepositoryManagerJGIT;
+import use.jgit.config.AbstractConfigRepositoryManagerLocalJGIT;
 
-public class ConfigRepositoryManager4TestGIT_onDEV04  extends AbstractConfigRepositoryManagerJGIT{
+public class ConfigRepositoryManagerLocal4TestGIT_onTUBAF  extends AbstractConfigRepositoryManagerLocalJGIT{
 	private static final long serialVersionUID = 662451230649662545L;
 
-	public ConfigRepositoryManager4TestGIT_onDEV04() throws ExceptionZZZ {
+	public ConfigRepositoryManagerLocal4TestGIT_onTUBAF() throws ExceptionZZZ {
 		super();		
 	}
 	
-	public ConfigRepositoryManager4TestGIT_onDEV04(String[] saArg) throws ExceptionZZZ {
+	public ConfigRepositoryManagerLocal4TestGIT_onTUBAF(String[] saArg) throws ExceptionZZZ {
 		super(saArg); 
 	} 
 	
@@ -28,14 +28,16 @@ public class ConfigRepositoryManager4TestGIT_onDEV04  extends AbstractConfigRepo
 		// TODO Auto-generated method stub
 		return null;
 	}
-		
-
+	
+	
+	
+	
 	//######################################
 	//### Spezielle Argumente, die nix mit dem Kernel zu tun haben
 	//    LOKALE KONFIGURATION
 	//++++++++++++++++++++++++++++++++++++++++++
 	
-	//### aus IConfigProjectZZZ
+	//### IConfigProjectZZZ
 //	@Override
 //	public String getProjectName() throws ExceptionZZZ {
 //		return "Test_repo_JAZxJgit";
@@ -45,13 +47,13 @@ public class ConfigRepositoryManager4TestGIT_onDEV04  extends AbstractConfigRepo
 	public String readProjectName() throws ExceptionZZZ {
 		return "Test_repo_JAZxJgit";
 	}
-		
+	
 	//### aus IConfigStarterLocalJGIT	
 	@Override
 	public String readRepositoryLocalBaseDirectory() throws ExceptionZZZ {				
-		return "C:\\1fgl\\repo\\EclipseOxygen_V02";
+		return "C:\\HIS-Workspace\\1fgl\\repo\\EclipseOxygen";
 	}		
-	
+
 	@Override
 	public String readRepositoryProjectName() throws ExceptionZZZ {
 		return "1fgl_Test_repo_JAZxJgit";
@@ -64,12 +66,13 @@ public class ConfigRepositoryManager4TestGIT_onDEV04  extends AbstractConfigRepo
 		return "master";
 	}
 
+	
 	//++++++++++++++++++++++++++++++++++++++++++++++++	
 	@Override
 	public String readRepositoryRemoteAlias() throws ExceptionZZZ {
 		return "origin";
 	}
-		
+	
 	
 	//### aus IConfigWithAuthentificationJGIT
 	@Override

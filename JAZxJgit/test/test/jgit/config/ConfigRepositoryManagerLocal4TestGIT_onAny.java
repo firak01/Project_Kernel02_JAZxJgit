@@ -1,7 +1,9 @@
 package test.jgit.config;
 
+import java.io.File;
+
 import basic.zBasic.ExceptionZZZ;
-import use.jgit.config.AbstractConfigRepositoryManagerJGIT;
+import use.jgit.config.AbstractConfigRepositoryManagerLocalJGIT;
 import use.jgit.manage.protocol.git.JgitRepositoryManagerLocalGIT;
 import use.jgit.manage.protocol.https.JgitRepositoryManagerHTTPS;
 
@@ -11,14 +13,14 @@ import use.jgit.manage.protocol.https.JgitRepositoryManagerHTTPS;
  * @author Fritz Lindhauer
  *
  */
-public class ConfigRepositoryManager4TestGIT_onAny  extends AbstractConfigRepositoryManagerJGIT{
+public class ConfigRepositoryManagerLocal4TestGIT_onAny  extends AbstractConfigRepositoryManagerLocalJGIT{
 	private static final long serialVersionUID = 662451230649662545L;
 
-	public ConfigRepositoryManager4TestGIT_onAny() throws ExceptionZZZ {
+	public ConfigRepositoryManagerLocal4TestGIT_onAny() throws ExceptionZZZ {
 		super();		
 	}
 	
-	public ConfigRepositoryManager4TestGIT_onAny(String[] saArg) throws ExceptionZZZ {
+	public ConfigRepositoryManagerLocal4TestGIT_onAny(String[] saArg) throws ExceptionZZZ {
 		super(saArg); 
 	} 
 	
@@ -104,5 +106,41 @@ public class ConfigRepositoryManager4TestGIT_onAny  extends AbstractConfigReposi
 	@Override
 	public boolean isRepositoryBare() throws ExceptionZZZ {
 			return true;
+	}
+
+	@Override
+	public String getRepositoryLocalBaseStringDefault() throws ExceptionZZZ {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public File getRepositoryLocalBaseDirectoryDefault() throws ExceptionZZZ {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String getRepositoryProjectNameDefault() throws ExceptionZZZ {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String getRepositoryBranchDefault() throws ExceptionZZZ {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String getRepositoryBranchAll() throws ExceptionZZZ {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String getRepositoryRemoteAliasDefault() throws ExceptionZZZ {
+		// TODO Auto-generated method stub
+		return null;
 	}
 }

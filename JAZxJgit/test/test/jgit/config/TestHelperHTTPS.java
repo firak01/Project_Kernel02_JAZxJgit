@@ -22,7 +22,7 @@ public class TestHelperHTTPS extends TestHelper {
 		//Für die unterschiedlichen Entwicklungsumgebungen die passende Konfiguration bereitstellen.
 		//IDEE: ArrayList der möglichen Konfigurationsobjekte erstellen und durchgehen.
 		List<IConfigRepositoryManagerLocalJGIT> listConfig = new ArrayList<IConfigRepositoryManagerLocalJGIT>();
-		listConfig.add(new ConfigRepositoryManager4TestHTTPS_onAny());
+		listConfig.add(new ConfigRepositoryManagerLocal4TestHTTPS_onAny());
 		//listConfig.add(new ConfigRepositoryManager4TestHTTPS_onDEV04());
 		//listConfig.add(new ConfigRepositoryManager4TestHTTPS_onTUBAF());
 		

@@ -33,7 +33,7 @@ import basic.zKernel.config.help.IKernelConfigHelpLineZZZ;
  * @author lindhauer
  *
  */
-public abstract class AbstractConfigStarterLocalJGIT extends AbstractConfigJGIT implements IConfigStarterLocalJGIT{
+public abstract class AbstractConfigStarterLocalJGIT extends AbstractConfigAuthentificatedJGIT implements IConfigStarterLocalJGIT{
 	private static final long serialVersionUID = 1229381223690096548L;
 	
 	public AbstractConfigStarterLocalJGIT() throws ExceptionZZZ{

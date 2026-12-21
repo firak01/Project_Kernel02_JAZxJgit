@@ -23,7 +23,7 @@ import use.jgit.AbstractJgitLocal;
 import use.jgit.AbstractJgitStarterLocal;
 import use.jgit.JgitResolverMain;
 import use.jgit.JgitStarterMain;
-import use.jgit.config.IConfigWithAuthentificationJGIT;
+import use.jgit.config.IConfigAuthentificatedJGIT;
 import use.jgit.start.protocol.ssh.JgitStarterSSH;
 import use.jgit.config.IConfigJGIT;
 import use.jgit.config.IConfigLocalJGIT;

@@ -17,7 +17,7 @@ import basic.zBasic.util.abstractArray.ArrayUtilZZZ;
 import basic.zBasic.util.datatype.string.StringZZZ;
 import basic.zBasic.util.file.FileEasyZZZ;
 import use.jgit.config.IConfigRepositoryManagerLocalJGIT;
-import use.jgit.config.IConfigWithAuthentificationJGIT;
+import use.jgit.config.IConfigAuthentificatedJGIT;
 import use.jgit.start.protocol.ssh.JGitSshConfigZZZ;
 import use.jgit.start.protocol.ssh.JgitStarterSSH;
 import use.jgit.util.JgitUtilGIT;
@@ -61,7 +61,7 @@ public abstract class AbstractJgitStarterAuthentificated <T> extends AbstractJgi
 	@Override
 	public String getPersonalAccessToken() throws ExceptionZZZ {		
 		if(StringZZZ.isEmpty(this.sPAT)) {
-			IConfigWithAuthentificationJGIT objConfig = (IConfigWithAuthentificationJGIT) this.getConfiguration();			
+			IConfigAuthentificatedJGIT objConfig = (IConfigAuthentificatedJGIT) this.getConfiguration();			
 			return objConfig.readPersonalAccessToken();
 		}else {
 			return this.sPAT;
@@ -72,7 +72,7 @@ public abstract class AbstractJgitStarterAuthentificated <T> extends AbstractJgi
 	@Override
 	public String getRepositoryRemoteAccount() throws ExceptionZZZ {
 		if(StringZZZ.isEmpty(this.sRepositoryRemoteAccount)) {
-			IConfigWithAuthentificationJGIT objConfig = (IConfigWithAuthentificationJGIT) this.getConfiguration();			
+			IConfigAuthentificatedJGIT objConfig = (IConfigAuthentificatedJGIT) this.getConfiguration();			
 			String sReturn = objConfig.readRepositoryRemoteAccount();
 			if(StringZZZ.isEmpty(sReturn)) {
 				String sUrlRepo = this.searchRepositoryRemote();
@@ -92,7 +92,7 @@ public abstract class AbstractJgitStarterAuthentificated <T> extends AbstractJgi
 	@Override
 	public String getConnectionType() throws ExceptionZZZ {
 		if(StringZZZ.isEmpty(this.sConnectionType)) {
-			IConfigWithAuthentificationJGIT objConfig = (IConfigWithAuthentificationJGIT) this.getConfiguration();			
+			IConfigAuthentificatedJGIT objConfig = (IConfigAuthentificatedJGIT) this.getConfiguration();			
 			this.sConnectionType = objConfig.readConnectionType();			
 		}
 		return this.sConnectionType;		
@@ -106,7 +106,7 @@ public abstract class AbstractJgitStarterAuthentificated <T> extends AbstractJgi
 	@Override
 	public String getRepositoryRemoteHost() throws ExceptionZZZ {
 		if(StringZZZ.isEmpty(this.sRepositoryRemoteHost)) {
-			IConfigWithAuthentificationJGIT objConfig = (IConfigWithAuthentificationJGIT) this.getConfiguration();			
+			IConfigAuthentificatedJGIT objConfig = (IConfigAuthentificatedJGIT) this.getConfiguration();			
 			String sReturn = objConfig.readRepositoryRemoteHost();
 			if(StringZZZ.isEmpty(sReturn)) {
 				String sUrlRepo = this.searchRepositoryRemote();
@@ -365,17 +365,17 @@ public abstract class AbstractJgitStarterAuthentificated <T> extends AbstractJgi
 	//###################################################################
 	//#######################################
 	@Override
-	public boolean configureRepositoryLocal(IConfigWithAuthentificationJGIT objConfig) throws ExceptionZZZ {
+	public boolean configureRepositoryLocal(IConfigAuthentificatedJGIT objConfig) throws ExceptionZZZ {
 		return super.configureRepositoryLocal(objConfig);
 	}
 
 	@Override
-	public boolean configureGitCustom(IConfigWithAuthentificationJGIT objConfig) throws ExceptionZZZ {
+	public boolean configureGitCustom(IConfigAuthentificatedJGIT objConfig) throws ExceptionZZZ {
 		return super.configureGitCustom(objConfig);
 	}
 	
 	@Override
-	public boolean configureGit(IConfigWithAuthentificationJGIT objConfig) throws ExceptionZZZ{
+	public boolean configureGit(IConfigAuthentificatedJGIT objConfig) throws ExceptionZZZ{
 		boolean bReturn = false;
 		main:{				
 			//### Soll das lokale Repository konfiguriert haben.			

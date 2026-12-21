@@ -36,13 +36,13 @@ import use.jgit.start.protocol.ssh.JgitStarterSSH;
  * @author lindhauer
  *
  */
-public abstract class AbstractConfigStarterAuthentificatedJGIT extends AbstractConfigStarterLocalJGIT implements IConfigWithAuthentificationJGIT{
+public abstract class AbstractConfigAuthentificatedJGIT extends AbstractConfigJGIT implements IConfigAuthentificatedJGIT{
 	private static final long serialVersionUID = 1229381223690096548L;
 		
-	public AbstractConfigStarterAuthentificatedJGIT() throws ExceptionZZZ{
+	public AbstractConfigAuthentificatedJGIT() throws ExceptionZZZ{
 		super();
 	}
-	public AbstractConfigStarterAuthentificatedJGIT(String[] saArg) throws ExceptionZZZ {
+	public AbstractConfigAuthentificatedJGIT(String[] saArg) throws ExceptionZZZ {
 		super(saArg); 
 	} 
 			
