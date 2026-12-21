@@ -4,7 +4,7 @@ import java.io.File;
 
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.util.file.FileEasyZZZ;
-import use.jgit.config.IConfigRepositoryManagerJGIT;
+import use.jgit.config.IConfigRepositoryManagerLocalJGIT;
 import use.jgit.config.IConfigStarterRemoteJGIT;
 import test.jgit.config.ITestHelperConstant;
 import test.jgit.config.TestHelperGIT;
@@ -32,7 +32,7 @@ public class TestRepositoryFactoryHTTPS {
     /**
      * Erstellt Clone A.
      */
-    public static RepositoryContext createCloneA(IConfigRepositoryManagerJGIT configRepositoryManager) throws ExceptionZZZ {
+    public static RepositoryContext createCloneA(IConfigRepositoryManagerLocalJGIT configRepositoryManager) throws ExceptionZZZ {
         File objDirectory = new File(ITestHelperConstant.sDirectoryRepoBaseA);
         return createClone(configRepositoryManager, objDirectory, "CloneA");
     }
@@ -40,7 +40,7 @@ public class TestRepositoryFactoryHTTPS {
     /**
      * Erstellt Clone B.
      */
-    public static RepositoryContext createCloneB(IConfigRepositoryManagerJGIT configRepositoryManager) throws ExceptionZZZ {
+    public static RepositoryContext createCloneB(IConfigRepositoryManagerLocalJGIT configRepositoryManager) throws ExceptionZZZ {
         File objDirectory = new File(ITestHelperConstant.sDirectoryRepoBaseB);
         return createClone(configRepositoryManager, objDirectory, "CloneB");
     }
@@ -48,7 +48,7 @@ public class TestRepositoryFactoryHTTPS {
     /**
      * Erstellt Clone C.
      */
-    public static RepositoryContext createCloneC(IConfigRepositoryManagerJGIT configRepositoryManager) throws ExceptionZZZ {
+    public static RepositoryContext createCloneC(IConfigRepositoryManagerLocalJGIT configRepositoryManager) throws ExceptionZZZ {
         File objDirectory = new File(ITestHelperConstant.sDirectoryRepoBaseC);
         return createClone(configRepositoryManager, objDirectory, "CloneC");
     }
@@ -57,7 +57,7 @@ public class TestRepositoryFactoryHTTPS {
      * Gemeinsame Clone-Erstellung.
      */
     private static RepositoryContext createClone(
-            IConfigRepositoryManagerJGIT configRepositoryManager,
+            IConfigRepositoryManagerLocalJGIT configRepositoryManager,
             File objRepositoryBaseDirectory,
             String sAlias) throws ExceptionZZZ {
 

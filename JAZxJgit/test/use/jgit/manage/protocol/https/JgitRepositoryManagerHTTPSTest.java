@@ -22,7 +22,7 @@ import test.jgit.config.ConfigRepositoryManager4TestGIT_onTUBAF;
 import test.jgit.config.ITestHelperConstant;
 import test.jgit.config.TestHelper;
 import test.jgit.config.TestHelperHTTPS;
-import use.jgit.config.IConfigRepositoryManagerJGIT;
+import use.jgit.config.IConfigRepositoryManagerLocalJGIT;
 import use.jgit.manage.protocol.git.JgitRepositoryManagerGIT;
 import use.jgit.manage.protocol.https.JgitRepositoryManagerHTTPS;
 import use.jgit.resolve.JgitResolverLocalGIT;

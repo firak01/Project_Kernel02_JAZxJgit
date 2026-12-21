@@ -3,7 +3,7 @@ package test.jgit.config;
 import java.io.File;
 
 import basic.zBasic.ExceptionZZZ;
-import use.jgit.IJgitRepositoryManagerJGIT;
+import use.jgit.IJgitRepositoryManagerLocalJGIT;
 import use.jgit.IJgitRepositoryManagerZZZ;
 import use.jgit.IJgitStarterRemoteJGIT;
 import use.jgit.config.IConfigStarterRemoteJGIT;
@@ -31,7 +31,7 @@ public class RepositoryContext {
     private File repositoryProjectDirectory;
 
     /** RepositoryManager */
-    private IJgitRepositoryManagerJGIT repositoryManager;
+    private IJgitRepositoryManagerLocalJGIT repositoryManager;
 
     /** Git-Starter */
     private IJgitStarterRemoteJGIT starter;
@@ -77,7 +77,7 @@ public class RepositoryContext {
         return repositoryManager;
     }
 
-    public void setRepositoryManager(IJgitRepositoryManagerJGIT repositoryManager) {
+    public void setRepositoryManager(IJgitRepositoryManagerLocalJGIT repositoryManager) {
         this.repositoryManager = repositoryManager;
     }
 

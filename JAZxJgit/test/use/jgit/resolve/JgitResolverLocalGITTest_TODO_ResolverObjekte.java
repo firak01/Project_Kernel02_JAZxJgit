@@ -9,7 +9,7 @@ import test.jgit.config.ConfigStarterRemote4TestGIT_onAny;
 import test.jgit.config.ITestHelperConstant;
 import test.jgit.config.TestHelper;
 import test.jgit.config.TestHelperGIT;
-import use.jgit.config.IConfigRepositoryManagerJGIT;
+import use.jgit.config.IConfigRepositoryManagerLocalJGIT;
 import use.jgit.manage.protocol.git.JgitRepositoryManagerGIT;
 
 public class JgitResolverLocalGITTest_TODO_ResolverObjekte extends TestCase{
@@ -17,7 +17,7 @@ public class JgitResolverLocalGITTest_TODO_ResolverObjekte extends TestCase{
 	private static String sDirectoryRepoBaseB=ITestHelperConstant.sDirectoryRepoBaseB;
 	
 	//Konfigurationen, je nach Entwicklungsumgebung eine andere
-	private IConfigRepositoryManagerJGIT objConfigRepoManager=null;
+	private IConfigRepositoryManagerLocalJGIT objConfigRepoManager=null;
 	
 	/* (non-Javadoc)
 	 * @see junit.framework.TestCase#setUp()

@@ -1,11 +1,11 @@
 package test.jgit.config;
 
 import junit.framework.TestCase;
-import use.jgit.config.IConfigRepositoryManagerJGIT;
+import use.jgit.config.IConfigRepositoryManagerLocalJGIT;
 import use.jgit.config.IConfigStarterRemoteJGIT;
 
 public abstract class AbstractJgitHTTPSTest extends TestCase{
-    protected IConfigRepositoryManagerJGIT configRepositoryManager;
+    protected IConfigRepositoryManagerLocalJGIT configRepositoryManager;
     protected IConfigStarterRemoteJGIT configStarter;
 
     /* (non-Javadoc)

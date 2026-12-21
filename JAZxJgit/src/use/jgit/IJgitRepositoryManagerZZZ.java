@@ -3,7 +3,7 @@ package use.jgit;
 import java.io.File;
 
 import basic.zBasic.ExceptionZZZ;
-import use.jgit.config.IConfigRepositoryManagerJGIT;
+import use.jgit.config.IConfigRepositoryManagerLocalJGIT;
 import use.jgit.config.IConfigStarterLocalJGIT;
 
 public interface IJgitRepositoryManagerZZZ {
@@ -14,10 +14,12 @@ public interface IJgitRepositoryManagerZZZ {
 	public void isRepositoryBare(boolean bRepositoryBare) throws ExceptionZZZ;
 
 	//KONFIGURATION
-	public boolean configureGit(IConfigRepositoryManagerJGIT objConfig) throws ExceptionZZZ;
-	public boolean configureGitCustom(IConfigRepositoryManagerJGIT objConfig) throws ExceptionZZZ;
+	//... s. erbende Interfaces ...Local, bzw. ...Remote
+	public boolean configureGit(IConfigRepositoryManagerLocalJGIT objConfig) throws ExceptionZZZ;
+	public boolean configureGitCustom(IConfigRepositoryManagerLocalJGIT objConfig) throws ExceptionZZZ;
 	
 	//METHODEN
+	//... s. erbende Interfaces ...Local, bzw. ...Remote
 	public boolean cloneRepositoryTo(File obFileDirectory) throws ExceptionZZZ;
-	public boolean cloneRepositoryTo(IConfigRepositoryManagerJGIT objConfig, File obFileDirectory) throws ExceptionZZZ;
+	public boolean cloneRepositoryTo(IConfigRepositoryManagerLocalJGIT objConfig, File obFileDirectory) throws ExceptionZZZ;
 }

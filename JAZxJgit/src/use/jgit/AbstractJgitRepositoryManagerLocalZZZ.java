@@ -17,18 +17,42 @@ import basic.zBasic.config.IConfigZZZ;
 import basic.zBasic.reflection.code.ReflectCodeZZZ;
 import basic.zBasic.util.datatype.string.StringZZZ;
 import basic.zBasic.util.file.FileEasyZZZ;
-import use.jgit.config.IConfigRepositoryManagerJGIT;
+import use.jgit.config.IConfigRepositoryManagerLocalJGIT;
 import use.jgit.config.IConfigStarterLocalJGIT;
 import use.jgit.start.protocol.ssh.JGitSshConfigZZZ;
 import use.jgit.start.protocol.ssh.JgitStarterSSH;
 import use.jgit.util.JgitUtilHTTPS;
 import use.jgit.util.JgitUtilZZZ;
 
-public abstract class AbstractJgitRepositoryManagerZZZ<T> extends AbstractJgitStarterAuthentificated<T> implements IJgitRepositoryManagerZZZ, IJgitStarterAuthentificatedEnabledZZZ{
+/** Diese Repository Manager setzen ein lokal konfiguriertes Repository voraus.
+ *  Gecloned wird dann zwar aus dem Remote Repository in ein anderes lokales Verzeichnis.
+ *  
+ *  Allgemein für das Klonene eines Repositories:
+ *  Dieses neue Repository kann ggfs. als "bare" konfigiriert werden.
+ *  
+ *  - a bare repository is more space efficient since it has no working tree (it's as space efficient as any repository that has no working tree, though).
+ 
+ 
+Detailierter: 
+Ein Bare Repository ist ein Git-Repository, das ausschließlich die internen Git-Verwaltungsdaten enthält, aber kein ausgechecktes Arbeitsverzeichnis (Working Tree) besitzt.
+
+Es enthält also beispielsweise:
+- Git-Objekte (Commits, Blobs, Trees)
+- Branch-Referenzen
+- Tags
+- Konfiguration
+- Index- und Repository-Verwaltungsinformationen
+Allerdings gibt es keine ausgecheckten Quelldateien, an denen man direkt arbeiten könnte.
+ *  
+ *  
+ * @author Fritz Lindhauer
+ *
+ * @param <T>
+ */
+public abstract class AbstractJgitRepositoryManagerLocalZZZ<T> extends AbstractJgitStarterAuthentificated<T> implements IJgitRepositoryManagerZZZ, IJgitStarterAuthentificatedEnabledZZZ{
 	
 	protected boolean bRepositoryBare = false;
-	
-	
+
 	@Override
 	public boolean isRepositoryBare() throws ExceptionZZZ{
 		return this.bRepositoryBare;
@@ -51,7 +75,7 @@ public abstract class AbstractJgitRepositoryManagerZZZ<T> extends AbstractJgitSt
 	}
 	
 	@Override
-	public boolean configureGitCustom(IConfigRepositoryManagerJGIT objConfig) throws ExceptionZZZ{
+	public boolean configureGitCustom(IConfigRepositoryManagerLocalJGIT objConfig) throws ExceptionZZZ{
 		boolean bReturn = false;
 		main:{
 			
@@ -64,7 +88,7 @@ public abstract class AbstractJgitRepositoryManagerZZZ<T> extends AbstractJgitSt
 
 	//#######################################
 	@Override
-	public boolean configureGit(IConfigRepositoryManagerJGIT objConfig) throws ExceptionZZZ{
+	public boolean configureGit(IConfigRepositoryManagerLocalJGIT objConfig) throws ExceptionZZZ{
 		boolean bReturn = false;
 		main:{				
 			bReturn = super.configureGit(objConfig);
@@ -81,7 +105,7 @@ public abstract class AbstractJgitRepositoryManagerZZZ<T> extends AbstractJgitSt
 		boolean bReturn = false;
 		main:{
 			try {
-				IConfigRepositoryManagerJGIT objConfig = (IConfigRepositoryManagerJGIT) this.getConfiguration();
+				IConfigRepositoryManagerLocalJGIT objConfig = (IConfigRepositoryManagerLocalJGIT) this.getConfiguration();
 				
 				boolean bSuccess = this.configureGit(objConfig);
 				if(!bSuccess) break main;
@@ -90,7 +114,7 @@ public abstract class AbstractJgitRepositoryManagerZZZ<T> extends AbstractJgitSt
 
 				String sUriRemote = this.getRepositoryTotalRemote();
 				if(StringZZZ.isEmpty(sUriRemote)) {
-					ExceptionZZZ ez = new ExceptionZZZ("RepositoryTotalRemote", iERROR_PROPERTY_MISSING, AbstractJgitRepositoryManagerZZZ.class, ReflectCodeZZZ.getMethodCurrentName());
+					ExceptionZZZ ez = new ExceptionZZZ("RepositoryTotalRemote", iERROR_PROPERTY_MISSING, AbstractJgitRepositoryManagerLocalZZZ.class, ReflectCodeZZZ.getMethodCurrentName());
 					throw ez;				
 				}
 				
@@ -123,7 +147,7 @@ public abstract class AbstractJgitRepositoryManagerZZZ<T> extends AbstractJgitSt
 	}
 	
 	@Override
-	public boolean cloneRepositoryTo(IConfigRepositoryManagerJGIT objConfig, File objFileDirectory) throws ExceptionZZZ {
+	public boolean cloneRepositoryTo(IConfigRepositoryManagerLocalJGIT objConfig, File objFileDirectory) throws ExceptionZZZ {
 		boolean bReturn = false;
 		main:{
 			try {
@@ -134,7 +158,7 @@ public abstract class AbstractJgitRepositoryManagerZZZ<T> extends AbstractJgitSt
 
 				String sUriRemote = this.getRepositoryTotalRemote();
 				if(StringZZZ.isEmpty(sUriRemote)) {
-					ExceptionZZZ ez = new ExceptionZZZ("RepositoryTotalRemote", iERROR_PROPERTY_MISSING, AbstractJgitRepositoryManagerZZZ.class, ReflectCodeZZZ.getMethodCurrentName());
+					ExceptionZZZ ez = new ExceptionZZZ("RepositoryTotalRemote", iERROR_PROPERTY_MISSING, AbstractJgitRepositoryManagerLocalZZZ.class, ReflectCodeZZZ.getMethodCurrentName());
 					throw ez;				
 				}
 				

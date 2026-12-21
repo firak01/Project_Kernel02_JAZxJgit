@@ -26,7 +26,7 @@ import test.jgit.config.ITestHelperConstant;
 import test.jgit.config.TestHelper;
 import test.jgit.config.TestHelperGIT;
 import use.jgit.config.IConfigJGIT;
-import use.jgit.config.IConfigRepositoryManagerJGIT;
+import use.jgit.config.IConfigRepositoryManagerLocalJGIT;
 import use.jgit.config.IWorkspaceProjectJazXJgitZZZ;
 import use.jgit.manage.protocol.git.JgitRepositoryManagerGIT;
 import use.jgit.resolve.JgitResolverLocalGIT;
@@ -57,7 +57,7 @@ import use.jgit.start.protocol.git.JgitStarterGIT;
 //			0.2. RepositoryStarter-Konfiguration ausgehend vom neuen, geclonten Repository holen/suchen und zuweisen
 //			configStarter = TestHelperGIT.findStarterRemoteConfiguration_DefinedForRepositoryBaseLocal(objFileRepoBaseLocalNew);
 //
-//I			JgitStarterGIT objStarter = new JgitStarterGIT(configStarter);
+//			JgitStarterGIT objStarter = new JgitStarterGIT(configStarter);
 
 
  */
@@ -66,7 +66,7 @@ public class JgitRepositoryManagerGITTest extends AbstractJgitGITTest{
 	private static String sDirectoryRepoBaseB=ITestHelperConstant.sDirectoryRepoBaseB;
 	
 	//Konfigurationen, je nach Entwicklungsumgebung eine andere
-	private IConfigRepositoryManagerJGIT objConfigRepoManager=null;
+	private IConfigRepositoryManagerLocalJGIT objConfigRepoManager=null;
 		
 	
 	//###################################################

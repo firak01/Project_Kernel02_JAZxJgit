@@ -2,7 +2,7 @@ package use.jgit.config;
 
 import basic.zBasic.ExceptionZZZ;
 
-public interface IConfigRepositoryManagerJGIT extends IConfigWithAuthentificationJGIT{
+public interface IConfigRepositoryManagerZZZ { //Das soll sowohl remote als auch lokal funktionieren... als nicht extends IConfigWithAuthentificationJGIT{
 	//##################################
 	//ist das Repository "bare", das wird für die JUnit-Tests gebraucht
 	//und nicht aus einem Kommandozeilen-Argument ausgelesen

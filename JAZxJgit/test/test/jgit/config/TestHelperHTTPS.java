@@ -11,22 +11,22 @@ import basic.zBasic.util.file.FileEasyZZZ;
 import basic.zBasic.util.system.Syso;
 import basic.zWin32.com.wmi.WMIZZZ;
 import use.jgit.JgitStarterMain;
-import use.jgit.config.IConfigRepositoryManagerJGIT;
+import use.jgit.config.IConfigRepositoryManagerLocalJGIT;
 import use.jgit.config.IConfigStarterRemoteJGIT;
 
 public class TestHelperHTTPS extends TestHelper {
 		
-	public static IConfigRepositoryManagerJGIT findRepositoryManagerConfiguration_DefinedForEnvironmentCurrent() throws ExceptionZZZ{
-		IConfigRepositoryManagerJGIT objConfigRepoManager=null;
+	public static IConfigRepositoryManagerLocalJGIT findRepositoryManagerConfiguration_DefinedForEnvironmentCurrent() throws ExceptionZZZ{
+		IConfigRepositoryManagerLocalJGIT objConfigRepoManager=null;
 		main:{
 		//Für die unterschiedlichen Entwicklungsumgebungen die passende Konfiguration bereitstellen.
 		//IDEE: ArrayList der möglichen Konfigurationsobjekte erstellen und durchgehen.
-		List<IConfigRepositoryManagerJGIT> listConfig = new ArrayList<IConfigRepositoryManagerJGIT>();
+		List<IConfigRepositoryManagerLocalJGIT> listConfig = new ArrayList<IConfigRepositoryManagerLocalJGIT>();
 		listConfig.add(new ConfigRepositoryManager4TestHTTPS_onAny());
 		//listConfig.add(new ConfigRepositoryManager4TestHTTPS_onDEV04());
 		//listConfig.add(new ConfigRepositoryManager4TestHTTPS_onTUBAF());
 		
-		for(IConfigRepositoryManagerJGIT objConfigRepoManagerTemp : listConfig) {
+		for(IConfigRepositoryManagerLocalJGIT objConfigRepoManagerTemp : listConfig) {
 			String sRepoLocalBase = objConfigRepoManagerTemp.readRepositoryLocalBaseDirectory();
 			Syso.println("Suche in dieser Entwicklungsumgebung das Basis Repository: '" + sRepoLocalBase + "'");
 			if(FileEasyZZZ.exists(sRepoLocalBase)){

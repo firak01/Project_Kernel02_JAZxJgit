@@ -290,7 +290,7 @@ public abstract class AbstractJgitLocal<T> extends AbstractObjectWithFlagZZZ<T> 
 			
 			String sRepositoryProjectName = objConfig.readRepositoryProjectName();
 			if(StringZZZ.isEmpty(sRepositoryProjectName) & !bRemoteAliasAvailable){
-				ExceptionZZZ ez = new ExceptionZZZ("Projektname der Repositories", iERROR_PARAMETER_MISSING, JgitStarterSSH.class, ReflectCodeZZZ.getMethodCurrentName());
+				ExceptionZZZ ez = new ExceptionZZZ("Projektname der Repositories", iERROR_PARAMETER_MISSING, AbstractJgitLocal.class, ReflectCodeZZZ.getMethodCurrentName());
 				throw ez;
 			}
 			this.setRepositoryProjectName(sRepositoryProjectName);
@@ -298,7 +298,7 @@ public abstract class AbstractJgitLocal<T> extends AbstractObjectWithFlagZZZ<T> 
 			String sDirectoryRepositoryTotalLocal = FileEasyZZZ.joinFilePathName(sRepositoryLocalBase, sRepositoryProjectName);
 			File objDirectoryRepositoryLocalTotal = new File(sDirectoryRepositoryTotalLocal);
 			if(!objDirectoryRepositoryLocalTotal.exists()){
-				ExceptionZZZ ez = new ExceptionZZZ("Verzeichnis des Repositories existiert nicht '" + sDirectoryRepositoryTotalLocal + "'", iERROR_PARAMETER_VALUE, AbstractJgitStarterRemote.class, ReflectCodeZZZ.getMethodCurrentName());
+				ExceptionZZZ ez = new ExceptionZZZ("Verzeichnis des Repositories existiert nicht '" + sDirectoryRepositoryTotalLocal + "'", iERROR_PARAMETER_VALUE, AbstractJgitLocal.class, ReflectCodeZZZ.getMethodCurrentName());
 				throw ez;
 			}
 			this.setRepositoryTotalLocal(sDirectoryRepositoryTotalLocal);
