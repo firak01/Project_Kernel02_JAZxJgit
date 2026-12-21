@@ -26,7 +26,7 @@ import use.jgit.JgitStarterMain;
 import use.jgit.common.IMergeResultResolvedZZZ;
 import use.jgit.config.IConfigStarterLocalJGIT;
 import use.jgit.config.IConfigStarterRemoteJGIT;
-import use.jgit.manage.protocol.git.JgitRepositoryManagerGIT;
+import use.jgit.manage.protocol.git.JgitRepositoryManagerLocalGIT;
 import use.jgit.manage.protocol.https.JgitRepositoryManagerHTTPS;
 import use.jgit.resolve.EnumSetMappedStrategyMergeConflictUtilZZZ;
 import use.jgit.resolve.IJgitResolverEnabled;

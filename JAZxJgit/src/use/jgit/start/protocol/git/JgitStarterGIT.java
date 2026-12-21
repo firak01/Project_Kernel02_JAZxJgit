@@ -28,7 +28,7 @@ import use.jgit.common.IMergeResultResolvedZZZ;
 import use.jgit.config.IConfigLocalJGIT;
 import use.jgit.config.IConfigStarterLocalJGIT;
 import use.jgit.config.IConfigStarterRemoteJGIT;
-import use.jgit.manage.protocol.git.JgitRepositoryManagerGIT;
+import use.jgit.manage.protocol.git.JgitRepositoryManagerLocalGIT;
 import use.jgit.resolve.EnumSetMappedStrategyMergeConflictUtilZZZ;
 import use.jgit.resolve.IJgitResolverEnabled;
 import use.jgit.resolve.JgitResolverLocalUI;
@@ -52,7 +52,7 @@ import use.jgit.util.JgitUtilZZZ;
  */
 public class JgitStarterGIT<T> extends AbstractJgitStarterRemote<T> implements IJgitStarterGIT{
 	private static final long serialVersionUID = 521157607363069534L;
-	public static final String sPROTOCOL=JgitRepositoryManagerGIT.sPROTOCOL;
+	public static final String sPROTOCOL=JgitRepositoryManagerLocalGIT.sPROTOCOL;
 	
 	//### Konstruktor
 	public JgitStarterGIT() throws ExceptionZZZ {	

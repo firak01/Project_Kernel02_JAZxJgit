@@ -8,14 +8,14 @@ import use.jgit.config.IConfigWithAuthentificationJGIT;
 import use.jgit.start.protocol.git.JgitStarterGIT;
 import use.jgit.util.JgitUtilGIT;
 
-public class JgitRepositoryManagerGIT extends AbstractJgitRepositoryManagerLocalZZZ implements IJgitRepositoryManagerLocalJGIT{
+public class JgitRepositoryManagerLocalGIT extends AbstractJgitRepositoryManagerLocalZZZ implements IJgitRepositoryManagerLocalJGIT{
 	public static final String sPROTOCOL="git";
 	
-	public JgitRepositoryManagerGIT() throws ExceptionZZZ{
+	public JgitRepositoryManagerLocalGIT() throws ExceptionZZZ{
 		super();
 	}
 	
-	public JgitRepositoryManagerGIT(IConfigRepositoryManagerLocalJGIT objConfig) throws ExceptionZZZ {
+	public JgitRepositoryManagerLocalGIT(IConfigRepositoryManagerLocalJGIT objConfig) throws ExceptionZZZ {
 		super();
 		this.setConfiguration(objConfig);
 	}

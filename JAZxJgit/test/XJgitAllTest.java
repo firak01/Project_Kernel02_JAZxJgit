@@ -1,7 +1,7 @@
 import junit.framework.Test;
 import junit.framework.TestSuite;
-import use.jgit.manage.protocol.git.JgitRepositoryManagerGITTest;
-import use.jgit.manage.protocol.https.JgitRepositoryManagerHTTPSTest;
+import use.jgit.manage.protocol.git.JgitRepositoryManagerLocalGITTest;
+import use.jgit.manage.protocol.https.JgitRepositoryManagerLocalHTTPSTest;
 import use.jgit.resolve.JgitResolverLocalGITTest_TODO_ResolverObjekte;
 import use.jgit.start.protocol.git.JgitStarterGITTest;
 
@@ -11,8 +11,8 @@ public class XJgitAllTest {
 			//Merke: Die Tests bilden in ihrer Reihenfolge in etwa die Hierarchie im Framework ab. 
 			//            Dies beim Einf�gen weiterer Tests bitte beachten.         
 			
-			objReturn.addTestSuite(JgitRepositoryManagerGITTest.class);
-			objReturn.addTestSuite(JgitRepositoryManagerHTTPSTest.class);
+			objReturn.addTestSuite(JgitRepositoryManagerLocalGITTest.class);
+			objReturn.addTestSuite(JgitRepositoryManagerLocalHTTPSTest.class);
 			objReturn.addTestSuite(JgitResolverLocalGITTest_TODO_ResolverObjekte.class);
 			objReturn.addTestSuite(JgitStarterGITTest.class);			
 			return objReturn;

@@ -7,7 +7,7 @@ import use.jgit.IJgitRepositoryManagerLocalJGIT;
 import use.jgit.IJgitRepositoryManagerZZZ;
 import use.jgit.IJgitStarterRemoteJGIT;
 import use.jgit.config.IConfigStarterRemoteJGIT;
-import use.jgit.manage.protocol.git.JgitRepositoryManagerGIT;
+import use.jgit.manage.protocol.git.JgitRepositoryManagerLocalGIT;
 import use.jgit.start.protocol.git.IJgitStarterGIT;
 import use.jgit.start.protocol.https.IJgitStarterHTTPS;
 

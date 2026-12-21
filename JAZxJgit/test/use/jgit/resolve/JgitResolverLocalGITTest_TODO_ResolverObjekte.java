@@ -10,7 +10,7 @@ import test.jgit.config.ITestHelperConstant;
 import test.jgit.config.TestHelper;
 import test.jgit.config.TestHelperGIT;
 import use.jgit.config.IConfigRepositoryManagerLocalJGIT;
-import use.jgit.manage.protocol.git.JgitRepositoryManagerGIT;
+import use.jgit.manage.protocol.git.JgitRepositoryManagerLocalGIT;
 
 public class JgitResolverLocalGITTest_TODO_ResolverObjekte extends TestCase{
 	private static String sDirectoryRepoBaseA=ITestHelperConstant.sDirectoryRepoBaseA;
@@ -82,7 +82,7 @@ public class JgitResolverLocalGITTest_TODO_ResolverObjekte extends TestCase{
 			//A) "Längere" Variante: Konfiguration im Konstruktor übergeben
 			Syso.printSection("A) Create Git-Object");
 			try {					
-				JgitRepositoryManagerGIT objRepositoryManager = new JgitRepositoryManagerGIT(objConfigRepoManager);
+				JgitRepositoryManagerLocalGIT objRepositoryManager = new JgitRepositoryManagerLocalGIT(objConfigRepoManager);
 				Git gitByManager = objRepositoryManager.createGitObject();
 				assertNotNull(gitByManager);
 				
@@ -94,7 +94,7 @@ public class JgitResolverLocalGITTest_TODO_ResolverObjekte extends TestCase{
 			//B) "Noch Längere" Variante: Konfiguration übergeben
 			Syso.printSection("B) Create Git-Object");
 			try {
-				JgitRepositoryManagerGIT objRepositoryManager = new JgitRepositoryManagerGIT();
+				JgitRepositoryManagerLocalGIT objRepositoryManager = new JgitRepositoryManagerLocalGIT();
 				objRepositoryManager.configureGit(objConfigRepoManager); 
 				Git gitByManager = objRepositoryManager.createGitObject();
 				assertNotNull(gitByManager);
@@ -106,7 +106,7 @@ public class JgitResolverLocalGITTest_TODO_ResolverObjekte extends TestCase{
 			//C) "Verkürzte" Variante: Konfiguration erst der Methode übergeben.
 			Syso.printSection("C) Create Git-Object");
 			try {
-				JgitRepositoryManagerGIT objRepositoryManager = new JgitRepositoryManagerGIT(objConfigRepoManager);
+				JgitRepositoryManagerLocalGIT objRepositoryManager = new JgitRepositoryManagerLocalGIT(objConfigRepoManager);
 				Git gitByManager = objRepositoryManager.createGitObject(objConfigRepoManager);
 				assertNotNull(gitByManager);
 			}catch(ExceptionZZZ ez){

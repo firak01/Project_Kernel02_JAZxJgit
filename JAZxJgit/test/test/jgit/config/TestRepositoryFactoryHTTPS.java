@@ -8,7 +8,7 @@ import use.jgit.config.IConfigRepositoryManagerLocalJGIT;
 import use.jgit.config.IConfigStarterRemoteJGIT;
 import test.jgit.config.ITestHelperConstant;
 import test.jgit.config.TestHelperGIT;
-import use.jgit.manage.protocol.git.JgitRepositoryManagerGIT;
+import use.jgit.manage.protocol.git.JgitRepositoryManagerLocalGIT;
 import use.jgit.manage.protocol.https.JgitRepositoryManagerHTTPS;
 import use.jgit.start.protocol.git.IJgitStarterGIT;
 import use.jgit.start.protocol.git.JgitStarterGIT;

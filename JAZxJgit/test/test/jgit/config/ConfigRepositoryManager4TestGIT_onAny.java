@@ -2,7 +2,7 @@ package test.jgit.config;
 
 import basic.zBasic.ExceptionZZZ;
 import use.jgit.config.AbstractConfigRepositoryManagerJGIT;
-import use.jgit.manage.protocol.git.JgitRepositoryManagerGIT;
+import use.jgit.manage.protocol.git.JgitRepositoryManagerLocalGIT;
 import use.jgit.manage.protocol.https.JgitRepositoryManagerHTTPS;
 
 /** Hole die Informationen aus den Umgebungsvariablen beim Eclipse Start.
@@ -87,7 +87,7 @@ public class ConfigRepositoryManager4TestGIT_onAny  extends AbstractConfigReposi
 	//### aus IConfigWithAuthentificationJGIT
 	@Override
 	public String readConnectionType() throws ExceptionZZZ {
-		return JgitRepositoryManagerGIT.sPROTOCOL;
+		return JgitRepositoryManagerLocalGIT.sPROTOCOL;
 	}
 	
 	@Override

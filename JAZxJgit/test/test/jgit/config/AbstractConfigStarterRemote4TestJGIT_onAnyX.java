@@ -4,7 +4,7 @@ import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.util.datatype.string.StringZZZ;
 import basic.zKernel.GetOptZZZ;
 import use.jgit.config.AbstractConfigStarterRemoteJGIT;
-import use.jgit.manage.protocol.git.JgitRepositoryManagerGIT;
+import use.jgit.manage.protocol.git.JgitRepositoryManagerLocalGIT;
 import use.jgit.manage.protocol.https.JgitRepositoryManagerHTTPS;
 
 public abstract class AbstractConfigStarterRemote4TestJGIT_onAnyX  extends AbstractConfigStarterRemoteJGIT{
@@ -78,7 +78,7 @@ public abstract class AbstractConfigStarterRemote4TestJGIT_onAnyX  extends Abstr
 	//### aus IConfigWithAuthentificationJGIT
 	@Override
 	public String readConnectionType() throws ExceptionZZZ {
-		return JgitRepositoryManagerGIT.sPROTOCOL;
+		return JgitRepositoryManagerLocalGIT.sPROTOCOL;
 	}
 	
 	@Override

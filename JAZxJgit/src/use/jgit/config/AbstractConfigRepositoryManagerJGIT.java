@@ -38,8 +38,6 @@ public abstract class AbstractConfigRepositoryManagerJGIT extends AbstractConfig
 	
 	protected boolean bRepositoryBare = false;
 	
-	
-	
 	public AbstractConfigRepositoryManagerJGIT() throws ExceptionZZZ{
 		super();
 	}
@@ -75,11 +73,7 @@ public abstract class AbstractConfigRepositoryManagerJGIT extends AbstractConfig
 	//    LOKALE KONFIGURATION
 	//++++++++++++++++++++++++++++++++++++++++++
 
-	//### aus IConfigJGIT
-	
-	//### aus IConfigStarterLocalJGIT	
-	
-	//siehe dort...
+	//### aus IConfigRepositoryManagerZZZZ
 	@Override
 	public void isRepositoryBare(boolean bRepositoryBare) throws ExceptionZZZ {
 		this.bRepositoryBare = bRepositoryBare;
@@ -90,107 +84,5 @@ public abstract class AbstractConfigRepositoryManagerJGIT extends AbstractConfig
 	}
 	
 	//+++++++++++++++++++++++++++++++++++++
-	
-	
-//	//### aus IConfigStarterLocalJGIT	
-//	@Override
-//	public String getRepositoryLocalBaseDefault() throws ExceptionZZZ {
-//		return "."; //Das eigene Projekt-Verzeichnis als Default
-//	}
-//	
-//	@Override
-//	public File getRepositoryLocalBaseDirectoryDefault() throws ExceptionZZZ {
-//		return new File(this.getRepositoryLocalBaseDefault()); //Also das eigene Projekt-Verzeichnis als Default
-//	}
-//	
-//	@Override
-//	public String readRepositoryLocal() throws ExceptionZZZ {		
-//		String sReturn = null;
-//		main:{
-//			GetOptZZZ objOpt = this.getOptObject();
-//			if(objOpt==null) break main;
-//			if(objOpt.getFlag("isLoaded")==false) break main;
-//			
-//			sReturn = objOpt.readValue("rl");
-//			if(sReturn==null){
-//				sReturn = this.getRepositoryLocalBaseDefault();
-//			}
-//		}//end main:		
-//		return sReturn;
-//	}		
-//	
-//	//++++++++++++++++++++++++++++++++++++++++++++
-//	@Override
-//	public String getRepositoryProjectNameDefault() throws ExceptionZZZ {		
-//		return this.getProjectName(); //Einfach als Default, kann ja überschrieben werden.
-//	}
-//		
-//	//++++++++++++++++++++++++++++++++++++++
-//	@Override
-//	public String readRepositoryProjectName() throws ExceptionZZZ {
-//		String sReturn = null;
-//		main:{
-//			GetOptZZZ objOpt = this.getOptObject();
-//			if(objOpt==null) break main;
-//			if(objOpt.getFlag("isLoaded")==false) break main;
-//			
-//			String sProject = objOpt.readValue("project");
-//			if(StringZZZ.isEmpty(sProject)) {
-//				sProject = this.getRepositoryProjectNameDefault();				
-//			}
-//			
-//			sReturn = sProject;
-//		}//end main:		
-//		return sReturn;
-//	}
-//	
-//	//++++++++++++++++++++++++++++++++++++++++++++
-//	@Override
-//	public String getRepositoryBranchDefault() throws ExceptionZZZ {		
-//		return IConfigJGIT.sBRANCH_DEFAULT;
-//	}
-//
-//	@Override
-//	public String getRepositoryBranchAll() throws ExceptionZZZ {		
-//		return IConfigJGIT.sBRANCH_ALL;
-//	}
-//	
-//	//++++++++++++++++++++++++++++++++++++++
-//	@Override
-//	public String readRepositoryBranch() throws ExceptionZZZ {
-//		String sReturn = null;
-//		main:{
-//			GetOptZZZ objOpt = this.getOptObject();
-//			if(objOpt==null) break main;
-//			if(objOpt.getFlag("isLoaded")==false) break main;
-//			
-//			String sBranch = objOpt.readValue("branch");
-//			if(StringZZZ.isEmpty(sBranch)) {
-//				sBranch = this.getRepositoryBranchAll();				
-//			}
-//			sReturn = sBranch;
-//		}//end main:		
-//		return sReturn;
-//	}
-//		
-//	//++++++++++++++++++++++++++++++++++++++++++++++++	
-//	@Override
-//	public String readRepositoryRemoteAlias() throws ExceptionZZZ {
-//		String sReturn = null;
-//		main:{
-//			GetOptZZZ objOpt = this.getOptObject();
-//			if(objOpt==null) break main;
-//			if(objOpt.getFlag("isLoaded")==false) break main;
-//			
-//			sReturn = objOpt.readValue("rra");
-//			if(sReturn==null){
-//				sReturn = this.getRepositoryRemoteAliasDefault();
-//			}
-//		}//end main:		
-//		return sReturn;
-//	}
-//	@Override
-//	public String getRepositoryRemoteAliasDefault() throws ExceptionZZZ {
-//		return IConfigJGIT.sREPOSITORY_REMOTE_ALIAS_DEFAULT;
-//	}
+
 }

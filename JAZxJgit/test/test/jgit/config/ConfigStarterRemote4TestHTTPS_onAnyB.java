@@ -3,7 +3,7 @@ package test.jgit.config;
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.util.datatype.string.StringZZZ;
 import basic.zKernel.GetOptZZZ;
-import use.jgit.manage.protocol.git.JgitRepositoryManagerGIT;
+import use.jgit.manage.protocol.git.JgitRepositoryManagerLocalGIT;
 import use.jgit.manage.protocol.https.JgitRepositoryManagerHTTPS;
 
 public class ConfigStarterRemote4TestHTTPS_onAnyB  extends AbstractConfigStarterRemote4TestJGIT_onAnyX{
