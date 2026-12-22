@@ -106,6 +106,8 @@ public abstract class AbstractJgitStarterLocal<T> extends AbstractJgitAuthentifi
 	public boolean configureGitCustom() throws ExceptionZZZ {
 		boolean bReturn = false;
 		main:{
+			//IConfigZZZ objConfig = this.getConfiguration();
+			//bReturn = this.configureGitCustom((IConfigStarterLocalJGIT) objConfig);
 			IConfigStarterLocalJGIT objConfig = (IConfigStarterLocalJGIT) this.getConfiguration();
 			bReturn = this.configureGitCustom(objConfig);
 		}//end main:
