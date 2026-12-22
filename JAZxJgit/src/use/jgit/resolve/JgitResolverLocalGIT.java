@@ -18,6 +18,8 @@ import basic.zBasic.util.file.txt.stream.FileTextReaderZZZ;
 import basic.zBasic.util.file.txt.stream.FileTextWriterZZZ;
 import basic.zBasic.util.system.Syso;
 import basic.zBasic.util.system.SystemSingletonZZZ;
+import use.jgit.AbstractJgitAuthentificated;
+import use.jgit.AbstractJgitAuthentificatedStarter;
 import use.jgit.AbstractJgitStarterLocal;
 import use.jgit.JgitResolverMain;
 import use.jgit.JgitStarterMain;
@@ -36,7 +38,7 @@ import use.jgit.util.JgitUtilZZZ;
 //public class JgitResolver<T> extends AbstractJgitStarter<T> implements IJgitResolver, IJgitResolverEnabled{
 
 //Also nutze daraus alles was für den Commit wichtig ist. Darum von "StarterLocal" erben und nicht lediglich von "Local".
-public class JgitResolverLocalGIT<T> extends AbstractJgitStarterLocal<T> implements IJgitResolver, IJgitResolverEnabled{
+public class JgitResolverLocalGIT<T> extends AbstractJgitAuthentificatedStarter implements IJgitResolver, IJgitResolverEnabled{//AbstractJgitStarterLocal<T> implements IJgitResolver, IJgitResolverEnabled{
 	private static final long serialVersionUID = 521157607363069534L;	
 	private List<File> listFile=null; //Liste von Dateien, hier die Dateien mit Konfliktmarker
 	private List<String> listasFileSuccess=null; //Liste von Strings, als absoluter Dateipfad

@@ -24,7 +24,7 @@ import test.jgit.config.TestHelper;
 import test.jgit.config.TestHelperHTTPS;
 import use.jgit.config.IConfigRepositoryManagerLocalJGIT;
 import use.jgit.manage.protocol.git.JgitRepositoryManagerLocalGIT;
-import use.jgit.manage.protocol.https.JgitRepositoryManagerHTTPS;
+import use.jgit.manage.protocol.https.JgitRepositoryManagerLocalHTTPS;
 import use.jgit.resolve.JgitResolverLocalGIT;
 import use.jgit.start.protocol.git.JgitStarterGIT;
 
@@ -83,7 +83,7 @@ public class JgitRepositoryManagerLocalHTTPSTest extends AbstractJgitHTTPSTest{
 			//A) "Längere" Variante: Konfiguration im Konstruktor übergeben
 			Syso.printSection("A) Create Git-Object");
 			try {					
-				JgitRepositoryManagerHTTPS objRepositoryManager = new JgitRepositoryManagerHTTPS(configRepositoryManager);
+				JgitRepositoryManagerLocalHTTPS objRepositoryManager = new JgitRepositoryManagerLocalHTTPS(configRepositoryManager);
 				Git gitByManager = objRepositoryManager.createGitObject();
 				assertNotNull(gitByManager);
 				
@@ -131,10 +131,10 @@ public class JgitRepositoryManagerLocalHTTPSTest extends AbstractJgitHTTPSTest{
 			
 			//###################################################
 			//A) "Längere" Variante: Konfiguration im Konstruktor übergeben
-			JgitRepositoryManagerHTTPS objRepositoryManager = null;
+			JgitRepositoryManagerLocalHTTPS objRepositoryManager = null;
 			Syso.printSection("A) CloneRepositoryTo");
 			try {					
-				objRepositoryManager = new JgitRepositoryManagerHTTPS(configRepositoryManager);					
+				objRepositoryManager = new JgitRepositoryManagerLocalHTTPS(configRepositoryManager);					
 			}catch(ExceptionZZZ ez){
 				fail("Method throws an exception." + ez.getMessageLast());
 			}
@@ -172,9 +172,9 @@ public class JgitRepositoryManagerLocalHTTPSTest extends AbstractJgitHTTPSTest{
 			//###################################################
 			//B) "Noch Längere" Variante: Konfiguration übergeben
 			Syso.printSection("B) CloneRepositoryTo");
-			JgitRepositoryManagerHTTPS objRepositoryManager = null;
+			JgitRepositoryManagerLocalHTTPS objRepositoryManager = null;
 			try {
-				objRepositoryManager = new JgitRepositoryManagerHTTPS();
+				objRepositoryManager = new JgitRepositoryManagerLocalHTTPS();
 				objRepositoryManager.configureGit(configRepositoryManager); 
 			}catch(ExceptionZZZ ez){
 				fail("Method throws an exception." + ez.getMessageLast());
@@ -217,9 +217,9 @@ public class JgitRepositoryManagerLocalHTTPSTest extends AbstractJgitHTTPSTest{
 			//###################################################
 			//C) "Verkürzte" Variante: Konfiguration erst der Methode übergeben.
 			Syso.printSection("C) CloneRepositoryTo");
-			JgitRepositoryManagerHTTPS objRepositoryManager = null;
+			JgitRepositoryManagerLocalHTTPS objRepositoryManager = null;
 			try {
-				objRepositoryManager = new JgitRepositoryManagerHTTPS();				
+				objRepositoryManager = new JgitRepositoryManagerLocalHTTPS();				
 			}catch(ExceptionZZZ ez){
 				fail("Method throws an exception." + ez.getMessageLast());
 			}

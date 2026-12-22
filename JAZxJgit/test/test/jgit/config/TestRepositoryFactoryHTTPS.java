@@ -9,7 +9,7 @@ import use.jgit.config.IConfigStarterRemoteJGIT;
 import test.jgit.config.ITestHelperConstant;
 import test.jgit.config.TestHelperGIT;
 import use.jgit.manage.protocol.git.JgitRepositoryManagerLocalGIT;
-import use.jgit.manage.protocol.https.JgitRepositoryManagerHTTPS;
+import use.jgit.manage.protocol.https.JgitRepositoryManagerLocalHTTPS;
 import use.jgit.start.protocol.git.IJgitStarterGIT;
 import use.jgit.start.protocol.git.JgitStarterGIT;
 import use.jgit.start.protocol.https.IJgitStarterHTTPS;
@@ -65,8 +65,8 @@ public class TestRepositoryFactoryHTTPS {
 
         //---------------------------------------------------------
         // RepositoryManager erzeugen
-        JgitRepositoryManagerHTTPS objRepositoryManager =
-                new JgitRepositoryManagerHTTPS(configRepositoryManager);
+        JgitRepositoryManagerLocalHTTPS objRepositoryManager =
+                new JgitRepositoryManagerLocalHTTPS(configRepositoryManager);
 
         //---------------------------------------------------------
         // Clone erzeugen

@@ -27,7 +27,7 @@ import use.jgit.common.IMergeResultResolvedZZZ;
 import use.jgit.config.IConfigStarterLocalJGIT;
 import use.jgit.config.IConfigStarterRemoteJGIT;
 import use.jgit.manage.protocol.git.JgitRepositoryManagerLocalGIT;
-import use.jgit.manage.protocol.https.JgitRepositoryManagerHTTPS;
+import use.jgit.manage.protocol.https.JgitRepositoryManagerLocalHTTPS;
 import use.jgit.resolve.EnumSetMappedStrategyMergeConflictUtilZZZ;
 import use.jgit.resolve.IJgitResolverEnabled;
 import use.jgit.resolve.IJgitResolverEnabled.STRATEGYMERGECONFLICT;
@@ -51,7 +51,7 @@ import use.jgit.util.JgitUtilZZZ;
  */
 public class JgitStarterHTTPS<T> extends AbstractJgitStarterRemote<T> implements IJgitStarterHTTPS{
 	private static final long serialVersionUID = -3594348507412511385L;
-	public static final String sPROTOCOL=JgitRepositoryManagerHTTPS.sPROTOCOL;
+	public static final String sPROTOCOL=JgitRepositoryManagerLocalHTTPS.sPROTOCOL;
 	
 	//### Konstruktor
 	public JgitStarterHTTPS() throws ExceptionZZZ{	

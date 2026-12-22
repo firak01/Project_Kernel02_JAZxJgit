@@ -15,6 +15,29 @@ import use.jgit.config.IConfigAuthentificatedJGIT;
 public interface IJgitStarterRemoteJGIT extends IJgitAuthentificatedStarter {
 	final static String sREPOSITORY_REMOTE_ALIAS_DEFAULT = IConfigStarterRemoteJGIT.sREPOSITORY_REMOTE_ALIAS_DEFAULT;
 		
+	//+++ In der Klasse definierte Werte
+	public String getRepositoryRemoteProtocol() throws ExceptionZZZ;
+	
+	//+++ Errechnete Werte
+	public String getRepositoryBaseRemote() throws ExceptionZZZ;
+	public void setRepositoryBaseRemote(String sRepositoryBaseRemote) throws ExceptionZZZ;
+
+	public String searchRepositoryRemote() throws ExceptionZZZ;
+	public String searchRepositoryRemote(String sRepositoryRemoteAlias) throws ExceptionZZZ;
+	
+	public String getRepositoryTotalRemote() throws ExceptionZZZ;
+	public void setRepositoryTotalRemote(String sRepositoryTotalRemote) throws ExceptionZZZ;
+		
+	public String computeRepositoryBaseRemote() throws ExceptionZZZ;
+	public String computeRepositoryBaseRemote(String sHost, String sAccount) throws ExceptionZZZ;
+	
+	public String computeRepositoryRemoteUrl() throws ExceptionZZZ;
+	public String computeRepositoryRemoteUrl(String sRepositoryBaseRemote, String sRepositoryProject) throws ExceptionZZZ;
+	public String computeRepositoryRemoteUrl(String sRepositoryRemoteHost, String sRepositoryRemoteAccount, String sRepositoryProject) throws ExceptionZZZ;
+	public String computeRepositoryRemoteUrl(String sProtocol, String sRepositoryRemoteHost, String sRepositoryRemoteAccount, String sRepositoryProject) throws ExceptionZZZ;
+	
+	
+	//################################################
 	//+++ Arbeiten mit dem REMOTE Repository-Object, etc.
 	//+++ Wichtig diese Methoden zu überschreiben, denn hier wird aufgerufen JGitUtilZZZ.ensureRemoteExists(Repository repo, String sRepositoryRemoteAliasIn, String sRepositoryRemoteUrl, String sRepositoryRemoteBranchIn, boolean bOverwrite)
 	//                                             Damit wird sichergestellt, das das gewünschte Protokoll im Repository eingestellt und verwendet wird.

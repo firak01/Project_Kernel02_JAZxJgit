@@ -10,7 +10,7 @@ import use.jgit.config.IConfigAuthentificatedJGIT;
 import use.jgit.config.IConfigStarterLocalJGIT;
 import use.jgit.config.IConfigStarterRemoteJGIT;
 
-public interface IJgitStarterLocal extends IJgitLocal{
+public interface IJgitStarterLocal extends IJgitAuthentificated{//IJgitLocal{
 		
 	public boolean configureGit(IConfigStarterLocalJGIT objConfig) throws ExceptionZZZ;
 	

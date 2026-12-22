@@ -5,7 +5,7 @@ import basic.zBasic.util.datatype.string.StringZZZ;
 import basic.zKernel.GetOptZZZ;
 import use.jgit.config.AbstractConfigStarterRemoteJGIT;
 import use.jgit.manage.protocol.git.JgitRepositoryManagerLocalGIT;
-import use.jgit.manage.protocol.https.JgitRepositoryManagerHTTPS;
+import use.jgit.manage.protocol.https.JgitRepositoryManagerLocalHTTPS;
 
 public abstract class AbstractConfigStarterRemote4TestJGIT_onAnyX  extends AbstractConfigStarterRemoteJGIT{
 	

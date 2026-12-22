@@ -6,6 +6,7 @@ import org.eclipse.jgit.transport.CredentialsProvider;
 import basic.zBasic.ExceptionZZZ;
 import use.jgit.config.IConfigStarterLocalJGIT;
 import use.jgit.config.IConfigAuthentificatedJGIT;
+import use.jgit.config.IConfigAuthentificatedStarterJGIT;
 
 public interface IJgitAuthentificatedStarter  extends IJgitStarterLocal{
 	
@@ -17,8 +18,6 @@ public interface IJgitAuthentificatedStarter  extends IJgitStarterLocal{
 	public String getPersonalAccessToken() throws ExceptionZZZ;
 	
 	
-	//+++ In der Klasse definierte Werte
-	public String getRepositoryRemoteProtocol() throws ExceptionZZZ;
 		
 	//+++ Per Argument übergebene Werte	
 	public String getRepositoryRemoteHost() throws ExceptionZZZ;
@@ -30,30 +29,24 @@ public interface IJgitAuthentificatedStarter  extends IJgitStarterLocal{
 	public String getConnectionType() throws ExceptionZZZ;
 	public void setConnectionType(String sConnectionType) throws ExceptionZZZ;
 	
-	//+++ Errechnete Werte
-	public String getRepositoryBaseRemote() throws ExceptionZZZ;
-	public void setRepositoryBaseRemote(String sRepositoryBaseRemote) throws ExceptionZZZ;
-
+	//+++ Errechnete Wert
 	public String searchRepositoryRemote() throws ExceptionZZZ;
 	public String searchRepositoryRemote(String sRepositoryRemoteAlias) throws ExceptionZZZ;
 	
 	public String getRepositoryTotalRemote() throws ExceptionZZZ;
 	public void setRepositoryTotalRemote(String sRepositoryTotalRemote) throws ExceptionZZZ;
 		
-	public String computeRepositoryBaseRemote() throws ExceptionZZZ;
-	public String computeRepositoryBaseRemote(String sHost, String sAccount) throws ExceptionZZZ;
-	
-	public String computeRepositoryRemoteUrl() throws ExceptionZZZ;
-	public String computeRepositoryRemoteUrl(String sRepositoryBaseRemote, String sRepositoryProject) throws ExceptionZZZ;
-	public String computeRepositoryRemoteUrl(String sRepositoryRemoteHost, String sRepositoryRemoteAccount, String sRepositoryProject) throws ExceptionZZZ;
-	public String computeRepositoryRemoteUrl(String sProtocol, String sRepositoryRemoteHost, String sRepositoryRemoteAccount, String sRepositoryProject) throws ExceptionZZZ;
+//	public String computeRepositoryRemoteUrl() throws ExceptionZZZ;
+//	public String computeRepositoryRemoteUrl(String sRepositoryBaseRemote, String sRepositoryProject) throws ExceptionZZZ;
+//	public String computeRepositoryRemoteUrl(String sRepositoryRemoteHost, String sRepositoryRemoteAccount, String sRepositoryProject) throws ExceptionZZZ;
+//	public String computeRepositoryRemoteUrl(String sProtocol, String sRepositoryRemoteHost, String sRepositoryRemoteAccount, String sRepositoryProject) throws ExceptionZZZ;
 	
 	
 	//+++ Konfiguration mit Konfigurationsobjekt
-	public boolean configureGit(IConfigAuthentificatedJGIT objConfig) throws ExceptionZZZ;
-	public boolean configureRepositoryLocal(IConfigAuthentificatedJGIT objConfig) throws ExceptionZZZ;
+	public boolean configureGit(IConfigAuthentificatedStarterJGIT objConfig) throws ExceptionZZZ;
+	public boolean configureRepositoryLocal(IConfigAuthentificatedStarterJGIT objConfig) throws ExceptionZZZ;
 	
 	//+++ Zusätzliche Konfiguration, z.B isBareRepository
 	//    Diese wird pro Klasse überschreibbar gemacht.
-	public boolean configureGitCustom(IConfigAuthentificatedJGIT objConfig) throws ExceptionZZZ;	
+	public boolean configureGitCustom(IConfigAuthentificatedStarterJGIT objConfig) throws ExceptionZZZ;	
 }

@@ -1,7 +1,7 @@
 package test.jgit.config;
 
 import basic.zBasic.ExceptionZZZ;
-import use.jgit.manage.protocol.https.JgitRepositoryManagerHTTPS;
+import use.jgit.manage.protocol.https.JgitRepositoryManagerLocalHTTPS;
 
 /** Hole die Informationen aus den Umgebungsvariablen beim Eclipse Start.
  *  Dies ist u.a. wichtig, weil sPAT (Personal Access Token) hier nicht hart coded stehen darf,
@@ -50,7 +50,7 @@ public class ConfigRepositoryManagerLocal4TestHTTPS_onAnyB  extends ConfigReposi
 	//### aus IConfigWithAuthentificationJGIT
 	@Override
 	public String readConnectionType() throws ExceptionZZZ {
-		return JgitRepositoryManagerHTTPS.sPROTOCOL;
+		return JgitRepositoryManagerLocalHTTPS.sPROTOCOL;
 	}
 	
 	

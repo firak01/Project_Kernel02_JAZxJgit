@@ -40,12 +40,217 @@ import use.jgit.start.protocol.ssh.JGitSshConfigZZZ;
 import use.jgit.start.protocol.ssh.JgitStarterSSH;
 import use.jgit.config.IConfigStarterLocalJGIT;
 import use.jgit.config.IConfigStarterRemoteJGIT;
+import use.jgit.util.JgitUtilGIT;
 import use.jgit.util.JgitUtilHTTPS;
 import use.jgit.util.JgitUtilSSH;
 import use.jgit.util.JgitUtilZZZ;
 
 public abstract class AbstractJgitStarterRemote<T> extends AbstractJgitAuthentificatedStarter<T> implements IJgitStarterRemoteJGIT{
 	private static final long serialVersionUID = -1998325674945232389L;
+	
+	//Das hängt vom jeweiligen Protokol der Klasse ab, HTTPS / GIT und wird dort definiert
+	@Override
+	public abstract String computeRepositoryBaseRemote(String sHost, String sAccount) throws ExceptionZZZ;
+
+	@Override
+	public abstract String getRepositoryRemoteProtocol() throws ExceptionZZZ;
+	
+	@Override
+	public String getRepositoryBaseRemote() throws ExceptionZZZ {
+		if(StringZZZ.isEmpty(this.sRepositoryBaseRemote)) {
+			String sHost=this.getRepositoryRemoteHost();
+			String sAccount=this.getRepositoryRemoteAccount();
+			if(!(StringZZZ.isEmpty(sHost) | StringZZZ.isEmpty(sAccount))){
+				this.sRepositoryBaseRemote = this.computeRepositoryBaseRemote(sHost, sAccount);
+			}
+			
+			//immer noch nix - weil z.B. kein Hostangaben, dann suchen im lokalen Git-Repository nach dem alias
+			if(StringZZZ.isEmpty(this.sRepositoryBaseRemote)) {
+				String sRepositoryTotalRemote = this.searchRepositoryRemote();
+				if(JgitUtilZZZ.isUrlHTTPS(sRepositoryTotalRemote)){
+					this.sRepositoryBaseRemote = JgitUtilHTTPS.computeRepositoryUrlBaseFromUrlHTTPS(sRepositoryTotalRemote);
+				}else if(JgitUtilZZZ.isUrlSSH(sRepositoryTotalRemote)){
+					this.sRepositoryBaseRemote = JgitUtilSSH.computeRepositoryUrlBaseFromUrlSSH(sRepositoryTotalRemote);
+				}else {
+					ExceptionZZZ ez = new ExceptionZZZ("Remote Repository URL. Unbekannter Typ: '" + sRepositoryTotalRemote + "'", iERROR_PARAMETER_VALUE, JgitUtilZZZ.class, ReflectCodeZZZ.getMethodCurrentName());
+					throw ez;
+				}
+			}
+		}
+		return this.sRepositoryBaseRemote;
+	}
+
+	@Override
+	public void setRepositoryBaseRemote(String sRepositoryBaseRemote) throws ExceptionZZZ {
+		this.sRepositoryBaseRemote = sRepositoryBaseRemote;
+	}
+	
+	@Override
+	public String computeRepositoryBaseRemote() throws ExceptionZZZ{
+		String sHost = this.getRepositoryRemoteHost();
+		String sAccount = this.getRepositoryRemoteAccount();
+		return this.computeRepositoryBaseRemote(sHost, sAccount);
+	}
+	
+	//+++++++++++
+	@Override
+	public String computeRepositoryRemoteUrl() throws ExceptionZZZ {
+		String sProtocolIn = this.getConnectionType();
+		String sRepositoryRemoteHostIn = this.getRepositoryRemoteHost();
+		String sRepositoryRemoteAccountIn = this.getRepositoryRemoteAccount();
+		String sRepositoryProjectIn = this.getRepositoryProjectName();
+		return this.computeRepositoryRemoteUrl(sProtocolIn, sRepositoryRemoteHostIn, sRepositoryRemoteAccountIn, sRepositoryProjectIn);
+	}
+	
+	@Override
+	public String computeRepositoryRemoteUrl(String sRepositoryBaseRemoteIn, String sRepositoryProjectIn) throws ExceptionZZZ{
+		String sReturn = null;
+		main:{
+			String sRepositoryBaseRemote; 
+			if(StringZZZ.isEmpty(sRepositoryBaseRemoteIn)) {
+				sRepositoryBaseRemote = this.computeRepositoryBaseRemote();
+				if(StringZZZ.isEmpty(sRepositoryBaseRemote)) {
+					ExceptionZZZ ez = new ExceptionZZZ("RepositoryBaseRemote", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
+					throw ez;	
+				}
+			}else {
+				sRepositoryBaseRemote = sRepositoryBaseRemoteIn;
+			}
+			
+			
+			String sRepositoryProject;
+			if(StringZZZ.isEmpty(sRepositoryProjectIn)) {
+				sRepositoryProject = this.getRepositoryProjectName();
+				if(StringZZZ.isEmpty(sRepositoryProject)) {
+					ExceptionZZZ ez = new ExceptionZZZ("RepositoryProject", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
+					throw ez;	
+				}
+			}else {
+				sRepositoryProject = sRepositoryProjectIn;				
+			}
+			
+			String sProtocol = JgitUtilZZZ.getProtocol(sRepositoryBaseRemoteIn);
+			sReturn = JgitUtilZZZ.computeRepositoryUrlTotalFor(sProtocol, sRepositoryBaseRemote, sRepositoryProject);			
+			
+		}//end main:
+		return sReturn;
+	}
+	
+
+	@Override
+	public String computeRepositoryRemoteUrl(String sRepositoryRemoteHostIn, String sRepositoryRemoteAccountIn, String sRepositoryProjectIn) throws ExceptionZZZ{
+		String sReturn = null;
+		main:{
+			String sRepositoryRemoteHost; 
+			if(StringZZZ.isEmpty(sRepositoryRemoteHostIn)) {
+				sRepositoryRemoteHost = this.getRepositoryRemoteHost();
+				if(StringZZZ.isEmpty(sRepositoryRemoteHost)) {
+					ExceptionZZZ ez = new ExceptionZZZ("RepositoryRemoteHost", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
+					throw ez;	
+				}
+			}else {
+				sRepositoryRemoteHost = sRepositoryRemoteHostIn;
+			}
+			
+			String sRepositoryRemoteAccount;
+			if(StringZZZ.isEmpty(sRepositoryRemoteAccountIn)) {
+				sRepositoryRemoteAccount = this.getRepositoryRemoteAccount();
+				if(StringZZZ.isEmpty(sRepositoryRemoteAccount)) {
+					ExceptionZZZ ez = new ExceptionZZZ("RepositoryRemoteAccount", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
+					throw ez;	
+				}
+			}else {
+				sRepositoryRemoteAccount = sRepositoryRemoteAccountIn;
+			}
+			
+			
+			String sRepositoryProject;
+			if(StringZZZ.isEmpty(sRepositoryProjectIn)) {
+				sRepositoryProject = this.getRepositoryProjectName();
+				if(StringZZZ.isEmpty(sRepositoryProject)) {
+					ExceptionZZZ ez = new ExceptionZZZ("RepositoryProject", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
+					throw ez;	
+				}
+			}else {
+				sRepositoryProject = sRepositoryProjectIn;				
+			}
+			//############################################################################
+			
+			//Die jeweilige Klasse kennt ihr Protokoll, das dann vorangestellt wird.
+			String sRepositoryBaseRemote = this.computeRepositoryBaseRemote(sRepositoryRemoteHost, sRepositoryRemoteAccount);
+			String sProtocol = JgitUtilZZZ.getProtocol(sRepositoryBaseRemote);
+			sReturn = JgitUtilZZZ.computeRepositoryUrlTotalFor(sProtocol, sRepositoryRemoteHost, sRepositoryRemoteAccount, sRepositoryProject);			
+			
+		}//end main:
+		return sReturn;
+	}
+	
+	@Override
+	public String computeRepositoryRemoteUrl(String sProtocolIn, String sRepositoryRemoteHostIn, String sRepositoryRemoteAccountIn, String sRepositoryProjectIn) throws ExceptionZZZ{
+		String sReturn = null;
+		main:{
+			String sProtocol;
+			if(StringZZZ.isEmpty(sProtocolIn)) {
+				sProtocol = this.getConnectionType();
+				if(StringZZZ.isEmpty(sProtocol)) {
+					ExceptionZZZ ez = new ExceptionZZZ("Protocol / ConnectionType", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
+					throw ez;	
+				}
+			}else {
+				sProtocol = sProtocolIn;
+			}
+			
+			String sRepositoryRemoteHost; 
+			if(StringZZZ.isEmpty(sRepositoryRemoteHostIn)) {
+				sRepositoryRemoteHost = this.getRepositoryRemoteHost();
+				if(StringZZZ.isEmpty(sRepositoryRemoteHost)) {
+					ExceptionZZZ ez = new ExceptionZZZ("RepositoryRemoteHost", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
+					throw ez;	
+				}
+			}else {
+				sRepositoryRemoteHost = sRepositoryRemoteHostIn;
+			}
+			
+			String sRepositoryRemoteAccount;
+			if(StringZZZ.isEmpty(sRepositoryRemoteAccountIn)) {
+				sRepositoryRemoteAccount = this.getRepositoryRemoteAccount();
+				if(StringZZZ.isEmpty(sRepositoryRemoteAccount)) {
+					ExceptionZZZ ez = new ExceptionZZZ("RepositoryRemoteAccount", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
+					throw ez;	
+				}
+			}else {
+				sRepositoryRemoteAccount = sRepositoryRemoteAccountIn;
+			}
+			
+			
+			String sRepositoryProject;
+			if(StringZZZ.isEmpty(sRepositoryProjectIn)) {
+				sRepositoryProject = this.getRepositoryProjectName();
+				if(StringZZZ.isEmpty(sRepositoryProject)) {
+					ExceptionZZZ ez = new ExceptionZZZ("RepositoryProject", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
+					throw ez;	
+				}
+			}else {
+				sRepositoryProject = sRepositoryProjectIn;				
+			}
+			//############################################################################
+			
+			//Die jeweilige Klasse kennt ihr Protokoll, das dann vorangestellt wird.
+			//String sRepositoryBaseRemote = this.computeRepositoryBaseRemote(sRepositoryRemoteHost, sRepositoryRemoteAccount);
+			String sRepositoryBaseRemote = null;
+			if(sProtocol.equalsIgnoreCase("git")) {
+				sRepositoryBaseRemote = JgitUtilGIT.computeRepositoryUrlBaseGIT(sRepositoryRemoteHost, sRepositoryRemoteAccount);
+			}else if(sProtocol.equalsIgnoreCase("https")) {
+				sRepositoryBaseRemote = JgitUtilHTTPS.computeRepositoryUrlBaseHTTPS(sRepositoryRemoteHost, sRepositoryRemoteAccount);
+			}else {
+				ExceptionZZZ ez = new ExceptionZZZ("computeRepositoryUrlBase. Noch nicht behandeltes Protokol: '" + sProtocol + "'", iERROR_PARAMETER_VALUE, AbstractJgitAuthentificatedStarter.class, ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+						
+			sReturn = JgitUtilZZZ.computeRepositoryUrlTotalFor(sProtocol, sRepositoryBaseRemote, sRepositoryProject);						
+		}//end main:
+		return sReturn;
+	}
 	
 
 	//### aus IJgitStarterLocal

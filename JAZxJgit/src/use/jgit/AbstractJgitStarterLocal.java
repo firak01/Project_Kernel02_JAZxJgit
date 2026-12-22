@@ -29,7 +29,7 @@ import use.jgit.util.JgitUtilZZZ;
  *
  * @param <T>
  */
-public abstract class AbstractJgitStarterLocal<T> extends AbstractJgitLocal<T> implements IJgitStarterLocal, IJgitStarterLocalEnabledZZZ, IConfigUserZZZ{
+public abstract class AbstractJgitStarterLocal<T> extends AbstractJgitAuthentificated<T> implements IJgitStarterLocal, IJgitStarterLocalEnabledZZZ, IConfigUserZZZ{ //extends AbstractJgitLocal<T> implements IJgitStarterLocal, IJgitStarterLocalEnabledZZZ, IConfigUserZZZ{
 	private static final long serialVersionUID = -1998325674945232389L;
 
 	//Für den STATUS:
