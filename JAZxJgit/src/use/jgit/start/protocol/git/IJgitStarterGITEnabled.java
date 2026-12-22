@@ -1,10 +1,10 @@
 package use.jgit.start.protocol.git;
 
 import basic.zBasic.ExceptionZZZ;
-import use.jgit.IJgitStarterEnabledZZZ;
-import use.jgit.IJgitStarterEnabledZZZ.FLAGZLOCAL;
+import use.jgit.IJgitStarterLocalEnabledZZZ;
+import use.jgit.IJgitStarterLocalEnabledZZZ.FLAGZLOCAL;
 
-public interface IJgitStarterGITEnabled  extends IJgitStarterEnabledZZZ{
+public interface IJgitStarterGITEnabled  extends IJgitStarterLocalEnabledZZZ{
 	// #############################################################
 	// ### FLAGZ und FLAG - BASIS METHODEN
 	// #############################################################

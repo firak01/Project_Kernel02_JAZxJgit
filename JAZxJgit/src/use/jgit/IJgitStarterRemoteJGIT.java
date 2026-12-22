@@ -12,7 +12,7 @@ import use.jgit.config.IConfigStarterLocalJGIT;
 import use.jgit.config.IConfigStarterRemoteJGIT;
 import use.jgit.config.IConfigAuthentificatedJGIT;
 
-public interface IJgitStarterRemoteJGIT extends IJgitStarterAuthentificated {
+public interface IJgitStarterRemoteJGIT extends IJgitAuthentificatedStarter {
 	final static String sREPOSITORY_REMOTE_ALIAS_DEFAULT = IConfigStarterRemoteJGIT.sREPOSITORY_REMOTE_ALIAS_DEFAULT;
 		
 	//+++ Arbeiten mit dem REMOTE Repository-Object, etc.

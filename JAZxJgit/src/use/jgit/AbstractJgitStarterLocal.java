@@ -29,25 +29,9 @@ import use.jgit.util.JgitUtilZZZ;
  *
  * @param <T>
  */
-public abstract class AbstractJgitStarterLocal<T> extends AbstractJgitLocal<T> implements IJgitStarterLocal, IJgitStarterEnabledZZZ, IConfigUserZZZ{
+public abstract class AbstractJgitStarterLocal<T> extends AbstractJgitLocal<T> implements IJgitStarterLocal, IJgitStarterLocalEnabledZZZ, IConfigUserZZZ{
 	private static final long serialVersionUID = -1998325674945232389L;
 
-//	protected volatile Git gitObject = null;
-//	protected volatile IConfigZZZ objConfig = null;
-//
-//	protected volatile String sProjectName=null;
-//	protected volatile String sProjectStartingName = null; //der Name für das Projekt, das den Code ausführt (also nicht ein Projekt unterhalb des Repo-Projekts)M
-//	
-//	protected volatile String sRepositoryProject=null;//Der Name des Projekt, wie er hinter die Basis Verzeichnis/Url kommt.
-//	protected volatile String sRepositoryBranch=null; //Der Name des Branch, wenn man es nicht auf alle Branches beziehen will.
-//	
-//	protected volatile String sRepositoryLocalBase=null;  //Basis Verzeichnis
-//	protected volatile String sRepositoryLocalTotal=null; //Geamt Verzeichnis
-//	
-//	//Remoteinformatione, die in die lokale GIT-Konfiguration geschrieben werden 
-//	protected volatile String sRepositoryTotalRemote=null; //Gesamt URL	
-//	protected volatile String sRepositoryRemoteAlias=null;//die Section in der ini z.B. [origin]
-	
 	//Für den STATUS:
 	protected volatile String sStatusXml=null;
 	
@@ -59,125 +43,7 @@ public abstract class AbstractJgitStarterLocal<T> extends AbstractJgitLocal<T> i
 	
 	
 	//############ GETTER  / SETTER	
-	//### aus IJgitStarterLocal		
-	
-//	@Override 
-//	public Git getGitObject() throws ExceptionZZZ{
-//		return this.gitObject; //Hier nicht, wg. Endlosschleifengefahr this.createGitObject();
-//	}
-//	
-//	@Override
-//	public void setGitObject(Git objGit) throws ExceptionZZZ{
-//		this.gitObject = objGit;
-//	}
-//	
-//	//Name des Projekts, das den Starter nutzt, nicht etwa das Repo-Projekt, etc.
-//	@Override
-//	public String getProjectStartingName() throws ExceptionZZZ {
-//		return this.sProjectStartingName;
-//	}
-//	
-//	@Override
-//	public void setProjectStartingName(String sProjectStartingName) throws ExceptionZZZ{
-//		this.sProjectStartingName = sProjectStartingName;
-//	}
-//	
-//	//Projekt aus der Konfiguration und damit ggfs. unterhalb des Repo-Projekts liegend
-//	@Override
-//	public String getProjectName() throws ExceptionZZZ {
-//		if(this.sProjectName==null) {
-//			IConfigZZZ objConfig = this.getConfiguration();			
-//			this.sProjectName = objConfig.getRepoProjectName();
-//		}
-//		return this.sProjectName;		
-//	}
-//	
-//	@Override
-//	public void setProjectName(String sProjectName) throws ExceptionZZZ {
-//		this.sProjectName = sProjectName;
-//	}
-//
-//	@Override
-//	public String getRepositoryTotalRemote() throws ExceptionZZZ {
-//		//wird bei der lokalen Konfiguration ausgerechnet und nicht per Konfiguration übergeben
-//		return this.sRepositoryTotalRemote;
-//	}
-//
-//	@Override
-//	public void setRepositoryTotalRemote(String sRepositoryTotalRemote) throws ExceptionZZZ {
-//		this.sRepositoryTotalRemote = sRepositoryTotalRemote;
-//	}
-//	
-//	@Override
-//	public String getRepositoryRemoteAlias() throws ExceptionZZZ {
-//		if(StringZZZ.isEmpty(this.sRepositoryRemoteAlias)) {
-//			IConfigStarterLocalJGIT objConfig = (IConfigStarterLocalJGIT) this.getConfiguration();
-//			this.sRepositoryRemoteAlias = objConfig.readRepositoryRemoteAlias();
-//		}
-//		return this.sRepositoryRemoteAlias;		
-//	}
-//
-//	@Override
-//	public void setRepositoryRemoteAlias(String sRepositoryRemoteAlias) throws ExceptionZZZ {
-//		this.sRepositoryRemoteAlias = sRepositoryRemoteAlias;
-//	}
-//	
-//	
-//	//+++++++++++++++++++++++
-//	@Override
-//	public String getRepositoryProjectName() throws ExceptionZZZ {		
-//		if(StringZZZ.isEmpty(this.sRepositoryProject)) {
-//			IConfigStarterLocalJGIT objConfig = (IConfigStarterLocalJGIT) this.getConfiguration();
-//			this.sRepositoryProject = objConfig.readRepositoryProjectName();
-//		}
-//		return this.sRepositoryProject;
-//		
-//	}
-//	
-//	@Override 
-//	public void setRepositoryProjectName(String sRepositoryProject) throws ExceptionZZZ {
-//		this.sRepositoryProject = sRepositoryProject;
-//	}
-//	
-//	@Override
-//	public String getRepositoryBranch() throws ExceptionZZZ {		
-//		if(StringZZZ.isEmpty(this.sRepositoryBranch)) {
-//			IConfigStarterLocalJGIT objConfig = (IConfigStarterLocalJGIT) this.getConfiguration();
-//			this.sRepositoryBranch = objConfig.readRepositoryBranch();
-//		}
-//		return this.sRepositoryBranch;		
-//	}
-//	
-//	@Override 
-//	public void setRepositoryBranch(String sRepositoryBranch) throws ExceptionZZZ {
-//		this.sRepositoryBranch = sRepositoryBranch;
-//	}
-//	
-//	@Override
-//	public String getRepositoryLocalBase() throws ExceptionZZZ {
-//		if(StringZZZ.isEmpty(this.sRepositoryLocalBase)) {
-//			IConfigStarterLocalJGIT objConfig = (IConfigStarterLocalJGIT) this.getConfiguration();
-//			this.sRepositoryLocalBase =  objConfig.readRepositoryLocalBaseDirectory();
-//		}
-//		return this.sRepositoryLocalBase;
-//	}
-//	
-//	@Override
-//	public void setRepositoryLocalBase(String sRepositoryLocalBase) throws ExceptionZZZ {
-//		this.sRepositoryLocalBase = sRepositoryLocalBase;
-//	}
-//	
-//	@Override
-//	public String getRepositoryLocalTotal() throws ExceptionZZZ {
-//		//wird bei der lokalen Konfiguration ausgerechnet und nicht per Konfiguration übergeben
-//		return this.sRepositoryLocalTotal;	  	
-//	}
-//	
-//	@Override
-//	public void setRepositoryTotalLocal(String sRepositoryLocalTotal) throws ExceptionZZZ {
-//		this.sRepositoryLocalTotal = sRepositoryLocalTotal;
-//	}
-	
+
 	@Override 
 	public String getCommentCommitDefault() throws ExceptionZZZ {
 		if(StringZZZ.isEmpty(this.sCommentCommitDefault)) {
@@ -459,7 +325,7 @@ public abstract class AbstractJgitStarterLocal<T> extends AbstractJgitLocal<T> i
 		        
 				//Fuege geänderte Dateien, die schon im Repository sind, hinzu.
 				//steuere den Weg per Flag
-				boolean bIgnoreDeletes = this.getFlagLocal(IJgitStarterEnabledZZZ.FLAGZLOCAL.STAGING_IGNORE_DELETES);
+				boolean bIgnoreDeletes = this.getFlagLocal(IJgitStarterLocalEnabledZZZ.FLAGZLOCAL.STAGING_IGNORE_DELETES);
 				if(bIgnoreDeletes) {
 					//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 					//!!ABER Verwendet die Eigenschaft org.eclipse.jgit.api.RebaseResult.Status.UNCOMMITTED_CHANGES
@@ -771,23 +637,23 @@ Renames sind Kombination aus beidem
 	
 	//### aus IJgitEnabledZZZ
 	@Override
-	public boolean getFlag(IJgitStarterEnabledZZZ.FLAGZ objEnumFlag) throws ExceptionZZZ {
+	public boolean getFlag(IJgitStarterLocalEnabledZZZ.FLAGZ objEnumFlag) throws ExceptionZZZ {
 		return this.getFlag(objEnumFlag.name());
 	}
 
 	@Override
-	public boolean setFlag(IJgitStarterEnabledZZZ.FLAGZ objEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
+	public boolean setFlag(IJgitStarterLocalEnabledZZZ.FLAGZ objEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
 		return this.setFlag(objEnumFlag.name(), bFlagValue);
 	}
 
 	@Override
-	public boolean[] setFlag(IJgitStarterEnabledZZZ.FLAGZ[] objaEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
+	public boolean[] setFlag(IJgitStarterLocalEnabledZZZ.FLAGZ[] objaEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
 		boolean[] baReturn=null;
 		main:{
 			if(!ArrayUtilZZZ.isNull(objaEnumFlag)) {
 				baReturn = new boolean[objaEnumFlag.length];
 				int iCounter=-1;
-				for(IJgitStarterEnabledZZZ.FLAGZ objEnumFlag:objaEnumFlag) {
+				for(IJgitStarterLocalEnabledZZZ.FLAGZ objEnumFlag:objaEnumFlag) {
 					iCounter++;
 					boolean bReturn = this.setFlag(objEnumFlag, bFlagValue);
 					baReturn[iCounter]=bReturn;
@@ -798,12 +664,12 @@ Renames sind Kombination aus beidem
 	}
 
 	@Override
-	public boolean proofFlagExists(IJgitStarterEnabledZZZ.FLAGZ objEnumFlag) throws ExceptionZZZ {
+	public boolean proofFlagExists(IJgitStarterLocalEnabledZZZ.FLAGZ objEnumFlag) throws ExceptionZZZ {
 		return this.proofFlagExists(objEnumFlag.name());
 	}
 
 	@Override
-	public boolean proofFlagSetBefore(IJgitStarterEnabledZZZ.FLAGZ objEnumFlag) throws ExceptionZZZ {
+	public boolean proofFlagSetBefore(IJgitStarterLocalEnabledZZZ.FLAGZ objEnumFlag) throws ExceptionZZZ {
 		return this.proofFlagSetBefore(objEnumFlag.name());
 	}
 	
@@ -812,23 +678,23 @@ Renames sind Kombination aus beidem
 
 	//### aus JgitEnabledZZZ	
 	@Override
-	public boolean getFlagLocal(IJgitStarterEnabledZZZ.FLAGZLOCAL objEnumFlag) throws ExceptionZZZ {
+	public boolean getFlagLocal(IJgitStarterLocalEnabledZZZ.FLAGZLOCAL objEnumFlag) throws ExceptionZZZ {
 		return this.getFlagLocal(objEnumFlag.name());
 	}
 
 	@Override
-	public boolean setFlagLocal(IJgitStarterEnabledZZZ.FLAGZLOCAL objEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
+	public boolean setFlagLocal(IJgitStarterLocalEnabledZZZ.FLAGZLOCAL objEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
 		return this.setFlagLocal(objEnumFlag.name(), bFlagValue);
 	}
 
 	@Override
-	public boolean[] setFlagLocal(IJgitStarterEnabledZZZ.FLAGZLOCAL[] objaEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
+	public boolean[] setFlagLocal(IJgitStarterLocalEnabledZZZ.FLAGZLOCAL[] objaEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
 		boolean[] baReturn=null;
 		main:{
 			if(!ArrayUtilZZZ.isNull(objaEnumFlag)) {
 				baReturn = new boolean[objaEnumFlag.length];
 				int iCounter=-1;
-				for(IJgitStarterEnabledZZZ.FLAGZLOCAL objEnumFlag:objaEnumFlag) {
+				for(IJgitStarterLocalEnabledZZZ.FLAGZLOCAL objEnumFlag:objaEnumFlag) {
 					iCounter++;
 					boolean bReturn = this.setFlagLocal(objEnumFlag, bFlagValue);
 					baReturn[iCounter]=bReturn;
@@ -839,12 +705,12 @@ Renames sind Kombination aus beidem
 	}
 
 	@Override
-	public boolean proofFlagLocalExists(IJgitStarterEnabledZZZ.FLAGZLOCAL objEnumFlag) throws ExceptionZZZ {
+	public boolean proofFlagLocalExists(IJgitStarterLocalEnabledZZZ.FLAGZLOCAL objEnumFlag) throws ExceptionZZZ {
 		return this.proofFlagLocalExists(objEnumFlag.name());
 	}
 
 	@Override
-	public boolean proofFlagLocalSetBefore(IJgitStarterEnabledZZZ.FLAGZLOCAL objEnumFlag) throws ExceptionZZZ {
+	public boolean proofFlagLocalSetBefore(IJgitStarterLocalEnabledZZZ.FLAGZLOCAL objEnumFlag) throws ExceptionZZZ {
 		return this.proofFlagSetBefore(objEnumFlag.name());
 	}
 
@@ -855,23 +721,23 @@ Renames sind Kombination aus beidem
 	//### FLAG CUSTOM Handling
 		
 	@Override
-	public boolean getFlagCustom(IJgitStarterEnabledZZZ.FLAGZCUSTOM objEnumFlag) throws ExceptionZZZ {
+	public boolean getFlagCustom(IJgitStarterLocalEnabledZZZ.FLAGZCUSTOM objEnumFlag) throws ExceptionZZZ {
 		return this.getFlagCustom(objEnumFlag.name());
 	}
 
 	@Override
-	public boolean setFlagCustom(IJgitStarterEnabledZZZ.FLAGZCUSTOM objEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
+	public boolean setFlagCustom(IJgitStarterLocalEnabledZZZ.FLAGZCUSTOM objEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
 		return this.setFlagCustom(objEnumFlag.name(), bFlagValue);
 	}
 
 	@Override
-	public boolean[] setFlagCustom(IJgitStarterEnabledZZZ.FLAGZCUSTOM[] objaEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
+	public boolean[] setFlagCustom(IJgitStarterLocalEnabledZZZ.FLAGZCUSTOM[] objaEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
 		boolean[] baReturn=null;
 		main:{
 			if(!ArrayUtilZZZ.isNull(objaEnumFlag)) {
 				baReturn = new boolean[objaEnumFlag.length];
 				int iCounter=-1;
-				for(IJgitStarterEnabledZZZ.FLAGZCUSTOM objEnumFlag:objaEnumFlag) {
+				for(IJgitStarterLocalEnabledZZZ.FLAGZCUSTOM objEnumFlag:objaEnumFlag) {
 					iCounter++;
 					boolean bReturn = this.setFlagCustom(objEnumFlag, bFlagValue);
 					baReturn[iCounter]=bReturn;
@@ -882,12 +748,12 @@ Renames sind Kombination aus beidem
 	}
 
 	@Override
-	public boolean proofFlagCustomExists(IJgitStarterEnabledZZZ.FLAGZCUSTOM objEnumFlag) throws ExceptionZZZ {
+	public boolean proofFlagCustomExists(IJgitStarterLocalEnabledZZZ.FLAGZCUSTOM objEnumFlag) throws ExceptionZZZ {
 		return this.proofFlagCustomExists(objEnumFlag.name());
 	}
 
 	@Override
-	public boolean proofFlagCustomSetBefore(IJgitStarterEnabledZZZ.FLAGZCUSTOM objEnumFlag) throws ExceptionZZZ {
+	public boolean proofFlagCustomSetBefore(IJgitStarterLocalEnabledZZZ.FLAGZCUSTOM objEnumFlag) throws ExceptionZZZ {
 		return this.proofFlagCustomSetBefore(objEnumFlag.name());
 	}
 		

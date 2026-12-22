@@ -7,7 +7,7 @@ import basic.zBasic.ExceptionZZZ;
 import use.jgit.config.IConfigStarterLocalJGIT;
 import use.jgit.config.IConfigAuthentificatedJGIT;
 
-public interface IJgitStarterAuthentificated  extends IJgitStarterLocal{
+public interface IJgitAuthentificatedStarter  extends IJgitStarterLocal{
 	
 	//+++ Arbeit mit dem GitObject, etc.	
 	public CredentialsProvider getCredentialsProviderObject() throws ExceptionZZZ;

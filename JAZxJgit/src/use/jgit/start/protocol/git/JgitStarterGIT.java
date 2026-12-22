@@ -22,7 +22,7 @@ import basic.zBasic.reflection.code.ReflectCodeZZZ;
 import basic.zBasic.util.abstractArray.ArrayUtilZZZ;
 import basic.zBasic.util.datatype.string.StringZZZ;
 import use.jgit.AbstractJgitStarterRemote;
-import use.jgit.IJgitStarterEnabledZZZ;
+import use.jgit.IJgitStarterLocalEnabledZZZ;
 import use.jgit.JgitStarterMain;
 import use.jgit.common.IMergeResultResolvedZZZ;
 import use.jgit.config.IConfigLocalJGIT;
@@ -353,8 +353,8 @@ public class JgitStarterGIT<T> extends AbstractJgitStarterRemote<T> implements I
 			String sBranchIn = this.getRepositoryBranch();
 			if(!StringZZZ.isEmptyTrimmed(sBranchIn)) sBranch = sBranchIn;
 				
-			boolean bIgnoreConflicts = this.getFlagLocal(IJgitStarterEnabledZZZ.FLAGZLOCAL.MERGE_IGNORE_CHECKOUT_CONFLICTS);	
-			boolean bAutosolveConflicts = this.getFlagLocal(IJgitStarterEnabledZZZ.FLAGZLOCAL.MERGE_AUTOSOLVE_CHECKOUT_CONFLICTS);
+			boolean bIgnoreConflicts = this.getFlagLocal(IJgitStarterLocalEnabledZZZ.FLAGZLOCAL.MERGE_IGNORE_CHECKOUT_CONFLICTS);	
+			boolean bAutosolveConflicts = this.getFlagLocal(IJgitStarterLocalEnabledZZZ.FLAGZLOCAL.MERGE_AUTOSOLVE_CHECKOUT_CONFLICTS);
 
 			//Zum Testen gezielt steuern
 			//bIgnoreConflicts = false;

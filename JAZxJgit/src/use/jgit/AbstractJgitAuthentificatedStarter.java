@@ -25,7 +25,7 @@ import use.jgit.util.JgitUtilHTTPS;
 import use.jgit.util.JgitUtilSSH;
 import use.jgit.util.JgitUtilZZZ;
 
-public abstract class AbstractJgitStarterAuthentificated <T> extends AbstractJgitStarterLocal<T> implements IJgitStarterAuthentificated, IJgitStarterAuthentificatedEnabledZZZ{
+public abstract class AbstractJgitAuthentificatedStarter <T> extends AbstractJgitStarterLocal<T> implements IJgitAuthentificatedStarter, IJgitAuthentificatedStarterEnabledZZZ{
 	//++++++++++++++++++++++++
 	//EIGENTLICH NUR FÜR HTTPS, wie Kapseln oder für jedes Protokol eine eigene abstrakte Klasse???
 	protected volatile CredentialsProvider credentialsProviderObject = null;	
@@ -309,7 +309,7 @@ public abstract class AbstractJgitStarterAuthentificated <T> extends AbstractJgi
 			}else if(sProtocol.equalsIgnoreCase("https")) {
 				sRepositoryBaseRemote = JgitUtilHTTPS.computeRepositoryUrlBaseHTTPS(sRepositoryRemoteHost, sRepositoryRemoteAccount);
 			}else {
-				ExceptionZZZ ez = new ExceptionZZZ("computeRepositoryUrlBase. Noch nicht behandeltes Protokol: '" + sProtocol + "'", iERROR_PARAMETER_VALUE, AbstractJgitStarterAuthentificated.class, ReflectCodeZZZ.getMethodCurrentName());
+				ExceptionZZZ ez = new ExceptionZZZ("computeRepositoryUrlBase. Noch nicht behandeltes Protokol: '" + sProtocol + "'", iERROR_PARAMETER_VALUE, AbstractJgitAuthentificatedStarter.class, ReflectCodeZZZ.getMethodCurrentName());
 				throw ez;
 			}
 						
@@ -544,23 +544,23 @@ public abstract class AbstractJgitStarterAuthentificated <T> extends AbstractJgi
 	
 	//### aus IJgitEnabledZZZ
 	@Override
-	public boolean getFlag(IJgitStarterAuthentificatedEnabledZZZ.FLAGZ objEnumFlag) throws ExceptionZZZ {
+	public boolean getFlag(IJgitAuthentificatedStarterEnabledZZZ.FLAGZ objEnumFlag) throws ExceptionZZZ {
 		return this.getFlag(objEnumFlag.name());
 	}
 
 	@Override
-	public boolean setFlag(IJgitStarterAuthentificatedEnabledZZZ.FLAGZ objEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
+	public boolean setFlag(IJgitAuthentificatedStarterEnabledZZZ.FLAGZ objEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
 		return this.setFlag(objEnumFlag.name(), bFlagValue);
 	}
 
 	@Override
-	public boolean[] setFlag(IJgitStarterAuthentificatedEnabledZZZ.FLAGZ[] objaEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
+	public boolean[] setFlag(IJgitAuthentificatedStarterEnabledZZZ.FLAGZ[] objaEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
 		boolean[] baReturn=null;
 		main:{
 			if(!ArrayUtilZZZ.isNull(objaEnumFlag)) {
 				baReturn = new boolean[objaEnumFlag.length];
 				int iCounter=-1;
-				for(IJgitStarterAuthentificatedEnabledZZZ.FLAGZ objEnumFlag:objaEnumFlag) {
+				for(IJgitAuthentificatedStarterEnabledZZZ.FLAGZ objEnumFlag:objaEnumFlag) {
 					iCounter++;
 					boolean bReturn = this.setFlag(objEnumFlag, bFlagValue);
 					baReturn[iCounter]=bReturn;
@@ -571,12 +571,12 @@ public abstract class AbstractJgitStarterAuthentificated <T> extends AbstractJgi
 	}
 
 	@Override
-	public boolean proofFlagExists(IJgitStarterAuthentificatedEnabledZZZ.FLAGZ objEnumFlag) throws ExceptionZZZ {
+	public boolean proofFlagExists(IJgitAuthentificatedStarterEnabledZZZ.FLAGZ objEnumFlag) throws ExceptionZZZ {
 		return this.proofFlagExists(objEnumFlag.name());
 	}
 
 	@Override
-	public boolean proofFlagSetBefore(IJgitStarterAuthentificatedEnabledZZZ.FLAGZ objEnumFlag) throws ExceptionZZZ {
+	public boolean proofFlagSetBefore(IJgitAuthentificatedStarterEnabledZZZ.FLAGZ objEnumFlag) throws ExceptionZZZ {
 		return this.proofFlagSetBefore(objEnumFlag.name());
 	}
 	
@@ -585,23 +585,23 @@ public abstract class AbstractJgitStarterAuthentificated <T> extends AbstractJgi
 
 	//### aus JgitEnabledZZZ	
 	@Override
-	public boolean getFlagLocal(IJgitStarterAuthentificatedEnabledZZZ.FLAGZLOCAL objEnumFlag) throws ExceptionZZZ {
+	public boolean getFlagLocal(IJgitAuthentificatedStarterEnabledZZZ.FLAGZLOCAL objEnumFlag) throws ExceptionZZZ {
 		return this.getFlagLocal(objEnumFlag.name());
 	}
 
 	@Override
-	public boolean setFlagLocal(IJgitStarterAuthentificatedEnabledZZZ.FLAGZLOCAL objEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
+	public boolean setFlagLocal(IJgitAuthentificatedStarterEnabledZZZ.FLAGZLOCAL objEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
 		return this.setFlagLocal(objEnumFlag.name(), bFlagValue);
 	}
 
 	@Override
-	public boolean[] setFlagLocal(IJgitStarterAuthentificatedEnabledZZZ.FLAGZLOCAL[] objaEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
+	public boolean[] setFlagLocal(IJgitAuthentificatedStarterEnabledZZZ.FLAGZLOCAL[] objaEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
 		boolean[] baReturn=null;
 		main:{
 			if(!ArrayUtilZZZ.isNull(objaEnumFlag)) {
 				baReturn = new boolean[objaEnumFlag.length];
 				int iCounter=-1;
-				for(IJgitStarterAuthentificatedEnabledZZZ.FLAGZLOCAL objEnumFlag:objaEnumFlag) {
+				for(IJgitAuthentificatedStarterEnabledZZZ.FLAGZLOCAL objEnumFlag:objaEnumFlag) {
 					iCounter++;
 					boolean bReturn = this.setFlagLocal(objEnumFlag, bFlagValue);
 					baReturn[iCounter]=bReturn;
@@ -612,12 +612,12 @@ public abstract class AbstractJgitStarterAuthentificated <T> extends AbstractJgi
 	}
 
 	@Override
-	public boolean proofFlagLocalExists(IJgitStarterAuthentificatedEnabledZZZ.FLAGZLOCAL objEnumFlag) throws ExceptionZZZ {
+	public boolean proofFlagLocalExists(IJgitAuthentificatedStarterEnabledZZZ.FLAGZLOCAL objEnumFlag) throws ExceptionZZZ {
 		return this.proofFlagLocalExists(objEnumFlag.name());
 	}
 
 	@Override
-	public boolean proofFlagLocalSetBefore(IJgitStarterAuthentificatedEnabledZZZ.FLAGZLOCAL objEnumFlag) throws ExceptionZZZ {
+	public boolean proofFlagLocalSetBefore(IJgitAuthentificatedStarterEnabledZZZ.FLAGZLOCAL objEnumFlag) throws ExceptionZZZ {
 		return this.proofFlagSetBefore(objEnumFlag.name());
 	}
 
@@ -628,23 +628,23 @@ public abstract class AbstractJgitStarterAuthentificated <T> extends AbstractJgi
 	//### FLAG CUSTOM Handling
 		
 	@Override
-	public boolean getFlagCustom(IJgitStarterAuthentificatedEnabledZZZ.FLAGZCUSTOM objEnumFlag) throws ExceptionZZZ {
+	public boolean getFlagCustom(IJgitAuthentificatedStarterEnabledZZZ.FLAGZCUSTOM objEnumFlag) throws ExceptionZZZ {
 		return this.getFlagCustom(objEnumFlag.name());
 	}
 
 	@Override
-	public boolean setFlagCustom(IJgitStarterAuthentificatedEnabledZZZ.FLAGZCUSTOM objEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
+	public boolean setFlagCustom(IJgitAuthentificatedStarterEnabledZZZ.FLAGZCUSTOM objEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
 		return this.setFlagCustom(objEnumFlag.name(), bFlagValue);
 	}
 
 	@Override
-	public boolean[] setFlagCustom(IJgitStarterAuthentificatedEnabledZZZ.FLAGZCUSTOM[] objaEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
+	public boolean[] setFlagCustom(IJgitAuthentificatedStarterEnabledZZZ.FLAGZCUSTOM[] objaEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
 		boolean[] baReturn=null;
 		main:{
 			if(!ArrayUtilZZZ.isNull(objaEnumFlag)) {
 				baReturn = new boolean[objaEnumFlag.length];
 				int iCounter=-1;
-				for(IJgitStarterAuthentificatedEnabledZZZ.FLAGZCUSTOM objEnumFlag:objaEnumFlag) {
+				for(IJgitAuthentificatedStarterEnabledZZZ.FLAGZCUSTOM objEnumFlag:objaEnumFlag) {
 					iCounter++;
 					boolean bReturn = this.setFlagCustom(objEnumFlag, bFlagValue);
 					baReturn[iCounter]=bReturn;
@@ -655,12 +655,12 @@ public abstract class AbstractJgitStarterAuthentificated <T> extends AbstractJgi
 	}
 
 	@Override
-	public boolean proofFlagCustomExists(IJgitStarterAuthentificatedEnabledZZZ.FLAGZCUSTOM objEnumFlag) throws ExceptionZZZ {
+	public boolean proofFlagCustomExists(IJgitAuthentificatedStarterEnabledZZZ.FLAGZCUSTOM objEnumFlag) throws ExceptionZZZ {
 		return this.proofFlagCustomExists(objEnumFlag.name());
 	}
 
 	@Override
-	public boolean proofFlagCustomSetBefore(IJgitStarterAuthentificatedEnabledZZZ.FLAGZCUSTOM objEnumFlag) throws ExceptionZZZ {
+	public boolean proofFlagCustomSetBefore(IJgitAuthentificatedStarterEnabledZZZ.FLAGZCUSTOM objEnumFlag) throws ExceptionZZZ {
 		return this.proofFlagCustomSetBefore(objEnumFlag.name());
 	}
 }

@@ -49,7 +49,7 @@ Allerdings gibt es keine ausgecheckten Quelldateien, an denen man direkt arbeite
  *
  * @param <T>
  */
-public abstract class AbstractJgitRepositoryManagerLocalZZZ<T> extends AbstractJgitStarterAuthentificated<T> implements IJgitRepositoryManagerZZZ, IJgitStarterAuthentificatedEnabledZZZ{
+public abstract class AbstractJgitRepositoryManagerLocalZZZ<T> extends AbstractJgitAuthentificatedStarter<T> implements IJgitRepositoryManagerZZZ, IJgitAuthentificatedStarterEnabledZZZ{
 	
 	protected boolean bRepositoryBare = false;
 

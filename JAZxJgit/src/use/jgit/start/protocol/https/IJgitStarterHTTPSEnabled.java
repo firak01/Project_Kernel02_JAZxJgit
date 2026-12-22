@@ -1,9 +1,9 @@
 package use.jgit.start.protocol.https;
 
 import basic.zBasic.ExceptionZZZ;
-import use.jgit.IJgitStarterEnabledZZZ;
+import use.jgit.IJgitStarterLocalEnabledZZZ;
 
-public interface IJgitStarterHTTPSEnabled extends IJgitStarterEnabledZZZ{
+public interface IJgitStarterHTTPSEnabled extends IJgitStarterLocalEnabledZZZ{
 	// #############################################################
 	// ### FLAGZ und FLAG - BASIS METHODEN
 	// #############################################################

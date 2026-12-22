@@ -32,7 +32,7 @@ import basic.zBasic.util.datatype.dateTime.DateTimeZZZ;
 import basic.zBasic.util.datatype.string.StringZZZ;
 import basic.zBasic.util.file.FileEasyZZZ;
 import basic.zBasic.util.machine.EnvironmentZZZ;
-import use.jgit.IJgitStarterEnabledZZZ.FLAGZLOCAL;
+import use.jgit.IJgitStarterLocalEnabledZZZ.FLAGZLOCAL;
 import use.jgit.config.IConfigJGIT;
 import use.jgit.config.IConfigLocalJGIT;
 import use.jgit.config.IConfigAuthentificatedJGIT;
@@ -44,7 +44,7 @@ import use.jgit.util.JgitUtilHTTPS;
 import use.jgit.util.JgitUtilSSH;
 import use.jgit.util.JgitUtilZZZ;
 
-public abstract class AbstractJgitStarterRemote<T> extends AbstractJgitStarterAuthentificated<T> implements IJgitStarterRemoteJGIT{
+public abstract class AbstractJgitStarterRemote<T> extends AbstractJgitAuthentificatedStarter<T> implements IJgitStarterRemoteJGIT{
 	private static final long serialVersionUID = -1998325674945232389L;
 	
 
