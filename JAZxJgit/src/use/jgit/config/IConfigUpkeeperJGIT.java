@@ -33,10 +33,6 @@ public interface IConfigUpkeeperJGIT extends IConfigJGIT{//IConfigStarterLocalJG
 	
 	//##################################
 	//Auslesen von Argumenten aus der Kommandozeile
-	//TODOGOON20261215;
-	//Problem: gleiche wie IConfigWithAuthentificationJGIT "REDUNDANZ"!!!
-	//Es müsste also so etwas wie IConfigWithAUthentficateion extends IConfigWithConnectionType extends IConfigSTarterLocal 
-	//                            als Vererbungshierarchie aufgebaut werden.
 	public String getConnectionTypeEnsuredDefault() throws ExceptionZZZ;
 	public String readConnectionTypeEnsured() throws ExceptionZZZ;	
 	

@@ -5,5 +5,5 @@ public class JgitManagerRemoteMain {
 	//Dabei ist das Repository noch nicht lokal Konfiguriert.
 	//Der Input kann also von keiner lokalen Git-Konfiguration kommen.
 	
-	
+	TODOGOON20261223;
 }

@@ -18,7 +18,7 @@ public interface IConfigLocalJGIT extends IConfigJGIT{
 	public File getRepositoryLocalBaseDirectoryDefault() throws ExceptionZZZ;
 	
 	//... daran kommt dann noch das Projektverzeichnis
-	public String getRepositoryProjectNameDefault() throws ExceptionZZZ;
+	//public String getRepositoryProjectNameDefault() throws ExceptionZZZ;
 	public String readRepositoryProjectName() throws ExceptionZZZ;
 		
 	//... der zu verwendende Branch. Falls nicht gesetzt werden im Standard alle Branches genommen.

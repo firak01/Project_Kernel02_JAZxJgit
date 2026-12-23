@@ -77,7 +77,7 @@ public class ConfigResolverLocalJGIT extends AbstractConfigStarterLocalJGIT impl
 			//Berücksichtige dabei die Paramter aus den "Pattern" Strings
 			//final static String sPATTERN4GIT_RESOLVER_DEFAULT="help|?|status|conflict|commit|conflictCommit|rl:project:filepath:comment.";	
 			IKernelConfigHeaderLineZZZ objHeaderLine=null;
-			objHeaderLine= new KernelConfigHeaderLineZZZ(1, "Argumente für: " + this.getRepoProjectName());
+			objHeaderLine= new KernelConfigHeaderLineZZZ(1, "Argumente für: " + this.getRepositoryProjectName());
 			
 			IKernelConfigHelpLineZZZ objHelp=null;
 			objHelp = new KernelConfigHelpLineZZZ();
@@ -260,5 +260,4 @@ public class ConfigResolverLocalJGIT extends AbstractConfigStarterLocalJGIT impl
 	public String getFilePathDefault() throws ExceptionZZZ{
 		return "";
 	}
-	
 }

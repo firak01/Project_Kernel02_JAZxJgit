@@ -87,31 +87,31 @@ public abstract class AbstractConfigAuthentificatedLocalJGIT extends AbstractCon
 		return new File(this.getRepositoryLocalBaseStringDefault()); //Also das eigene Projekt-Verzeichnis als Default
 	}
 	
-	@Override
-	public String readRepositoryLocalBaseDirectory() throws ExceptionZZZ {		
-		String sReturn = null;
-		main:{
-			GetOptZZZ objOpt = this.getOptObject();
-			if(objOpt==null) break main;
-			if(objOpt.getFlag("isLoaded")==false) break main;
-			
-			sReturn = objOpt.readValue("rl");
-			if(sReturn==null){
-				//sReturn = this.getRepositoryLocalBaseStringDefault();
-				File objFileDirectory = this.getRepositoryLocalBaseDirectoryDefault();
-				sReturn = objFileDirectory.getAbsolutePath();
-			}
-		}//end main:		
-		return sReturn;
-	}		
+	//### aus IConfigLocalZZZ
+//	@Override
+//	public String readRepositoryLocalBaseDirectory() throws ExceptionZZZ {		
+//		String sReturn = null;
+//		main:{
+//			GetOptZZZ objOpt = this.getOptObject();
+//			if(objOpt==null) break main;
+//			if(objOpt.getFlag("isLoaded")==false) break main;
+//			
+//			sReturn = objOpt.readValue("rl");
+//			if(sReturn==null){
+//				//sReturn = this.getRepositoryLocalBaseStringDefault();
+//				File objFileDirectory = this.getRepositoryLocalBaseDirectoryDefault();
+//				sReturn = objFileDirectory.getAbsolutePath();
+//			}
+//		}//end main:		
+//		return sReturn;
+//	}		
 	
 	//++++++++++++++++++++++++++++++++++++++++++++
 	@Override
 	public String getRepositoryProjectNameDefault() throws ExceptionZZZ {		
-		return this.getRepoProjectName(); //Einfach als Default, kann ja überschrieben werden.
+		return this.getRepositoryProjectName(); //Einfach als Default, kann ja überschrieben werden.
 	}
-		
-	//++++++++++++++++++++++++++++++++++++++
+
 	@Override
 	public String readRepositoryProjectName() throws ExceptionZZZ {
 		String sReturn = null;
@@ -182,66 +182,4 @@ public abstract class AbstractConfigAuthentificatedLocalJGIT extends AbstractCon
 	}
 	
 	//################
-	//++++++++++++++++++++++++++++++++++++++++++++++++
-	
-//	//### aus IConfigStarterLocal
-//		@Override
-//		public String readActionStatus() throws ExceptionZZZ {
-//			String sReturn = null;
-//			main:{
-//				GetOptZZZ objOpt = this.getOptObject();
-//				if(objOpt==null) break main;
-//				if(objOpt.getFlag("isLoaded")==false) break main;
-//				
-//				sReturn = objOpt.readValue("status");			
-//			}//end main:		
-//			return sReturn;
-//		}
-//		
-//		
-//		@Override
-//		public String readActionCommit() throws ExceptionZZZ {
-//			String sReturn = null;
-//			main:{
-//				GetOptZZZ objOpt = this.getOptObject();
-//				if(objOpt==null) break main;
-//				if(objOpt.getFlag("isLoaded")==false) break main;
-//				
-//				sReturn = objOpt.readValue("commit");			
-//			}//end main:		
-//			return sReturn;
-//		}
-//		
-//		@Override
-//		public String readActionFetch() throws ExceptionZZZ {
-//			String sReturn = null;
-//			main:{
-//				GetOptZZZ objOpt = this.getOptObject();
-//				if(objOpt==null) break main;
-//				if(objOpt.getFlag("isLoaded")==false) break main;
-//				
-//				sReturn = objOpt.readValue("fetch");			
-//			}//end main:		
-//			return sReturn;
-//		}
-//		
-//		public String getCommentDefault() throws ExceptionZZZ {
-//			return "";
-//		}
-//		@Override
-//		public String readComment() throws ExceptionZZZ {
-//			String sReturn = null;
-//			main:{
-//				GetOptZZZ objOpt = this.getOptObject();
-//				if(objOpt==null) break main;
-//				if(objOpt.getFlag("isLoaded")==false) break main;
-//				
-//				sReturn = objOpt.readValue("comment");
-//				if(sReturn==null){
-//					sReturn = this.getCommentDefault();
-//				}
-//			}//end main:		
-//			return sReturn;
-//
-//		}
 }

@@ -43,8 +43,4 @@ public interface IConfigStarterRemoteJGIT extends IConfigStarterLocalJGIT{
 	public String readActionFetch() throws ExceptionZZZ;
 	public String readActionPush() throws ExceptionZZZ;
 	public String readActionCommitPush() throws ExceptionZZZ;
-	
-	////Verwende das ueber diesen Alias definerte remote Repository
-	//public String readRepositoryRemoteAlias() throws ExceptionZZZ;
-	//public String getRepositoryRemoteAliasDefault() throws ExceptionZZZ;
 }

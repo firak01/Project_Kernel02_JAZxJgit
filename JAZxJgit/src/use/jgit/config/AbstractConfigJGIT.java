@@ -26,20 +26,20 @@ public abstract class AbstractConfigJGIT extends AbstractConfigZZZ implements IC
 			return IWorkspaceProjectJazXJgitZZZ.sECLIPSE_PROJECT_NAME;//.sECLIPSE_PROJECT_NAME;
 		}
 		
-		@Override
-		public String getRepoProjectName() throws ExceptionZZZ {
-			return this.getEclipseProjectNameDefault();
-		}
+//		@Override
+//		public String getRepositoryProjectName() throws ExceptionZZZ {
+//			return this.getEclipseProjectNameDefault();
+//		}
 		
 		@Override
-		public String getRepoProjectNameDefault() throws ExceptionZZZ {
+		public String getRepositoryProjectNameDefault() throws ExceptionZZZ {
 			return IWorkspaceProjectJazXJgitZZZ.sREPO_PROJECT_NAME;
 		}
 		
-		@Override
-		public String getEclipseProjectName() throws ExceptionZZZ {
-			return this.getRepoProjectNameDefault();
-		}
+//		@Override
+//		public String getEclipseProjectName() throws ExceptionZZZ {
+//			return this.getRepositoryProjectNameDefault();
+//		}
 		
 	
 		//Die verschiedenen Konfigurationen koennen unterschiedlichen Default PATTERN Strings haben.

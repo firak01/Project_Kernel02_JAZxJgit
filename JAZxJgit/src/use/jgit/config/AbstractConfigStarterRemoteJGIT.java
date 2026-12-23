@@ -55,7 +55,7 @@ public abstract class AbstractConfigStarterRemoteJGIT extends AbstractConfigStar
 	}
 	
 	@Override
-	public String getRepoProjectName() throws ExceptionZZZ {
+	public String getRepositoryProjectName() throws ExceptionZZZ {
 		return IWorkspaceProjectJazXJgitZZZ.sECLIPSE_PROJECT_NAME;
 	}
 	
@@ -73,7 +73,7 @@ public abstract class AbstractConfigStarterRemoteJGIT extends AbstractConfigStar
 			//Berücksichtige dabei die Paramter aus den "Pattern" Strings
 			//final static String sPATTERN4GIT_REMOTE_DEFAULT="help|h|status|commit|comment:rl:project:" + 
 				//JgitStarterSSH.sPROTOCOL +"|" + JgitStarterHTTPS.sPROTOCOL + "|" + JgitStarterGIT.sPROTOCOL +"|" + "pull|fetch|push|commitPush|pat:rrh:rra:rrac:branch:";
-			IKernelConfigHeaderLineZZZ objHeaderLine= new KernelConfigHeaderLineZZZ("Argumente aus: " + this.getRepoProjectName());
+			IKernelConfigHeaderLineZZZ objHeaderLine= new KernelConfigHeaderLineZZZ("Argumente aus: " + this.getRepositoryProjectName());
 				
 			IKernelConfigHelpLineZZZ objHelp=null;
 			objHelp = new KernelConfigHelpLineZZZ();

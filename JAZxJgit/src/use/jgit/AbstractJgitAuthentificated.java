@@ -41,8 +41,11 @@ public abstract class AbstractJgitAuthentificated <T> extends AbstractJgitLocal<
 	protected volatile String sRepositoryBaseRemote=null; //Basis URL	
 	
 	
-	//############ GETTER  / SETTER	
-
+	//############ GETTER  / SETTER
+	
+	//############# METHODEN
+	
+	//### aus IJGitAuthentificated
 	@Override 
 	public CredentialsProvider getCredentialsProviderObject() throws ExceptionZZZ{
 		return this.credentialsProviderObject;
@@ -68,21 +71,16 @@ public abstract class AbstractJgitAuthentificated <T> extends AbstractJgitLocal<
 		}
 	}
 	
-	//############# METHODEN
-//	@Override
-//	public String getRepositoryRemoteAccount() throws ExceptionZZZ {
-//		if(StringZZZ.isEmpty(this.sRepositoryRemoteAccount)) {
-//			IConfigAuthentificatedJGIT objConfig = (IConfigAuthentificatedJGIT) this.getConfiguration();			
-//			String sReturn = objConfig.readRepositoryRemoteAccount();
-//			if(StringZZZ.isEmpty(sReturn)) {
-//				String sUrlRepo = this.searchRepositoryRemote();
-//				sReturn = JgitUtilZZZ.computeRepositoryAccountFromUrlRepo(sUrlRepo);
-//			}
-//			this.sRepositoryRemoteAccount = sReturn;		
-//		}
-//		return this.sRepositoryRemoteAccount;
-//
-//	}
+	@Override
+	public String getRepositoryRemoteAccount() throws ExceptionZZZ {
+		//Hier nur einfach zurückgeben. Andere Klassen werden das überschreiben, wenn sie z.B. eine search... machen.
+		if(StringZZZ.isEmpty(this.sRepositoryRemoteAccount)) {
+			IConfigAuthentificatedJGIT objConfig = (IConfigAuthentificatedJGIT) this.getConfiguration();			
+			String sReturn = objConfig.readRepositoryRemoteAccount();
+			this.sRepositoryRemoteAccount = sReturn;
+		}			
+		return this.sRepositoryRemoteAccount;
+	}
 	
 	@Override
 	public void setRepositoryRemoteAccount(String sRepositoryRemoteAccount) throws ExceptionZZZ {
@@ -103,24 +101,23 @@ public abstract class AbstractJgitAuthentificated <T> extends AbstractJgitLocal<
 		this.sConnectionType = sConnectionType;
 	}
 	
-//	@Override
-//	public String getRepositoryRemoteHost() throws ExceptionZZZ {
-//		if(StringZZZ.isEmpty(this.sRepositoryRemoteHost)) {
-//			IConfigAuthentificatedJGIT objConfig = (IConfigAuthentificatedJGIT) this.getConfiguration();			
-//			String sReturn = objConfig.readRepositoryRemoteHost();
-//			if(StringZZZ.isEmpty(sReturn)) {
-//				String sUrlRepo = this.searchRepositoryRemote();
-//				sReturn = JgitUtilZZZ.computeRepositoryHostFromUrlRepo(sUrlRepo);				
-//			}
-//			this.sRepositoryRemoteHost = sReturn;
-//		}
-//		return this.sRepositoryRemoteHost;		
-//	}
+	@Override
+	public String getRepositoryRemoteHost() throws ExceptionZZZ {
+		//Hier nur einfach zurückgeben. Andere Klassen werden das überschreiben, wenn sie z.B. eine search... machen.
+		if(StringZZZ.isEmpty(this.sRepositoryRemoteHost)) {
+			IConfigAuthentificatedJGIT objConfig = (IConfigAuthentificatedJGIT) this.getConfiguration();			
+			String sReturn = objConfig.readRepositoryRemoteHost();			
+			this.sRepositoryRemoteHost = sReturn;
+		}
+		return this.sRepositoryRemoteHost;		
+	}
 
 	@Override
 	public void setRepositoryRemoteHost(String sRepositoryRemoteHost) throws ExceptionZZZ {
 		this.sRepositoryRemoteHost = sRepositoryRemoteHost;
 	}
+	
+	
 	
 //	@Override
 //	public String getRepositoryBaseRemote() throws ExceptionZZZ {

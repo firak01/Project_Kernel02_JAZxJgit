@@ -85,7 +85,7 @@ public abstract class AbstractJgitLocal<T> extends AbstractObjectWithFlagZZZ<T> 
 	public String getProjectName() throws ExceptionZZZ {
 		if(this.sProjectName==null) {
 			IConfigZZZ objConfig = this.getConfiguration();			
-			this.sProjectName = objConfig.getRepoProjectName();
+			this.sProjectName = objConfig.getRepositoryProjectName();
 		}
 		return this.sProjectName;		
 	}

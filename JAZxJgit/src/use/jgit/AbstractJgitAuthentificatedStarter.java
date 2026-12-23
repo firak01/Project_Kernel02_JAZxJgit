@@ -35,43 +35,46 @@ public abstract class AbstractJgitAuthentificatedStarter <T> extends AbstractJgi
 	protected String sPAT = ""; //Merke: GitHub verweigert das PUSHEN eines PAT-Werts durch sein Regelwerk, hier kann also keine statische Variable final definiert sein!!!
 	//+++++++++++++++++++++++	
 	
-	protected volatile String sConnectionType=null;
+	//protected volatile String sConnectionType=null;
 	
 	protected volatile String sRepositoryRemoteHost=null;
-	protected volatile String sRepositoryRemoteAccount=null;
+	//protected volatile String sRepositoryRemoteAccount=null;
 	protected volatile String sRepositoryBaseRemote=null; //Basis URL	
 	
 	
 	//############ GETTER  / SETTER	
 
-	@Override 
-	public CredentialsProvider getCredentialsProviderObject() throws ExceptionZZZ{
-		return this.credentialsProviderObject;
-	}
-	
-	@Override
-	public void setCredentialsProviderObject(CredentialsProvider objCredentialsProvider) throws ExceptionZZZ{
-		this.credentialsProviderObject = objCredentialsProvider;
-	}
-	
-	@Override
-	public void setPersonalAccessToken(String sPat) throws ExceptionZZZ {
-		this.sPAT = sPat;
-	}
-
-	@Override
-	public String getPersonalAccessToken() throws ExceptionZZZ {		
-		if(StringZZZ.isEmpty(this.sPAT)) {
-			IConfigAuthentificatedJGIT objConfig = (IConfigAuthentificatedJGIT) this.getConfiguration();			
-			return objConfig.readPersonalAccessToken();
-		}else {
-			return this.sPAT;
-		}
-	}
+//	@Override 
+//	public CredentialsProvider getCredentialsProviderObject() throws ExceptionZZZ{
+//		return this.credentialsProviderObject;
+//	}
+//	
+//	@Override
+//	public void setCredentialsProviderObject(CredentialsProvider objCredentialsProvider) throws ExceptionZZZ{
+//		this.credentialsProviderObject = objCredentialsProvider;
+//	}
+//	
+//	@Override
+//	public void setPersonalAccessToken(String sPat) throws ExceptionZZZ {
+//		this.sPAT = sPat;
+//	}
+//
+//	@Override
+//	public String getPersonalAccessToken() throws ExceptionZZZ {		
+//		if(StringZZZ.isEmpty(this.sPAT)) {
+//			IConfigAuthentificatedJGIT objConfig = (IConfigAuthentificatedJGIT) this.getConfiguration();			
+//			return objConfig.readPersonalAccessToken();
+//		}else {
+//			return this.sPAT;
+//		}
+//	}
 	
 	//############# METHODEN
+	
+	//### aus IJgitAuthentificated
 	@Override
 	public String getRepositoryRemoteAccount() throws ExceptionZZZ {
+		//Überschreibt den normalen getter mit der Möglichkeit der search.... 
 		if(StringZZZ.isEmpty(this.sRepositoryRemoteAccount)) {
 			IConfigAuthentificatedJGIT objConfig = (IConfigAuthentificatedJGIT) this.getConfiguration();			
 			String sReturn = objConfig.readRepositoryRemoteAccount();
@@ -84,28 +87,25 @@ public abstract class AbstractJgitAuthentificatedStarter <T> extends AbstractJgi
 		return this.sRepositoryRemoteAccount;
 
 	}
-	
-	@Override
-	public void setRepositoryRemoteAccount(String sRepositoryRemoteAccount) throws ExceptionZZZ {
-		this.sRepositoryRemoteAccount = sRepositoryRemoteAccount;
-	}
-	
-	@Override
-	public String getConnectionType() throws ExceptionZZZ {
-		if(StringZZZ.isEmpty(this.sConnectionType)) {
-			IConfigAuthentificatedJGIT objConfig = (IConfigAuthentificatedJGIT) this.getConfiguration();			
-			this.sConnectionType = objConfig.readConnectionType();			
-		}
-		return this.sConnectionType;		
-	}
 
-	@Override
-	public void setConnectionType(String sConnectionType) throws ExceptionZZZ {
-		this.sConnectionType = sConnectionType;
-	}
+	
+//	@Override
+//	public String getConnectionType() throws ExceptionZZZ {
+//		if(StringZZZ.isEmpty(this.sConnectionType)) {
+//			IConfigAuthentificatedJGIT objConfig = (IConfigAuthentificatedJGIT) this.getConfiguration();			
+//			this.sConnectionType = objConfig.readConnectionType();			
+//		}
+//		return this.sConnectionType;		
+//	}
+//
+//	@Override
+//	public void setConnectionType(String sConnectionType) throws ExceptionZZZ {
+//		this.sConnectionType = sConnectionType;
+//	}
 	
 	@Override
 	public String getRepositoryRemoteHost() throws ExceptionZZZ {
+		//Überschreibt den normalen getter mit der Möglichkeit der search.... 
 		if(StringZZZ.isEmpty(this.sRepositoryRemoteHost)) {
 			IConfigAuthentificatedJGIT objConfig = (IConfigAuthentificatedJGIT) this.getConfiguration();			
 			String sReturn = objConfig.readRepositoryRemoteHost();
@@ -118,10 +118,10 @@ public abstract class AbstractJgitAuthentificatedStarter <T> extends AbstractJgi
 		return this.sRepositoryRemoteHost;		
 	}
 
-	@Override
-	public void setRepositoryRemoteHost(String sRepositoryRemoteHost) throws ExceptionZZZ {
-		this.sRepositoryRemoteHost = sRepositoryRemoteHost;
-	}
+//	@Override
+//	public void setRepositoryRemoteHost(String sRepositoryRemoteHost) throws ExceptionZZZ {
+//		this.sRepositoryRemoteHost = sRepositoryRemoteHost;
+//	}
 		
 	@Override
 	public String searchRepositoryRemote() throws ExceptionZZZ {

@@ -11,23 +11,23 @@ import use.jgit.config.IConfigAuthentificatedStarterJGIT;
 public interface IJgitAuthentificatedStarter  extends IJgitStarterLocal{
 	
 	//+++ Arbeit mit dem GitObject, etc.	
-	public CredentialsProvider getCredentialsProviderObject() throws ExceptionZZZ;
-	public void setCredentialsProviderObject(CredentialsProvider objCredentialsProvider) throws ExceptionZZZ;	
-	
-	public void setPersonalAccessToken(String sPat) throws ExceptionZZZ;
-	public String getPersonalAccessToken() throws ExceptionZZZ;
-	
+//	public CredentialsProvider getCredentialsProviderObject() throws ExceptionZZZ;
+//	public void setCredentialsProviderObject(CredentialsProvider objCredentialsProvider) throws ExceptionZZZ;	
+//	
+//	public void setPersonalAccessToken(String sPat) throws ExceptionZZZ;
+//	public String getPersonalAccessToken() throws ExceptionZZZ;
+//	
 	
 		
 	//+++ Per Argument übergebene Werte	
-	public String getRepositoryRemoteHost() throws ExceptionZZZ;
-	public void setRepositoryRemoteHost(String sRepositoryRemoteHost) throws ExceptionZZZ;
-	
-	public String getRepositoryRemoteAccount() throws ExceptionZZZ;
-	public void setRepositoryRemoteAccount(String sRepositoryRemoteAccount) throws ExceptionZZZ;
-	
-	public String getConnectionType() throws ExceptionZZZ;
-	public void setConnectionType(String sConnectionType) throws ExceptionZZZ;
+//	public String getRepositoryRemoteHost() throws ExceptionZZZ;
+//	public void setRepositoryRemoteHost(String sRepositoryRemoteHost) throws ExceptionZZZ;
+//	
+//	public String getRepositoryRemoteAccount() throws ExceptionZZZ;
+//	public void setRepositoryRemoteAccount(String sRepositoryRemoteAccount) throws ExceptionZZZ;
+//	
+//	public String getConnectionType() throws ExceptionZZZ;
+//	public void setConnectionType(String sConnectionType) throws ExceptionZZZ;
 	
 	//+++ Errechnete Wert
 	public String searchRepositoryRemote() throws ExceptionZZZ;

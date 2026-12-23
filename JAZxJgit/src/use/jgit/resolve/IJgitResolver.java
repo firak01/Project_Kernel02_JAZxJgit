@@ -50,10 +50,6 @@ public interface IJgitResolver extends IJgitAuthentificatedStarter{ //IJgitStart
 	public boolean resolveSearchedConflictMarkedCommitit(Git git, String sFilepathTotal, String sComment) throws ExceptionZZZ;
 	public boolean resolveSearchedConflictMarkedCommitit(Git git, String sFilepathTotal, String sComment, boolean bPrintOutput) throws ExceptionZZZ;
 	
-
-	
-	
-	
 	//Suche in dem Repository nach Dateien, die Konflikmarker haben (DELETED haben keine Konfliktmarker in der Datei, werden damit also nicht erfasst)
 	public boolean searchConflictFilesit(IConfigResolverJGIT objConfig, String sConflictType) throws ExceptionZZZ;
 	public boolean searchConflictFilesit(Git git, String sProjectName, String sConflictType) throws ExceptionZZZ;
