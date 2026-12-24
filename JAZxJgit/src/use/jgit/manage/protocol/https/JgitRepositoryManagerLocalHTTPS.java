@@ -21,16 +21,4 @@ public class JgitRepositoryManagerLocalHTTPS extends AbstractJgitRepositoryManag
 		super();
 		this.setConfiguration(objConfig);
 	}
-	
-//	//### aus IJgitStarterAuthentificated
-//	@Override 
-//	public String getRepositoryRemoteProtocol() throws ExceptionZZZ {
-//		return sPROTOCOL;
-//	}
-//	//!!! Kein Setter
-//	
-//	@Override
-//	public String computeRepositoryBaseRemote(String sHost, String sAccount) throws ExceptionZZZ{
-//		return JgitUtilHTTPS.computeRepositoryUrlBaseHTTPS(sHost, sAccount);
-//	}
 }

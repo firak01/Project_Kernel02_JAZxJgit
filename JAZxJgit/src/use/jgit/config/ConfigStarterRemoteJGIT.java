@@ -38,7 +38,8 @@ import use.jgit.start.protocol.ssh.JgitStarterSSH;
  *
  */
 public class ConfigStarterRemoteJGIT extends AbstractConfigStarterRemoteJGIT {
-		
+	private static final long serialVersionUID = 1026926213921604345L;
+	
 	public ConfigStarterRemoteJGIT() throws ExceptionZZZ{
 		super();
 	}

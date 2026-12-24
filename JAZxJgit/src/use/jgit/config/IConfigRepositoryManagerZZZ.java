@@ -9,4 +9,5 @@ public interface IConfigRepositoryManagerZZZ { //Das soll sowohl remote als auch
 	public void isRepositoryBare(boolean bRepositoryBare) throws ExceptionZZZ;
 	public boolean isRepositoryBare() throws ExceptionZZZ;
 	
+	public String readActionCloneTo() throws ExceptionZZZ;
 }

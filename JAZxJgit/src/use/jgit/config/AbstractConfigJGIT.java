@@ -6,6 +6,7 @@ import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.config.AbstractConfigZZZ;
 import basic.zKernel.config.help.IKernelConfigHelpLineZZZ;
 
+//als Idee diese Konstanten static zu importieren
 //import static use.jgit.config.IWorkspaceProjectJazXJgitZZZ.sREPO_PROJECT_NAME;
 //import static use.jgit.config.IWorkspaceProjectJazXJgitZZZ.sECLIPSE_PROJECT_NAME;
 
@@ -26,22 +27,11 @@ public abstract class AbstractConfigJGIT extends AbstractConfigZZZ implements IC
 			return IWorkspaceProjectJazXJgitZZZ.sECLIPSE_PROJECT_NAME;//.sECLIPSE_PROJECT_NAME;
 		}
 		
-//		@Override
-//		public String getRepositoryProjectName() throws ExceptionZZZ {
-//			return this.getEclipseProjectNameDefault();
-//		}
-		
 		@Override
 		public String getRepositoryProjectNameDefault() throws ExceptionZZZ {
 			return IWorkspaceProjectJazXJgitZZZ.sREPO_PROJECT_NAME;
 		}
 		
-//		@Override
-//		public String getEclipseProjectName() throws ExceptionZZZ {
-//			return this.getRepositoryProjectNameDefault();
-//		}
-		
-	
 		//Die verschiedenen Konfigurationen koennen unterschiedlichen Default PATTERN Strings haben.
 		@Override 
 		public abstract String getPatternStringDefault() throws ExceptionZZZ;

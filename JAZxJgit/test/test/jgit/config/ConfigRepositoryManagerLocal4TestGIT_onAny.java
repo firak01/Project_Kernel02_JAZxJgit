@@ -107,40 +107,4 @@ public class ConfigRepositoryManagerLocal4TestGIT_onAny  extends AbstractConfigR
 	public boolean isRepositoryBare() throws ExceptionZZZ {
 			return true;
 	}
-
-	@Override
-	public String getRepositoryLocalBaseStringDefault() throws ExceptionZZZ {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public File getRepositoryLocalBaseDirectoryDefault() throws ExceptionZZZ {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public String getRepositoryProjectNameDefault() throws ExceptionZZZ {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public String getRepositoryBranchDefault() throws ExceptionZZZ {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public String getRepositoryBranchAll() throws ExceptionZZZ {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public String getRepositoryRemoteAliasDefault() throws ExceptionZZZ {
-		// TODO Auto-generated method stub
-		return null;
-	}
 }

@@ -15,7 +15,8 @@ import use.jgit.start.protocol.https.JgitStarterHTTPS;
 import use.jgit.start.protocol.ssh.JgitStarterSSH;
 
 public abstract class AbstractConfigStarterRemoteJGIT extends AbstractConfigStarterLocalJGIT implements IConfigStarterRemoteJGIT{
-	
+	private static final long serialVersionUID = 7354523680976420491L;
+
 	public AbstractConfigStarterRemoteJGIT() throws ExceptionZZZ {
 		super();		
 	}
@@ -186,7 +187,4 @@ public abstract class AbstractConfigStarterRemoteJGIT extends AbstractConfigStar
 		}//end main:		
 		return sReturn;
 	}
-	
-	
-	
 }

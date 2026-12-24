@@ -47,28 +47,7 @@ public abstract class AbstractConfigAuthentificatedLocalJGIT extends AbstractCon
 	
 	//######################################
 	//### Spezielle Argumente, die nix mit dem Kernel zu tun haben
-	
-	//### aus 
-	//Gib die Hilfsinfos als String zurück
-	@Override
-	public String createHelp() throws ExceptionZZZ{
-		String sReturn = "";
-		main:{
-			//Hier gibt es keine Elternklasse mit solch einer Methode... 
-			List<IKernelConfigHelpLineZZZ> listaHelpLineSuper = super.getHelpList();											
-			List<IKernelConfigHelpLineZZZ> listaHelpLineTotal = this.getHelpList();
-			
-		    listaHelpLineTotal = ListUtilZZZ.join(listaHelpLineSuper, listaHelpLineTotal);
-		    
-		    sReturn = ConfigUtilZZZ.createHelp(listaHelpLineTotal);
-		}//end main
-		return sReturn;
-	}
-
-	
-	//### aus IConfigJGIT
-	
-	
+		
 	
 	//++++++++++++++++++++++++++++++++++++++++++++++++
 	//######################################
@@ -88,24 +67,6 @@ public abstract class AbstractConfigAuthentificatedLocalJGIT extends AbstractCon
 	}
 	
 	//### aus IConfigLocalZZZ
-//	@Override
-//	public String readRepositoryLocalBaseDirectory() throws ExceptionZZZ {		
-//		String sReturn = null;
-//		main:{
-//			GetOptZZZ objOpt = this.getOptObject();
-//			if(objOpt==null) break main;
-//			if(objOpt.getFlag("isLoaded")==false) break main;
-//			
-//			sReturn = objOpt.readValue("rl");
-//			if(sReturn==null){
-//				//sReturn = this.getRepositoryLocalBaseStringDefault();
-//				File objFileDirectory = this.getRepositoryLocalBaseDirectoryDefault();
-//				sReturn = objFileDirectory.getAbsolutePath();
-//			}
-//		}//end main:		
-//		return sReturn;
-//	}		
-	
 	//++++++++++++++++++++++++++++++++++++++++++++
 	@Override
 	public String getRepositoryProjectNameDefault() throws ExceptionZZZ {		

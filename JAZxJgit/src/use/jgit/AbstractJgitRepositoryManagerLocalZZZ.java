@@ -15,6 +15,7 @@ import org.eclipse.jgit.transport.SshSessionFactory;
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.config.IConfigZZZ;
 import basic.zBasic.reflection.code.ReflectCodeZZZ;
+import basic.zBasic.util.abstractArray.ArrayUtilZZZ;
 import basic.zBasic.util.datatype.string.StringZZZ;
 import basic.zBasic.util.file.FileEasyZZZ;
 import use.jgit.config.IConfigRepositoryManagerLocalJGIT;
@@ -49,10 +50,11 @@ Allerdings gibt es keine ausgecheckten Quelldateien, an denen man direkt arbeite
  *
  * @param <T>
  */
-public abstract class AbstractJgitRepositoryManagerLocalZZZ<T> extends AbstractJgitAuthentificatedStarter<T> implements IJgitRepositoryManagerZZZ, IJgitAuthentificatedStarterEnabledZZZ{
+public abstract class AbstractJgitRepositoryManagerLocalZZZ<T> extends AbstractJgitAuthentificatedStarter<T> implements IJgitRepositoryManagerLocalJGIT, IJgitRepostioryMangerLocalEnabledZZZ{
 	
 	protected boolean bRepositoryBare = false;
 
+	//### aus IJgitRepositoryManagerZZZ
 	@Override
 	public boolean isRepositoryBare() throws ExceptionZZZ{
 		return this.bRepositoryBare;
@@ -63,6 +65,8 @@ public abstract class AbstractJgitRepositoryManagerLocalZZZ<T> extends AbstractJ
 		this.bRepositoryBare = bRepositoryBare;
 	}
 	
+	
+	//### aus .....
 	@Override
 	public boolean createGitCustom(InitCommand objInitCommand) throws ExceptionZZZ{
 		boolean bReturn = false;
@@ -185,6 +189,130 @@ public abstract class AbstractJgitRepositoryManagerLocalZZZ<T> extends AbstractJ
 	}
 
 	
-	//###################################################
+	//############# STATIC METHODEN
+
+	//###############################################
+	//### FLAG HANDLING
+	//###############################################
+	
+	//### aus IJgitRepostioryMangerLocalEnabledZZZ
+	@Override
+	public boolean getFlag(IJgitRepostioryMangerLocalEnabledZZZ.FLAGZ objEnumFlag) throws ExceptionZZZ {
+		return this.getFlag(objEnumFlag.name());
+	}
+
+	@Override
+	public boolean setFlag(IJgitRepostioryMangerLocalEnabledZZZ.FLAGZ objEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
+		return this.setFlag(objEnumFlag.name(), bFlagValue);
+	}
+
+	@Override
+	public boolean[] setFlag(IJgitRepostioryMangerLocalEnabledZZZ.FLAGZ[] objaEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
+		boolean[] baReturn=null;
+		main:{
+			if(!ArrayUtilZZZ.isNull(objaEnumFlag)) {
+				baReturn = new boolean[objaEnumFlag.length];
+				int iCounter=-1;
+				for(IJgitRepostioryMangerLocalEnabledZZZ.FLAGZ objEnumFlag:objaEnumFlag) {
+					iCounter++;
+					boolean bReturn = this.setFlag(objEnumFlag, bFlagValue);
+					baReturn[iCounter]=bReturn;
+				}
+			}
+		}//end main:
+		return baReturn;
+	}
+
+	@Override
+	public boolean proofFlagExists(IJgitRepostioryMangerLocalEnabledZZZ.FLAGZ objEnumFlag) throws ExceptionZZZ {
+		return this.proofFlagExists(objEnumFlag.name());
+	}
+
+	@Override
+	public boolean proofFlagSetBefore(IJgitRepostioryMangerLocalEnabledZZZ.FLAGZ objEnumFlag) throws ExceptionZZZ {
+		return this.proofFlagSetBefore(objEnumFlag.name());
+	}
+	
+
+	//### aus Jgit...LocalEnabledZZZ	
+	@Override
+	public boolean getFlagLocal(IJgitRepostioryMangerLocalEnabledZZZ.FLAGZLOCAL objEnumFlag) throws ExceptionZZZ {
+		return this.getFlagLocal(objEnumFlag.name());
+	}
+
+	@Override
+	public boolean setFlagLocal(IJgitRepostioryMangerLocalEnabledZZZ.FLAGZLOCAL objEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
+		return this.setFlagLocal(objEnumFlag.name(), bFlagValue);
+	}
+
+	@Override
+	public boolean[] setFlagLocal(IJgitRepostioryMangerLocalEnabledZZZ.FLAGZLOCAL[] objaEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
+		boolean[] baReturn=null;
+		main:{
+			if(!ArrayUtilZZZ.isNull(objaEnumFlag)) {
+				baReturn = new boolean[objaEnumFlag.length];
+				int iCounter=-1;
+				for(IJgitRepostioryMangerLocalEnabledZZZ.FLAGZLOCAL objEnumFlag:objaEnumFlag) {
+					iCounter++;
+					boolean bReturn = this.setFlagLocal(objEnumFlag, bFlagValue);
+					baReturn[iCounter]=bReturn;
+				}
+			}
+		}//end main:
+		return baReturn;
+	}
+
+	@Override
+	public boolean proofFlagLocalExists(IJgitRepostioryMangerLocalEnabledZZZ.FLAGZLOCAL objEnumFlag) throws ExceptionZZZ {
+		return this.proofFlagLocalExists(objEnumFlag.name());
+	}
+
+	@Override
+	public boolean proofFlagLocalSetBefore(IJgitRepostioryMangerLocalEnabledZZZ.FLAGZLOCAL objEnumFlag) throws ExceptionZZZ {
+		return this.proofFlagSetBefore(objEnumFlag.name());
+	}
+
+	
+
+
+	//###################################
+	//### FLAG CUSTOM Handling
+		
+	@Override
+	public boolean getFlagCustom(IJgitRepostioryMangerLocalEnabledZZZ.FLAGZCUSTOM objEnumFlag) throws ExceptionZZZ {
+		return this.getFlagCustom(objEnumFlag.name());
+	}
+
+	@Override
+	public boolean setFlagCustom(IJgitRepostioryMangerLocalEnabledZZZ.FLAGZCUSTOM objEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
+		return this.setFlagCustom(objEnumFlag.name(), bFlagValue);
+	}
+
+	@Override
+	public boolean[] setFlagCustom(IJgitRepostioryMangerLocalEnabledZZZ.FLAGZCUSTOM[] objaEnumFlag, boolean bFlagValue) throws ExceptionZZZ {
+		boolean[] baReturn=null;
+		main:{
+			if(!ArrayUtilZZZ.isNull(objaEnumFlag)) {
+				baReturn = new boolean[objaEnumFlag.length];
+				int iCounter=-1;
+				for(IJgitRepostioryMangerLocalEnabledZZZ.FLAGZCUSTOM objEnumFlag:objaEnumFlag) {
+					iCounter++;
+					boolean bReturn = this.setFlagCustom(objEnumFlag, bFlagValue);
+					baReturn[iCounter]=bReturn;
+				}
+			}
+		}//end main:
+		return baReturn;
+	}
+
+	@Override
+	public boolean proofFlagCustomExists(IJgitRepostioryMangerLocalEnabledZZZ.FLAGZCUSTOM objEnumFlag) throws ExceptionZZZ {
+		return this.proofFlagCustomExists(objEnumFlag.name());
+	}
+
+	@Override
+	public boolean proofFlagCustomSetBefore(IJgitRepostioryMangerLocalEnabledZZZ.FLAGZCUSTOM objEnumFlag) throws ExceptionZZZ {
+		return this.proofFlagCustomSetBefore(objEnumFlag.name());
+	}
 	
 }

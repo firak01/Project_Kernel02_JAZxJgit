@@ -44,30 +44,6 @@ public abstract class AbstractJgitAuthentificatedStarter <T> extends AbstractJgi
 	
 	//############ GETTER  / SETTER	
 
-//	@Override 
-//	public CredentialsProvider getCredentialsProviderObject() throws ExceptionZZZ{
-//		return this.credentialsProviderObject;
-//	}
-//	
-//	@Override
-//	public void setCredentialsProviderObject(CredentialsProvider objCredentialsProvider) throws ExceptionZZZ{
-//		this.credentialsProviderObject = objCredentialsProvider;
-//	}
-//	
-//	@Override
-//	public void setPersonalAccessToken(String sPat) throws ExceptionZZZ {
-//		this.sPAT = sPat;
-//	}
-//
-//	@Override
-//	public String getPersonalAccessToken() throws ExceptionZZZ {		
-//		if(StringZZZ.isEmpty(this.sPAT)) {
-//			IConfigAuthentificatedJGIT objConfig = (IConfigAuthentificatedJGIT) this.getConfiguration();			
-//			return objConfig.readPersonalAccessToken();
-//		}else {
-//			return this.sPAT;
-//		}
-//	}
 	
 	//############# METHODEN
 	
@@ -89,20 +65,6 @@ public abstract class AbstractJgitAuthentificatedStarter <T> extends AbstractJgi
 	}
 
 	
-//	@Override
-//	public String getConnectionType() throws ExceptionZZZ {
-//		if(StringZZZ.isEmpty(this.sConnectionType)) {
-//			IConfigAuthentificatedJGIT objConfig = (IConfigAuthentificatedJGIT) this.getConfiguration();			
-//			this.sConnectionType = objConfig.readConnectionType();			
-//		}
-//		return this.sConnectionType;		
-//	}
-//
-//	@Override
-//	public void setConnectionType(String sConnectionType) throws ExceptionZZZ {
-//		this.sConnectionType = sConnectionType;
-//	}
-	
 	@Override
 	public String getRepositoryRemoteHost() throws ExceptionZZZ {
 		//Überschreibt den normalen getter mit der Möglichkeit der search.... 
@@ -118,10 +80,6 @@ public abstract class AbstractJgitAuthentificatedStarter <T> extends AbstractJgi
 		return this.sRepositoryRemoteHost;		
 	}
 
-//	@Override
-//	public void setRepositoryRemoteHost(String sRepositoryRemoteHost) throws ExceptionZZZ {
-//		this.sRepositoryRemoteHost = sRepositoryRemoteHost;
-//	}
 		
 	@Override
 	public String searchRepositoryRemote() throws ExceptionZZZ {

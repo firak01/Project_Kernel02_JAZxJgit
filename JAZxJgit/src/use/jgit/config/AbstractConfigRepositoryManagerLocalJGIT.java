@@ -45,29 +45,6 @@ public abstract class AbstractConfigRepositoryManagerLocalJGIT extends AbstractC
 		super(saArg); 
 	} 
 			
-	
-	
-	//######################################
-	//### Spezielle Argumente, die nix mit dem Kernel zu tun haben
-	
-	//### aus 
-	//Gib die Hilfsinfos als String zurück
-	@Override
-	public String createHelp() throws ExceptionZZZ{
-		String sReturn = "";
-		main:{
-			//Hier gibt es keine Elternklasse mit solch einer Methode... 
-			List<IKernelConfigHelpLineZZZ> listaHelpLineSuper = super.getHelpList();											
-			List<IKernelConfigHelpLineZZZ> listaHelpLineTotal = this.getHelpList();
-			
-		    listaHelpLineTotal = ListUtilZZZ.join(listaHelpLineSuper, listaHelpLineTotal);
-		    
-		    sReturn = ConfigUtilZZZ.createHelp(listaHelpLineTotal);
-		}//end main
-		return sReturn;
-	}
-
-	
 	//######################################
 	//### Spezielle Argumente, die nix mit dem Kernel zu tun haben
 	//    LOKALE KONFIGURATION
@@ -83,6 +60,10 @@ public abstract class AbstractConfigRepositoryManagerLocalJGIT extends AbstractC
 		return this.bRepositoryBare;
 	}
 	
-	//+++++++++++++++++++++++++++++++++++++
 
+	@Override
+	public String readActionCloneTo() throws ExceptionZZZ {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

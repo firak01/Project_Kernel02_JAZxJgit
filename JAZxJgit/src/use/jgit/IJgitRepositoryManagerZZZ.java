@@ -15,11 +15,13 @@ public interface IJgitRepositoryManagerZZZ {
 
 	//KONFIGURATION
 	//... s. erbende Interfaces ...Local, bzw. ...Remote
-	public boolean configureGit(IConfigRepositoryManagerLocalJGIT objConfig) throws ExceptionZZZ;
-	public boolean configureGitCustom(IConfigRepositoryManagerLocalJGIT objConfig) throws ExceptionZZZ;
+	//wird also in dem Interface IJgitRepositoryManagerLocalJGIT definiert, bzw. ...RemoteJGIT
+	//public boolean configureGit(IConfigRepositoryManagerLocalJGIT objConfig) throws ExceptionZZZ;
+	//public boolean configureGitCustom(IConfigRepositoryManagerLocalJGIT objConfig) throws ExceptionZZZ;
 	
 	//METHODEN
 	//... s. erbende Interfaces ...Local, bzw. ...Remote
-	public boolean cloneRepositoryTo(File obFileDirectory) throws ExceptionZZZ;
-	public boolean cloneRepositoryTo(IConfigRepositoryManagerLocalJGIT objConfig, File obFileDirectory) throws ExceptionZZZ;
+	//wird also in dem Interface IJgitRepositoryManagerLocalJGIT definiert, bzw. ...RemoteJGIT
+	//public boolean cloneRepositoryTo(IConfigRepositoryManagerLocalJGIT objConfig, File obFileDirectory) throws ExceptionZZZ;
+	public boolean cloneRepositoryTo(File obFileDirectory) throws ExceptionZZZ;		
 }

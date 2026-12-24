@@ -14,6 +14,6 @@ public interface IJgitRepositoryManagerLocalJGIT extends IJgitRepositoryManagerZ
 	public boolean configureGitCustom(IConfigRepositoryManagerLocalJGIT objConfig) throws ExceptionZZZ;
 	
 	//METHODEN
-	//... s. unterschiedlich in Interfaces ...Local, bzw. ...Remote	
+	//... s. unterschiedlich in Interfaces ...Local, bzw. ...Remote		
 	public boolean cloneRepositoryTo(IConfigRepositoryManagerLocalJGIT objConfig, File obFileDirectory) throws ExceptionZZZ;
 }
