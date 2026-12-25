@@ -62,15 +62,12 @@ public abstract class AbstractConfigRepositoryManagerRemotelJGIT extends Abstrac
 	
 	@Override
 	public String readActionCloneTo() throws ExceptionZZZ {
-		String sReturn = null;
-		main:{
-			GetOptZZZ objOpt = this.getOptObject();
-			if(objOpt==null) break main;
-			if(objOpt.getFlag("isLoaded")==false) break main;
-			
-			sReturn = objOpt.readValue("cloneto");			
-		}//end main:		
-		return sReturn;
+		return readAction("cloneto");
+	}
+	
+	@Override
+	public String readActionCloneToValue() throws ExceptionZZZ {
+		return readActionValue("cloneto");
 	}
 			
 	//######################################
@@ -79,7 +76,7 @@ public abstract class AbstractConfigRepositoryManagerRemotelJGIT extends Abstrac
 	//#### aus IConfigZZZ
 	@Override
 	public String getPatternStringDefault() throws ExceptionZZZ{
-		return IConfigStarterRemoteJGIT.sPATTERN_DEFAULT;
+		return IConfigRepositoryManagerRemoteJGIT.sPATTERN_DEFAULT;		
 	}
 	
 	@Override

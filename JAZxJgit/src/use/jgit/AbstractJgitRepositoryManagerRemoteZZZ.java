@@ -45,7 +45,15 @@ public class AbstractJgitRepositoryManagerRemoteZZZ <T> extends AbstractJgitAuth
 	@Override
 	public boolean cloneRepositoryTo(IConfigRepositoryManagerRemoteJGIT objConfig, File obFileDirectory)
 			throws ExceptionZZZ {
-		// TODO Auto-generated method stub
+		TODOGOON20261225;//Ausformulieren 
+		/*
+		 String sRemoteUrl = "git@github.com:firak01/Projekt_Kernel02_JAZDummy.git";
+
+		Git git = Git.cloneRepository()
+        .setURI(sRemoteUrl)
+        .setDirectory(new File("C:/temp/JAZDummy"))
+        .call();
+		 */
 		return false;
 	}
 	

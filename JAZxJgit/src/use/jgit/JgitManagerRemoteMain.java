@@ -217,7 +217,7 @@ public class JgitManagerRemoteMain implements IConstantZZZ{
 					listasAction.add(sAction);
 				}
 				
-				TODOGOON20261224;// .launch Konfiguration erstellen, erst einmal alles notwendige übergeben bekommen.
+				//TODOGOON20261224;// .launch Konfiguration erstellen, erst einmal alles notwendige übergeben bekommen.
 				
 				//++++++++++								
 				if(listasAction.isEmpty()) {
@@ -316,7 +316,7 @@ public class JgitManagerRemoteMain implements IConstantZZZ{
 					for(String sActionTemp : listasAction) {				
 						switch(sActionTemp) {						
 						case "cloneto":
-							String sDirectory = "C:\\temp";
+							String sDirectory = objConfig.readActionCloneToValue();
 							File objFileDirectory = new File(sDirectory);
 							bReturn = objRepoManagerGIT.cloneRepositoryTo(objConfig, objFileDirectory);						
 							break;
@@ -373,7 +373,7 @@ public class JgitManagerRemoteMain implements IConstantZZZ{
 					for(String sActionTemp : listasAction) {				
 						switch(sActionTemp) {
 						case "cloneto":
-							String sDirectory = "C:\\temp";
+							String sDirectory = objConfig.readActionCloneToValue();
 							File objFileDirectory = new File(sDirectory);
 							bReturn = objRepoManagerSSH.cloneRepositoryTo(objConfig, objFileDirectory);
 							break;						
@@ -431,7 +431,7 @@ public class JgitManagerRemoteMain implements IConstantZZZ{
 					for(String sActionTemp : listasAction) {				
 						switch(sActionTemp) {						
 						case "cloneto":
-							String sDirectory = "C:\\temp";
+							String sDirectory = objConfig.readActionCloneToValue();
 							File objFileDirectory = new File(sDirectory);
 							bReturn = objRepoManagerHTTPS.cloneRepositoryTo(objConfig, objFileDirectory);
 							break;
