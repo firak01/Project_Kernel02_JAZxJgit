@@ -1,5 +1,7 @@
 package use.jgit.manage.protocol.https;
 
+import java.io.File;
+
 import basic.zBasic.ExceptionZZZ;
 import use.jgit.AbstractJgitRepositoryManagerLocalZZZ;
 import use.jgit.AbstractJgitRepositoryManagerRemoteZZZ;
@@ -23,5 +25,28 @@ public class JgitRepositoryManagerRemoteHTTPS extends AbstractJgitRepositoryMana
 	public JgitRepositoryManagerRemoteHTTPS(IConfigRepositoryManagerRemoteJGIT objConfig) throws ExceptionZZZ {
 		super();
 		this.setConfiguration(objConfig);
+	}
+	
+	@Override
+	public boolean cloneRepositoryTo(IConfigRepositoryManagerRemoteJGIT objConfig, File obFileDirectory) throws ExceptionZZZ {
+		boolean bReturn = false;
+		main:{
+			
+		
+		//TODOGOON20261225;//Ausformulieren 
+		/*
+		 String sRemoteUrl = "git@github.com:firak01/Projekt_Kernel02_JAZDummy.git";
+
+		Git git = Git.cloneRepository()
+        .setURI(sRemoteUrl)
+        .setDirectory(new File("C:/temp/JAZDummy"))
+        .call();
+		 */
+			
+			//String sUrlRemote = objConfig.read
+			
+			bReturn = true;
+		}//end main:
+		return bReturn;
 	}
 }

@@ -60,10 +60,13 @@ public abstract class AbstractConfigRepositoryManagerLocalJGIT extends AbstractC
 		return this.bRepositoryBare;
 	}
 	
-
 	@Override
 	public String readActionCloneTo() throws ExceptionZZZ {
-		// TODO Auto-generated method stub
-		return null;
+		return readAction("cloneto");
+	}
+	
+	@Override
+	public String readActionCloneToValue() throws ExceptionZZZ {
+		return readActionValue("cloneto");
 	}
 }
