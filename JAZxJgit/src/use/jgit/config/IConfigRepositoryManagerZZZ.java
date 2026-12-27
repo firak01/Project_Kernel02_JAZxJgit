@@ -13,7 +13,17 @@ public interface IConfigRepositoryManagerZZZ { //Das soll sowohl remote als auch
 	//        Moeglich ist auch ein Pipe "|" nachfolgend. D.h. es gibt dazu keinen Wert.
 	//        Entsprechend wird ein Wert ohne "|" gesehen.
 	//Merke2: Es ist auch moeglich Argumente mit mehr als 2 Zeichen zu definieren.	
-	final static String sPATTERN4GIT_REMOTE_DEFAULT=IKernelConfigZZZ.sPATTERN4CONFIG_DEFAULT + "project:cloneto:" + JgitStarterSSH.sPROTOCOL +"|" + JgitStarterHTTPS.sPROTOCOL + "|" + JgitStarterGIT.sPROTOCOL +"|" + "pat:rrh:rra:rrac:branch:";	
+	final static String sPATTERN4GIT_REMOTE_DEFAULT=IKernelConfigZZZ.sPATTERN4CONFIG_DEFAULT + "rr:project:cloneto:" + JgitStarterSSH.sPROTOCOL +"|" + JgitStarterHTTPS.sPROTOCOL + "|" + JgitStarterGIT.sPROTOCOL +"|" + "pat:rrh:rra:rrac:branch:";	
+													  //Aktionen und Argumente, hier verwendet und definiert:
+	                                                  //cloneto = Erstelle ein komplett neues Repository. Argument: Lokaler Ordner 
+													  //ConnectionType: s. Starter, HTTPS oder SSH oder GIT, damit kann man die angegebene URL übersteuern
+	
+													  //project = s.Starter. , Name des Repository, Ohne Basis
+	                                                  //rr      = Repository remote, die Url von dem Repository, das gecloned werden soll
+													  //          Ist die Url angegeben, dann kann man sie nehmen. 
+	                                                  //          Weicht das Protokoll vom ConnectionType ab, wird eine zum ConnectionType passende Url ausgerechnet. 
+	
+	                                                  //Aktionen und Argumente in den "Startern" definiert:
 													  //Aktionen, ggfs. kombinierbar, aber meist nur 1 pro start:
 	                                                  //                pull, commit, fetch, push, commitPush 
 													  //ConnectionType: HTTPS oder SSH oder GIT, damit kann man die angegebene URL übersteuern
@@ -45,4 +55,6 @@ public interface IConfigRepositoryManagerZZZ { //Das soll sowohl remote als auch
 	//Auslesen von Argmenten aus der Kommandozeile
 	public String readActionCloneTo() throws ExceptionZZZ;
 	public String readActionCloneToValue() throws ExceptionZZZ;
+	
+	public String readRepositoryRemoteUrl() throws ExceptionZZZ;
 }

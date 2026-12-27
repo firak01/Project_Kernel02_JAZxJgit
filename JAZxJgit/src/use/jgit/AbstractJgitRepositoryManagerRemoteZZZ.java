@@ -31,6 +31,8 @@ public abstract class AbstractJgitRepositoryManagerRemoteZZZ <T> extends Abstrac
 	protected boolean bRepositoryBare = false;
 	protected File objFileDirectory = null;
 	
+	protected String sRepositoryRemoteUrl = null;
+	
 	//### aus IJgitRepositoryManagerZZZ
 	@Override
 	public boolean isRepositoryBare() throws ExceptionZZZ{
@@ -117,6 +119,28 @@ public abstract class AbstractJgitRepositoryManagerRemoteZZZ <T> extends Abstrac
 	}
 	
 	
+	@Override
+	public void setRepositoryRemoteUrl(String sUrl) throws ExceptionZZZ {
+		this.sRepositoryRemoteUrl = sUrl;
+	}
+	
+	@Override
+	public String getRepositoryRemoteUrl() throws ExceptionZZZ {
+		return this.sRepositoryRemoteUrl;
+	}
+	
+	@Override
+	public String computeRepositoryTotalRemote() throws ExceptionZZZ {
+		String sReturn = null;
+		main:{
+			String sConnectionType = this.getConnectionType();
+			String sRepositoryRemoteUrl = this.getRepositoryRemoteUrl();
+			sReturn = JgitUtilZZZ.computeRepositoryUrlTotalFor(sConnectionType, sRepositoryRemoteUrl);
+		}//end main:
+		return sReturn;
+	}
+	
+	
 	//### aus .....
 	@Override
 	public boolean createGit() throws ExceptionZZZ{
@@ -187,7 +211,7 @@ public abstract class AbstractJgitRepositoryManagerRemoteZZZ <T> extends Abstrac
 			
 			//### Remote Repository konfigurieren
 			//Remote URL, ggfs ausgerechnet oder aus der Kommandozeile.
-			TODOGOON20261226;
+			//TODOGOON20261226;
 			
 			bReturn = this.configureGitCustom(objConfig);
 			this.setConfiguration(objConfig);
@@ -250,6 +274,83 @@ public abstract class AbstractJgitRepositoryManagerRemoteZZZ <T> extends Abstrac
 //					throw ez;
 //				}
 			this.setRepositoryRemoteAlias(sRepositoryRemoteAlias);
+			
+			
+			//Merke: Branch darf leer sein
+			String sRepositoryBranch = objConfig.readRepositoryBranch();
+			this.setRepositoryBranch(sRepositoryBranch);		
+			
+			bReturn = true;
+		}//end main:
+		return bReturn;
+	}
+	
+	@Override
+	public boolean configureRepositoryRemote(IConfigRepositoryManagerRemoteJGIT objConfig) throws ExceptionZZZ{
+		boolean bReturn = false;
+		main:{
+			if(objConfig==null) {
+				ExceptionZZZ ez = new ExceptionZZZ("Konfigurationsobjekt mit den entgegengenommenen Argumente, ggfs aus der Kommandozeile.", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+			
+			String sUrlRemoteIn = objConfig.readRepositoryRemoteUrl();
+			if(StringZZZ.isEmpty(sUrlRemoteIn)) {
+				ExceptionZZZ ez = new ExceptionZZZ("Remote UrlConnectionType fehlt und remote Repository ist unerwartet nicht gesetzt.", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+			String sUrlRemote = sUrlRemoteIn;
+		
+			
+			String sConnectionTypeIn = objConfig.readConnectionType();
+			if(StringZZZ.isEmpty(sConnectionTypeIn) ) {
+				//Anders als beim LakalenRepository Manager, kann dieser Wert nicht aus der lokalen Konfiguration ausgelesen werden.		
+				sConnectionTypeIn = JgitUtilZZZ.computeRepositoryConnectionTypeFromUrlRepo(sUrlRemote);
+			}
+			//Falls immer noch leer, Fehler!
+			if(StringZZZ.isEmpty(sConnectionTypeIn) ) {
+				ExceptionZZZ ez = new ExceptionZZZ("ConnectionType", iERROR_PARAMETER_MISSING, AbstractJgitRepositoryManagerRemoteZZZ.class, ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+			
+			String sConnectionTypeFromUrlRemote = JgitUtilZZZ.computeRepositoryConnectionTypeFromUrlRepo(sUrlRemote);
+			if(sConnectionTypeIn != sConnectionTypeFromUrlRemote) {
+				//Die Url neu für den "Wunsch" ConnectionType ausrechen
+				sUrlRemote = JgitUtilZZZ.computeRepositoryUrlTotalFor(sConnectionType, sUrlRemote);
+			}
+			
+			this.setRepositoryRemoteUrl(sUrlRemote);
+			
+			TODOGOON20261227: Lagerer das von ... Remote oder Local in eine ...Common aus
+			
+			//+++ Zugriff sicherstellen
+			//### IDEE: Das in eigener Methode pro Klasse machen lassen, da z.B. der Credentialprovider nur bei HTTPS benötigt wird
+			//         .configureGitAuthentification(...)
+						
+			//0) SshSessionFactory ... mit den verwendeten Ids, Pfaden, etc.
+			//Das müsste eigentlich für HTTPS nicht gemacht werden.
+			String sConnectionType = sConnectionTypeIn.toLowerCase();			
+			if(sConnectionType.equalsIgnoreCase("https")) {
+				System.out.println("Bei HTTPS wird keine SSH Session Factory benötigt");
+				
+				//+++ HTTPS Zugriff sicherstellen
+				CredentialsProvider credentialsProvider = JgitUtilHTTPS.createCredentialsProviderByToken(this.getPersonalAccessToken());
+				System.out.println("Git Credentials Provider created done.");
+				this.setCredentialsProviderObject(credentialsProvider);
+			}else {				
+				JGitSshConfigZZZ.configure();
+				System.out.println("Konfigurierte Ssh Session Factory: " + SshSessionFactory.getInstance().getClass());
+			}			
+			
+			
+			
+			String sRepositoryRemoteUrl = objConfig.readRepositoryRemoteUrl();
+			boolean bRemoteUrlAvailable = !StringZZZ.isEmpty(sRepositoryRemoteUrl);
+			if(StringZZZ.isEmpty(sRepositoryRemoteUrl)){
+				ExceptionZZZ ez = new ExceptionZZZ("URL vom Remote Repository", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+			this.setRepositoryRemoteUrl(sRepositoryRemoteAlias);
 			
 			
 			//Merke: Branch darf leer sein

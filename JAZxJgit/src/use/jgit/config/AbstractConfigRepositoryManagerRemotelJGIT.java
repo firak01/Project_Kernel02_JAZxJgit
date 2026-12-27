@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import basic.zBasic.ExceptionZZZ;
+import basic.zKernel.GetOptZZZ;
 import basic.zKernel.config.help.IKernelConfigHeaderLineZZZ;
 import basic.zKernel.config.help.IKernelConfigHelpLineZZZ;
 import basic.zKernel.config.help.KernelConfigHeaderLineZZZ;
@@ -55,6 +56,7 @@ public abstract class AbstractConfigRepositoryManagerRemotelJGIT extends Abstrac
 		return this.bRepositoryBare;
 	}
 	
+	//Merke: Action wird anhand des "Vorhandensein des Wertes dafür" bestimmt
 	@Override
 	public String readActionCloneTo() throws ExceptionZZZ {
 		return readAction("cloneto");
@@ -63,6 +65,20 @@ public abstract class AbstractConfigRepositoryManagerRemotelJGIT extends Abstrac
 	@Override
 	public String readActionCloneToValue() throws ExceptionZZZ {
 		return readActionValue("cloneto");
+	}
+	
+	//Normale Argumente werden als Wert ausgelesen
+	@Override
+	public String readRepositoryRemoteUrl() throws ExceptionZZZ {
+		String sReturn = null;
+		main:{
+			GetOptZZZ objOpt = this.getOptObject();
+			if(objOpt==null) break main;
+			if(objOpt.getFlag("isLoaded")==false) break main;
+			
+			sReturn = objOpt.readValue("rr");			
+		}//end main:		
+		return sReturn;
 	}
 			
 	//######################################

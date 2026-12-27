@@ -64,6 +64,7 @@ public abstract class AbstractConfigJGIT extends AbstractConfigZZZ implements IC
 			return bReturn;
 		}
 			
+		//Merke: Action wird anhand des "Vorhandensein des Wertes dafür" bestimmt
 		@Override
 		public String readAction(String sAction) throws ExceptionZZZ{
 			String sReturn = null;

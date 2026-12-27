@@ -391,6 +391,41 @@ public class JgitUtilZZZ implements IConstantZZZ {
 		return sReturn;
 	}
 	
+	public static String computeRepositoryUrlTotalFor(String sProtocolType, String sUrlIn) throws ExceptionZZZ{
+		String sReturn = null;
+		main:{
+			if(StringZZZ.isEmpty(sProtocolType)){
+				ExceptionZZZ ez = new ExceptionZZZ("ProtocolType", iERROR_PARAMETER_MISSING, JgitUtilZZZ.class, ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+			
+			if(StringZZZ.isEmpty(sUrlIn)){
+				ExceptionZZZ ez = new ExceptionZZZ("Ausgangs Url Remote Repository", iERROR_PARAMETER_MISSING, JgitUtilZZZ.class, ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+			String sUrl = sUrlIn;
+			
+			String sRepositoryProject = JgitUtilZZZ.computeRepositoryProjectFromUrlRepo(sUrl);
+			if(StringZZZ.isEmpty(sRepositoryProject)){
+				ExceptionZZZ ez = new ExceptionZZZ("RepositoryProject not computable from Url Remote Repository ", iERROR_PARAMETER_MISSING, JgitUtilZZZ.class, ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+			
+			if(sProtocolType.equalsIgnoreCase("https")) {
+				sReturn = JgitUtilHTTPS.computeRepositoryUrlTotalHTTPS(sUrl, sRepositoryProject);
+			}else if(sProtocolType.equalsIgnoreCase("ssh")) {
+				sReturn = JgitUtilSSH.computeRepositoryUrlTotalSSH(sUrl, sRepositoryProject);
+			}else if(sProtocolType.equalsIgnoreCase("git")) {
+				sReturn = JgitUtilGIT.computeRepositoryUrlTotalGIT(sUrl, sRepositoryProject);
+			}else {
+				ExceptionZZZ ez = new ExceptionZZZ("Remote Repository URL. Unbekannter Typ: '" + sProtocolType + "'", iERROR_PARAMETER_VALUE, JgitUtilZZZ.class, ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+			
+		}//end main:
+		return sReturn;
+	}
+	
 	public static String computeRepositoryUrlTotalFor(String sProtocolType, String sUrlBaseIn, String sRepositoryProjectIn) throws ExceptionZZZ{
 		String sReturn = null;
 		main:{
@@ -419,7 +454,7 @@ public class JgitUtilZZZ implements IConstantZZZ {
 			}else if(sProtocolType.equalsIgnoreCase("git")) {
 				sReturn = JgitUtilGIT.computeRepositoryUrlTotalGIT(sUrlBase, sRepositoryProject);
 			}else {
-				ExceptionZZZ ez = new ExceptionZZZ("Remote Repository URL. Unbekannter Typ: '" + sUrlBase + "'", iERROR_PARAMETER_VALUE, JgitUtilZZZ.class, ReflectCodeZZZ.getMethodCurrentName());
+				ExceptionZZZ ez = new ExceptionZZZ("Remote Repository URL. Unbekannter Typ: '" + sProtocolType + "'", iERROR_PARAMETER_VALUE, JgitUtilZZZ.class, ReflectCodeZZZ.getMethodCurrentName());
 				throw ez;
 			}
 			

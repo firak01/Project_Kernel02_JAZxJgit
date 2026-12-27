@@ -53,6 +53,25 @@ Allerdings gibt es keine ausgecheckten Quelldateien, an denen man direkt arbeite
 public abstract class AbstractJgitRepositoryManagerLocalZZZ<T> extends AbstractJgitAuthentificatedStarter<T> implements IJgitRepositoryManagerLocalJGIT, IJgitRepostioryMangerLocalEnabledZZZ{
 	
 	protected boolean bRepositoryBare = false;
+	
+	//##########################################################
+	
+	//### aus IJgitLocal
+	//Überschriebene Methode, hier kann die Url ggfs. komplett übergeben worden sein
+	@Override 
+	public String getRepositoryTotalRemote() throws ExceptionZZZ {
+		String sReturn = null;
+		main:{
+			sReturn = super.getRepositoryTotalRemote();
+			if(!StringZZZ.isEmpty(sReturn)) break main;
+			
+			//Falls nicht explizit übergeben wurde, neu ausrechnen
+			sReturn = this.computeRepositoryTotalRemote();
+		}//end main:
+		return sReturn;
+	}
+		
+		
 
 	//### aus IJgitRepositoryManagerZZZ
 	@Override
@@ -100,8 +119,6 @@ public abstract class AbstractJgitRepositoryManagerLocalZZZ<T> extends AbstractJ
 		return bReturn;
 	}
 	
-	
-	//##########################################################
 	
 	//Methoden
 	@Override
