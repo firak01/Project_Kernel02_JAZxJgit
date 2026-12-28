@@ -217,7 +217,7 @@ public class JgitManagerRemoteMain implements IConstantZZZ{
 					listasAction.add(sAction);
 				}
 				
-				//TODOGOON20261224;// .launch Konfiguration erstellen, erst einmal alles notwendige übergeben bekommen.
+				
 				
 				//++++++++++								
 				if(listasAction.isEmpty()) {

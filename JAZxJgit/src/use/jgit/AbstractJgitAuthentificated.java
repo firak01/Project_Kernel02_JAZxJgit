@@ -18,6 +18,7 @@ import basic.zBasic.util.datatype.string.StringZZZ;
 import basic.zBasic.util.file.FileEasyZZZ;
 import use.jgit.config.IConfigRepositoryManagerLocalJGIT;
 import use.jgit.config.IConfigAuthentificatedJGIT;
+import use.jgit.config.IConfigLocalJGIT;
 import use.jgit.start.protocol.ssh.JGitSshConfigZZZ;
 import use.jgit.start.protocol.ssh.JgitStarterSSH;
 import use.jgit.util.JgitUtilGIT;
@@ -119,245 +120,6 @@ public abstract class AbstractJgitAuthentificated <T> extends AbstractJgitLocal<
 	
 	
 	
-//	@Override
-//	public String getRepositoryBaseRemote() throws ExceptionZZZ {
-//		if(StringZZZ.isEmpty(this.sRepositoryBaseRemote)) {
-//			String sHost=this.getRepositoryRemoteHost();
-//			String sAccount=this.getRepositoryRemoteAccount();
-//			if(!(StringZZZ.isEmpty(sHost) | StringZZZ.isEmpty(sAccount))){
-//				this.sRepositoryBaseRemote = this.computeRepositoryBaseRemote(sHost, sAccount);
-//			}
-//			
-//			//immer noch nix - weil z.B. kein Hostangaben, dann suchen im lokalen Git-Repository nach dem alias
-//			if(StringZZZ.isEmpty(this.sRepositoryBaseRemote)) {
-//				String sRepositoryTotalRemote = this.searchRepositoryRemote();
-//				if(JgitUtilZZZ.isUrlHTTPS(sRepositoryTotalRemote)){
-//					this.sRepositoryBaseRemote = JgitUtilHTTPS.computeRepositoryUrlBaseFromUrlHTTPS(sRepositoryTotalRemote);
-//				}else if(JgitUtilZZZ.isUrlSSH(sRepositoryTotalRemote)){
-//					this.sRepositoryBaseRemote = JgitUtilSSH.computeRepositoryUrlBaseFromUrlSSH(sRepositoryTotalRemote);
-//				}else {
-//					ExceptionZZZ ez = new ExceptionZZZ("Remote Repository URL. Unbekannter Typ: '" + sRepositoryTotalRemote + "'", iERROR_PARAMETER_VALUE, JgitUtilZZZ.class, ReflectCodeZZZ.getMethodCurrentName());
-//					throw ez;
-//				}
-//			}
-//		}
-//		return this.sRepositoryBaseRemote;
-//	}
-
-//	@Override
-//	public void setRepositoryBaseRemote(String sRepositoryBaseRemote) throws ExceptionZZZ {
-//		this.sRepositoryBaseRemote = sRepositoryBaseRemote;
-//	}
-	
-//	@Override
-//	public String computeRepositoryBaseRemote() throws ExceptionZZZ{
-//		String sHost = this.getRepositoryRemoteHost();
-//		String sAccount = this.getRepositoryRemoteAccount();
-//		return this.computeRepositoryBaseRemote(sHost, sAccount);
-//	}
-	
-//	@Override
-//	public String computeRepositoryRemoteUrl() throws ExceptionZZZ {
-//		String sProtocolIn = this.getConnectionType();
-//		String sRepositoryRemoteHostIn = this.getRepositoryRemoteHost();
-//		String sRepositoryRemoteAccountIn = this.getRepositoryRemoteAccount();
-//		String sRepositoryProjectIn = this.getRepositoryProjectName();
-//		return this.computeRepositoryRemoteUrl(sProtocolIn, sRepositoryRemoteHostIn, sRepositoryRemoteAccountIn, sRepositoryProjectIn);
-//	}
-	
-//	@Override
-//	public String computeRepositoryRemoteUrl(String sRepositoryBaseRemoteIn, String sRepositoryProjectIn) throws ExceptionZZZ{
-//		String sReturn = null;
-//		main:{
-//			String sRepositoryBaseRemote; 
-//			if(StringZZZ.isEmpty(sRepositoryBaseRemoteIn)) {
-//				sRepositoryBaseRemote = this.computeRepositoryBaseRemote();
-//				if(StringZZZ.isEmpty(sRepositoryBaseRemote)) {
-//					ExceptionZZZ ez = new ExceptionZZZ("RepositoryBaseRemote", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
-//					throw ez;	
-//				}
-//			}else {
-//				sRepositoryBaseRemote = sRepositoryBaseRemoteIn;
-//			}
-//			
-//			
-//			String sRepositoryProject;
-//			if(StringZZZ.isEmpty(sRepositoryProjectIn)) {
-//				sRepositoryProject = this.getRepositoryProjectName();
-//				if(StringZZZ.isEmpty(sRepositoryProject)) {
-//					ExceptionZZZ ez = new ExceptionZZZ("RepositoryProject", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
-//					throw ez;	
-//				}
-//			}else {
-//				sRepositoryProject = sRepositoryProjectIn;				
-//			}
-//			
-//			String sProtocol = JgitUtilZZZ.getProtocol(sRepositoryBaseRemoteIn);
-//			sReturn = JgitUtilZZZ.computeRepositoryUrlTotalFor(sProtocol, sRepositoryBaseRemote, sRepositoryProject);			
-//			
-//		}//end main:
-//		return sReturn;
-//	}
-//	
-//
-//	@Override
-//	public String computeRepositoryRemoteUrl(String sRepositoryRemoteHostIn, String sRepositoryRemoteAccountIn, String sRepositoryProjectIn) throws ExceptionZZZ{
-//		String sReturn = null;
-//		main:{
-//			String sRepositoryRemoteHost; 
-//			if(StringZZZ.isEmpty(sRepositoryRemoteHostIn)) {
-//				sRepositoryRemoteHost = this.getRepositoryRemoteHost();
-//				if(StringZZZ.isEmpty(sRepositoryRemoteHost)) {
-//					ExceptionZZZ ez = new ExceptionZZZ("RepositoryRemoteHost", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
-//					throw ez;	
-//				}
-//			}else {
-//				sRepositoryRemoteHost = sRepositoryRemoteHostIn;
-//			}
-//			
-//			String sRepositoryRemoteAccount;
-//			if(StringZZZ.isEmpty(sRepositoryRemoteAccountIn)) {
-//				sRepositoryRemoteAccount = this.getRepositoryRemoteAccount();
-//				if(StringZZZ.isEmpty(sRepositoryRemoteAccount)) {
-//					ExceptionZZZ ez = new ExceptionZZZ("RepositoryRemoteAccount", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
-//					throw ez;	
-//				}
-//			}else {
-//				sRepositoryRemoteAccount = sRepositoryRemoteAccountIn;
-//			}
-//			
-//			
-//			String sRepositoryProject;
-//			if(StringZZZ.isEmpty(sRepositoryProjectIn)) {
-//				sRepositoryProject = this.getRepositoryProjectName();
-//				if(StringZZZ.isEmpty(sRepositoryProject)) {
-//					ExceptionZZZ ez = new ExceptionZZZ("RepositoryProject", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
-//					throw ez;	
-//				}
-//			}else {
-//				sRepositoryProject = sRepositoryProjectIn;				
-//			}
-//			//############################################################################
-//			
-//			//Die jeweilige Klasse kennt ihr Protokoll, das dann vorangestellt wird.
-//			String sRepositoryBaseRemote = this.computeRepositoryBaseRemote(sRepositoryRemoteHost, sRepositoryRemoteAccount);
-//			String sProtocol = JgitUtilZZZ.getProtocol(sRepositoryBaseRemote);
-//			sReturn = JgitUtilZZZ.computeRepositoryUrlTotalFor(sProtocol, sRepositoryRemoteHost, sRepositoryRemoteAccount, sRepositoryProject);			
-//			
-//		}//end main:
-//		return sReturn;
-//	}
-//	
-//	@Override
-//	public String computeRepositoryRemoteUrl(String sProtocolIn, String sRepositoryRemoteHostIn, String sRepositoryRemoteAccountIn, String sRepositoryProjectIn) throws ExceptionZZZ{
-//		String sReturn = null;
-//		main:{
-//			String sProtocol;
-//			if(StringZZZ.isEmpty(sProtocolIn)) {
-//				sProtocol = this.getConnectionType();
-//				if(StringZZZ.isEmpty(sProtocol)) {
-//					ExceptionZZZ ez = new ExceptionZZZ("Protocol / ConnectionType", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
-//					throw ez;	
-//				}
-//			}else {
-//				sProtocol = sProtocolIn;
-//			}
-//			
-//			String sRepositoryRemoteHost; 
-//			if(StringZZZ.isEmpty(sRepositoryRemoteHostIn)) {
-//				sRepositoryRemoteHost = this.getRepositoryRemoteHost();
-//				if(StringZZZ.isEmpty(sRepositoryRemoteHost)) {
-//					ExceptionZZZ ez = new ExceptionZZZ("RepositoryRemoteHost", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
-//					throw ez;	
-//				}
-//			}else {
-//				sRepositoryRemoteHost = sRepositoryRemoteHostIn;
-//			}
-//			
-//			String sRepositoryRemoteAccount;
-//			if(StringZZZ.isEmpty(sRepositoryRemoteAccountIn)) {
-//				sRepositoryRemoteAccount = this.getRepositoryRemoteAccount();
-//				if(StringZZZ.isEmpty(sRepositoryRemoteAccount)) {
-//					ExceptionZZZ ez = new ExceptionZZZ("RepositoryRemoteAccount", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
-//					throw ez;	
-//				}
-//			}else {
-//				sRepositoryRemoteAccount = sRepositoryRemoteAccountIn;
-//			}
-//			
-//			
-//			String sRepositoryProject;
-//			if(StringZZZ.isEmpty(sRepositoryProjectIn)) {
-//				sRepositoryProject = this.getRepositoryProjectName();
-//				if(StringZZZ.isEmpty(sRepositoryProject)) {
-//					ExceptionZZZ ez = new ExceptionZZZ("RepositoryProject", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
-//					throw ez;	
-//				}
-//			}else {
-//				sRepositoryProject = sRepositoryProjectIn;				
-//			}
-//			//############################################################################
-//			
-//			//Die jeweilige Klasse kennt ihr Protokoll, das dann vorangestellt wird.
-//			//String sRepositoryBaseRemote = this.computeRepositoryBaseRemote(sRepositoryRemoteHost, sRepositoryRemoteAccount);
-//			String sRepositoryBaseRemote = null;
-//			if(sProtocol.equalsIgnoreCase("git")) {
-//				sRepositoryBaseRemote = JgitUtilGIT.computeRepositoryUrlBaseGIT(sRepositoryRemoteHost, sRepositoryRemoteAccount);
-//			}else if(sProtocol.equalsIgnoreCase("https")) {
-//				sRepositoryBaseRemote = JgitUtilHTTPS.computeRepositoryUrlBaseHTTPS(sRepositoryRemoteHost, sRepositoryRemoteAccount);
-//			}else {
-//				ExceptionZZZ ez = new ExceptionZZZ("computeRepositoryUrlBase. Noch nicht behandeltes Protokol: '" + sProtocol + "'", iERROR_PARAMETER_VALUE, AbstractJgitAuthentificated.class, ReflectCodeZZZ.getMethodCurrentName());
-//				throw ez;
-//			}
-//						
-//			sReturn = JgitUtilZZZ.computeRepositoryUrlTotalFor(sProtocol, sRepositoryBaseRemote, sRepositoryProject);						
-//		}//end main:
-//		return sReturn;
-//	}
-	
-//	@Override
-//	public String searchRepositoryRemote() throws ExceptionZZZ {
-//		String sReturn = null;
-//		main:{
-//			String sRepositoryRemoteAlias = this.getRepositoryRemoteAlias();					
-//			sReturn = this.searchRepositoryRemote(sRepositoryRemoteAlias);
-//		}//end main:
-//		return sReturn;
-//	}
-//	
-//	@Override
-//	public String searchRepositoryRemote(String sRepositoryRemoteAlias) throws ExceptionZZZ {
-//		String sReturn = null;
-//		main:{
-//			Git git = this.getGitObject();			
-//			if(git==null) {
-//				ExceptionZZZ ez = new ExceptionZZZ("Git Object", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
-//				throw ez;	
-//			}
-//			
-//			if(StringZZZ.isEmpty(sRepositoryRemoteAlias)) {
-//				ExceptionZZZ ez = new ExceptionZZZ("RepositoryRemoteAlias", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
-//				throw ez;	
-//			}
-//			
-//			
-//			//+++ Prüfe, ob https oder ssh in der .git\config Datei steht	
-//			String sRepositoryRemoteByAlias = git.getRepository().getConfig()
-//					       .getString("remote",sRepositoryRemoteAlias,"url");
-//			System.out.println(ReflectCodeZZZ.getPositionCurrent() + ": Git-Repository verwendet folgendes Remote URL (gemaess Alias '"+ sRepositoryRemoteAlias + "'): '" + sRepositoryRemoteByAlias +"'");											
-//			sReturn = sRepositoryRemoteByAlias;
-//		}//end main:
-//		return sReturn;
-//	}
-	
-		
-	//Das hängt vom jeweiligen Protokol der Klasse ab, HTTPS / GIT und wird dort definiert
-//	@Override
-//	public abstract String computeRepositoryBaseRemote(String sHost, String sAccount) throws ExceptionZZZ;
-
-//	@Override
-//	public abstract String getRepositoryRemoteProtocol() throws ExceptionZZZ;
-	
 	
 	//###################################################################
 	//#######################################
@@ -365,115 +127,15 @@ public abstract class AbstractJgitAuthentificated <T> extends AbstractJgitLocal<
 	public boolean configureRepositoryLocal(IConfigAuthentificatedJGIT objConfig) throws ExceptionZZZ {
 		return super.configureRepositoryLocal(objConfig);
 	}
-
-	@Override
-	public boolean configureGitCustom(IConfigAuthentificatedJGIT objConfig) throws ExceptionZZZ {
-		return super.configureGitCustom(objConfig);
-	}
 	
 	@Override
-	public boolean configureGit(IConfigAuthentificatedJGIT objConfig) throws ExceptionZZZ{
+	public boolean configureRepositoryCommon(IConfigAuthentificatedJGIT objConfig) throws ExceptionZZZ {
 		boolean bReturn = false;
-		main:{				
-			//### Soll das lokale Repository konfiguriert haben.			
-			//    Die benoetigten Parameter aus dem Argumenten des Aufrufs holen. Wiederverwendbare Methode nutzen.					
-			boolean bLocalRepositoryConfigured = this.configureRepositoryLocal(objConfig);
-			if(bLocalRepositoryConfigured) {
-				System.out.println("Lokales Repository erfolgreich konfiguriert");
-			}else {
-				System.out.println("Lokales Repository NICHT einzeln erfolgreich konfiguriert");
-				//Wenn das so nicht geklappt hat, dann wurden die Details ggfs. einzeln übergeben... wir werden sehen.
-			}
-			
-			bReturn = this.configureGitCustom(objConfig);
+		main:{
 			this.setConfiguration(objConfig);
 			
-			//wird separat gemacht... bReturn = this.createGit();
+			//ab Authentifizierung kommt hier was mit der ssh Sesion factory rein etc.
 			
-			
-			//###################
-			//+++ Prüfe, ob https oder ssh in der .git\config Datei steht
-			//Stelle sicher, dass das gewünschte Protokoll passt. Also: Die URL in die Konfiguration eintragen.
-			String sDirectoryRepositoryTotalLocal = this.getRepositoryLocalTotal();			
-			if(StringZZZ.isEmpty(sDirectoryRepositoryTotalLocal)) {
-				ExceptionZZZ ez = new ExceptionZZZ("Remote Alias nicht vorhanden für Verzeichnis '" + sDirectoryRepositoryTotalLocal + "'" , iERROR_PARAMETER_MISSING, JgitStarterSSH.class, ReflectCodeZZZ.getMethodCurrentName());
-				throw ez;
-			}
-													
-			//#######################################################
-			//### Remote Konfigurationsdaten aus der Lokalen Konfiguration wiederverwenden
-			String sRepositoryRemoteAlias = this.getRepositoryRemoteAlias();
-			if(StringZZZ.isEmpty(sRepositoryRemoteAlias)) {
-				ExceptionZZZ ez = new ExceptionZZZ("Remote Alias nicht vorhanden für Verzeichnis '" + sDirectoryRepositoryTotalLocal + "'" , iERROR_PARAMETER_MISSING, JgitStarterSSH.class, ReflectCodeZZZ.getMethodCurrentName());
-				throw ez;
-			}
-			this.setRepositoryRemoteAlias(sRepositoryRemoteAlias);
-			
-			//#######################################################
-			//### Remote Konfigurationen erstmalig in der Remote Konfiguration auslesen
-			String sRepositoryRemoteHost = objConfig.readRepositoryRemoteHost();
-			if(StringZZZ.isEmpty(sRepositoryRemoteHost)) {
-				ExceptionZZZ ez = new ExceptionZZZ("Remote Host nicht vorhanden für Verzeichnis '" + sDirectoryRepositoryTotalLocal + "'" , iERROR_PARAMETER_MISSING, JgitStarterSSH.class, ReflectCodeZZZ.getMethodCurrentName());
-				throw ez;
-			}
-			this.setRepositoryRemoteHost(sRepositoryRemoteHost);
-			
-			String sRepositoryRemoteAccount = objConfig.readRepositoryRemoteAccount();
-			if(StringZZZ.isEmpty(sRepositoryRemoteAccount)) {
-				ExceptionZZZ ez = new ExceptionZZZ("Remote Account nicht vorhanden für Verzeichnis '" + sDirectoryRepositoryTotalLocal + "'" , iERROR_PARAMETER_MISSING, JgitStarterSSH.class, ReflectCodeZZZ.getMethodCurrentName());
-				throw ez;
-			}
-			this.setRepositoryRemoteAccount(sRepositoryRemoteAccount);
-			
-			//########################################################
-			//### Remote Konfigurationswerte ausrechnen, wichtig, da wir sie ja neu in die Konfiguration schreiben wollen.
-			//Problem: Wenn hier die GesamtRepositoryURL nur ausgelesen wird, dann passt das Protokol ggfs. nicht (https URL geht nicht beim ssh Weg.
-//				//         Darum hier die remote Repository URL neu ausrechnen... 
-			//  Merke: Für HTTPS ist hier auch ein URL ohne SPAT erlaubt: url = https://github.com/firak01/1fgl_Test_repo_readwrite.git
-			//                                                            url = git@github.com:firak01/Projekt_Kernel02_JAZDummy.git
-			//Wenn es leer ist, wird dann auch (indirekt) neu berechnet
-			//String sRepositoryRemoteUrl = this.getRepositoryTotalRemote();
-			//Aber transparenter ist das direkte Berechnen
-//			String sRepositoryRemoteUrl = this.computeRepositoryRemoteUrl();
-//			if(StringZZZ.isEmpty(sRepositoryRemoteUrl)) {
-//				ExceptionZZZ ez = new ExceptionZZZ("Remote URL nicht berechnet für lokales Verzeichnis '" + sDirectoryRepositoryTotalLocal + "'" , iERROR_PARAMETER_MISSING, JgitStarterSSH.class, ReflectCodeZZZ.getMethodCurrentName());
-//				throw ez;
-//			}
-			
-			String sRepositoryRemoteBranch = this.getRepositoryBranch();
-			if(StringZZZ.isEmpty(sRepositoryRemoteBranch)) {
-				ExceptionZZZ ez = new ExceptionZZZ("Remote Branch nicht vorhanden für lokales Verzeichnis '" + sDirectoryRepositoryTotalLocal + "'" , iERROR_PARAMETER_MISSING, JgitStarterSSH.class, ReflectCodeZZZ.getMethodCurrentName());
-				throw ez;
-			}
-			this.setRepositoryBranch(sRepositoryRemoteBranch);
-			
-			//In das lokale Repository soll nun unbedingt der passende Eintrag in die GIT-Konfigurationsdatei 'config' gemacht werden
-			Repository repo = JgitUtilZZZ.getRepositoryObject(sDirectoryRepositoryTotalLocal, true);
-//			JgitUtilZZZ.ensureRemoteExists(repo, sRepositoryRemoteAlias, sRepositoryRemoteUrl, sRepositoryRemoteBranch, true);
-			
-			//##################################################
-			//### Wieder auslesen zur Ausgabe.....							
-			String sRepositoryRemoteUrlByAlias = repo.getConfig()
-					       .getString("remote",sRepositoryRemoteAlias,"url");
-			if(StringZZZ.isEmpty(sRepositoryRemoteUrlByAlias)){
-				ExceptionZZZ ez = new ExceptionZZZ("Keine Remote Repository URL bei Verwendung des Alias '" + sRepositoryRemoteAlias, iERROR_PARAMETER_MISSING, AbstractJgitStarterRemote.class, ReflectCodeZZZ.getMethodCurrentName());
-				throw ez;
-			}
-			
-			String sRepositoryRemoteFetchByAlias = repo.getConfig()
-				       .getString("remote",sRepositoryRemoteAlias,"fetch");
-			if(StringZZZ.isEmpty(sRepositoryRemoteFetchByAlias)){
-				ExceptionZZZ ez = new ExceptionZZZ("Kein Remote Repository FETCH bei Verwendung des Alias '" + sRepositoryRemoteAlias, iERROR_PARAMETER_MISSING, AbstractJgitStarterRemote.class, ReflectCodeZZZ.getMethodCurrentName());
-				throw ez;
-			}
-		
-			System.out.println(ReflectCodeZZZ.getPositionCurrent() + ": Git-Repository verwendet folgende Remote URL (gemaess Alias '"+ sRepositoryRemoteAlias + "'): '" + sRepositoryRemoteUrlByAlias +"'");
-			System.out.println(ReflectCodeZZZ.getPositionCurrent() + ": Git-Repository verwendet folgende Remote FETCH (gemaess Alias '"+ sRepositoryRemoteAlias + "'): '" + sRepositoryRemoteFetchByAlias +"'");
-			
-			this.setRepositoryTotalRemote(sRepositoryRemoteUrlByAlias);
-			
-			//########################################################
-			//### Weitere Werte füllen
 			//+++ Folgende Konfiguration könnten aus dem Alias und dem Repository geholt werden
 			String sConnectionTypeIn = objConfig.readConnectionType();
 			if(StringZZZ.isEmpty(sConnectionTypeIn) ) {
@@ -492,6 +154,187 @@ public abstract class AbstractJgitAuthentificated <T> extends AbstractJgitLocal<
 				throw ez;
 			}
 			
+			
+			//+++ Zugriff sicherstellen
+			//### IDEE: Das in eigener Methode pro Klasse machen lassen, da z.B. der Credentialprovider nur bei HTTPS benötigt wird
+			//         .configureGitAuthentification(...)
+						
+			//0) SshSessionFactory ... mit den verwendeten Ids, Pfaden, etc.
+			//Das müsste eigentlich für HTTPS nicht gemacht werden.
+			String sConnectionType = sConnectionTypeIn.toLowerCase();			
+			if(sConnectionType.equalsIgnoreCase("https")) {
+				System.out.println("Bei HTTPS wird keine SSH Session Factory benötigt");
+				
+				//+++ HTTPS Zugriff sicherstellen
+				CredentialsProvider credentialsProvider = JgitUtilHTTPS.createCredentialsProviderByToken(this.getPersonalAccessToken());
+				System.out.println("Git Credentials Provider created done.");
+				this.setCredentialsProviderObject(credentialsProvider);
+			}else {				
+				JGitSshConfigZZZ.configure();
+				System.out.println("Konfigurierte Ssh Session Factory: " + SshSessionFactory.getInstance().getClass());
+			}			
+			
+			
+			
+			String sRepositoryRemoteAlias = objConfig.readRepositoryRemoteAlias();
+			boolean bRemoteAliasAvailable = !StringZZZ.isEmpty(sRepositoryRemoteAlias);
+//							if(StringZZZ.isEmpty(sRepositoryRemoteAlias)){
+//								ExceptionZZZ ez = new ExceptionZZZ("Alias vom Remote Repository", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
+//								throw ez;
+//							}
+			this.setRepositoryRemoteAlias(sRepositoryRemoteAlias);
+			
+			
+			//Merke: Branch darf leer sein
+			String sRepositoryBranch = objConfig.readRepositoryBranch();
+			this.setRepositoryBranch(sRepositoryBranch);		
+
+
+			bReturn = true;
+		}//end main:
+		return bReturn;
+	}
+
+	@Override
+	public boolean configureGitCustom(IConfigAuthentificatedJGIT objConfig) throws ExceptionZZZ {
+		return super.configureGitCustom(objConfig);
+	}
+	
+	@Override
+	public boolean configureGit(IConfigAuthentificatedJGIT objConfig) throws ExceptionZZZ{
+		boolean bReturn = false;
+		main:{				
+			this.setConfiguration(objConfig);
+			
+			//### Soll das lokale Repository konfiguriert haben.			
+			//    Die benoetigten Parameter aus dem Argumenten des Aufrufs holen. Wiederverwendbare Methode nutzen.					
+			boolean bLocalRepositoryConfigured = this.configureRepositoryLocal(objConfig);
+			if(bLocalRepositoryConfigured) {
+				System.out.println("Lokales Repository erfolgreich konfiguriert");
+			}else {
+				System.out.println("Lokales Repository NICHT einzeln erfolgreich konfiguriert");
+				//Wenn das so nicht geklappt hat, dann wurden die Details ggfs. einzeln übergeben... wir werden sehen.
+			}
+			
+			boolean bCommonRepositoryConfigured = this.configureRepositoryCommon(objConfig);
+			if(bCommonRepositoryConfigured) {
+				System.out.println("Lokales Repository (common) erfolgreich konfiguriert");
+			}else {
+				System.out.println("Lokales Repository (common) NICHT einzeln erfolgreich konfiguriert");
+				//Wenn das so nicht geklappt hat, dann wurden die Details ggfs. einzeln übergeben... wir werden sehen.
+			}
+			
+			bReturn = this.configureGitCustom(objConfig);
+
+			//wird separat gemacht... bReturn = this.createGit();
+			
+			
+			//###################
+			//+++ Prüfe, ob https oder ssh in der .git\config Datei steht
+			//Stelle sicher, dass das gewünschte Protokoll passt. Also: Die URL in die Konfiguration eintragen.
+			String sDirectoryRepositoryTotalLocal = this.getRepositoryLocalTotal();			
+			if(StringZZZ.isEmpty(sDirectoryRepositoryTotalLocal)) {
+				ExceptionZZZ ez = new ExceptionZZZ("Remote Alias nicht vorhanden für Verzeichnis '" + sDirectoryRepositoryTotalLocal + "'" , iERROR_PARAMETER_MISSING, JgitStarterSSH.class, ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+													
+//			//#######################################################
+//			//### Remote Konfigurationsdaten aus der Lokalen Konfiguration wiederverwenden
+//			String sRepositoryRemoteAlias = this.getRepositoryRemoteAlias();
+//			if(StringZZZ.isEmpty(sRepositoryRemoteAlias)) {
+//				ExceptionZZZ ez = new ExceptionZZZ("Remote Alias nicht vorhanden für Verzeichnis '" + sDirectoryRepositoryTotalLocal + "'" , iERROR_PARAMETER_MISSING, JgitStarterSSH.class, ReflectCodeZZZ.getMethodCurrentName());
+//				throw ez;
+//			}
+//			this.setRepositoryRemoteAlias(sRepositoryRemoteAlias);
+//			
+//			//#######################################################
+//			//### Remote Konfigurationen erstmalig in der Remote Konfiguration auslesen
+//			String sRepositoryRemoteHost = objConfig.readRepositoryRemoteHost();
+//			if(StringZZZ.isEmpty(sRepositoryRemoteHost)) {
+//				ExceptionZZZ ez = new ExceptionZZZ("Remote Host nicht vorhanden für Verzeichnis '" + sDirectoryRepositoryTotalLocal + "'" , iERROR_PARAMETER_MISSING, JgitStarterSSH.class, ReflectCodeZZZ.getMethodCurrentName());
+//				throw ez;
+//			}
+//			this.setRepositoryRemoteHost(sRepositoryRemoteHost);
+//			
+//			String sRepositoryRemoteAccount = objConfig.readRepositoryRemoteAccount();
+//			if(StringZZZ.isEmpty(sRepositoryRemoteAccount)) {
+//				ExceptionZZZ ez = new ExceptionZZZ("Remote Account nicht vorhanden für Verzeichnis '" + sDirectoryRepositoryTotalLocal + "'" , iERROR_PARAMETER_MISSING, JgitStarterSSH.class, ReflectCodeZZZ.getMethodCurrentName());
+//				throw ez;
+//			}
+//			this.setRepositoryRemoteAccount(sRepositoryRemoteAccount);
+//			
+//			//########################################################
+//			//### Remote Konfigurationswerte ausrechnen, wichtig, da wir sie ja neu in die Konfiguration schreiben wollen.
+//			//Problem: Wenn hier die GesamtRepositoryURL nur ausgelesen wird, dann passt das Protokol ggfs. nicht (https URL geht nicht beim ssh Weg.
+////				//         Darum hier die remote Repository URL neu ausrechnen... 
+//			//  Merke: Für HTTPS ist hier auch ein URL ohne SPAT erlaubt: url = https://github.com/firak01/1fgl_Test_repo_readwrite.git
+//			//                                                            url = git@github.com:firak01/Projekt_Kernel02_JAZDummy.git
+//			//Wenn es leer ist, wird dann auch (indirekt) neu berechnet
+//			//String sRepositoryRemoteUrl = this.getRepositoryTotalRemote();
+//			//Aber transparenter ist das direkte Berechnen
+////			String sRepositoryRemoteUrl = this.computeRepositoryRemoteUrl();
+////			if(StringZZZ.isEmpty(sRepositoryRemoteUrl)) {
+////				ExceptionZZZ ez = new ExceptionZZZ("Remote URL nicht berechnet für lokales Verzeichnis '" + sDirectoryRepositoryTotalLocal + "'" , iERROR_PARAMETER_MISSING, JgitStarterSSH.class, ReflectCodeZZZ.getMethodCurrentName());
+////				throw ez;
+////			}
+//			
+//			String sRepositoryRemoteBranch = this.getRepositoryBranch();
+//			if(StringZZZ.isEmpty(sRepositoryRemoteBranch)) {
+//				ExceptionZZZ ez = new ExceptionZZZ("Remote Branch nicht vorhanden für lokales Verzeichnis '" + sDirectoryRepositoryTotalLocal + "'" , iERROR_PARAMETER_MISSING, JgitStarterSSH.class, ReflectCodeZZZ.getMethodCurrentName());
+//				throw ez;
+//			}
+//			this.setRepositoryBranch(sRepositoryRemoteBranch);
+			
+			
+			//######################################################
+			//In das lokale Repository soll nun unbedingt der passende Eintrag in die GIT-Konfigurationsdatei 'config' gemacht werden
+			//Erst einmal die "vorhandene url mit protokol"
+			Repository repo = JgitUtilZZZ.getRepositoryObject(sDirectoryRepositoryTotalLocal, true);
+			
+			//Das .ensurchRemoteExists muss dann gemacht werden, wenn die neue URL ggfs. ausgerechnet wurde.
+//			JgitUtilZZZ.ensureRemoteExists(repo, sRepositoryRemoteAlias, sRepositoryRemoteUrl, sRepositoryRemoteBranch, true);
+			
+			//##################################################
+			//### Wieder auslesen zur Ausgabe.....							
+			String sRepositoryRemoteUrlByAlias = repo.getConfig()
+					       .getString("remote",sRepositoryRemoteAlias,"url");
+			if(StringZZZ.isEmpty(sRepositoryRemoteUrlByAlias)){
+				ExceptionZZZ ez = new ExceptionZZZ("Keine Remote Repository URL bei Verwendung des Alias '" + sRepositoryRemoteAlias, iERROR_PARAMETER_MISSING, AbstractJgitStarterRemote.class, ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+			
+			String sRepositoryRemoteFetchByAlias = repo.getConfig()
+				       .getString("remote",sRepositoryRemoteAlias,"fetch");
+			if(StringZZZ.isEmpty(sRepositoryRemoteFetchByAlias)){
+				ExceptionZZZ ez = new ExceptionZZZ("Kein Remote Repository FETCH bei Verwendung des Alias '" + sRepositoryRemoteAlias, iERROR_PARAMETER_MISSING, AbstractJgitStarterRemote.class, ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+		
+			System.out.println(ReflectCodeZZZ.getPositionCurrent() + ": Git-Repository verwendet bisher folgende Remote URL (gemaess Alias '"+ sRepositoryRemoteAlias + "'): '" + sRepositoryRemoteUrlByAlias +"'");
+			System.out.println(ReflectCodeZZZ.getPositionCurrent() + ": Git-Repository verwendet bisher folgende Remote FETCH (gemaess Alias '"+ sRepositoryRemoteAlias + "'): '" + sRepositoryRemoteFetchByAlias +"'");
+			
+			this.setRepositoryTotalRemote(sRepositoryRemoteUrlByAlias);
+			
+//			//########################################################
+//			//### Weitere Werte füllen
+//			//+++ Folgende Konfiguration könnten aus dem Alias und dem Repository geholt werden
+//			String sConnectionTypeIn = objConfig.readConnectionType();
+//			if(StringZZZ.isEmpty(sConnectionTypeIn) ) {
+//				//Diese Detail aus der .git\config Datei unter dem Alias auslesen.
+//				String sDirectoryRepositoryLocalRemote = this.getRepositoryTotalRemote();
+//				if(StringZZZ.isEmpty(sDirectoryRepositoryLocalRemote)) {
+//					ExceptionZZZ ez = new ExceptionZZZ("ConnectionType fehlt und remote Repository ist unerwartet nicht gesetzt.", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
+//					throw ez;
+//				}
+//				
+//				sConnectionTypeIn = JgitUtilZZZ.computeRepositoryConnectionTypeFromUrlRepo(sDirectoryRepositoryLocalRemote);
+//			}
+//			//Falls immer noch leer, Fehler!
+//			if(StringZZZ.isEmpty(sConnectionTypeIn) ) {
+//				ExceptionZZZ ez = new ExceptionZZZ("ConnectionType", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
+//				throw ez;
+//			}
+//			
 //			String sRepositoryRemoteIn = this.computeRepositoryBaseRemote();
 //			if(StringZZZ.isEmpty(sRepositoryRemoteIn)){
 //				ExceptionZZZ ez = new ExceptionZZZ("URL zum entfernten/remote SSH Repository", iERROR_PARAMETER_MISSING, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
@@ -514,20 +357,20 @@ public abstract class AbstractJgitAuthentificated <T> extends AbstractJgitLocal<
 			//         .configureGitAuthentification(...)
 			
 			
-			//0) SshSessionFactory ... mit den verwendeten Ids, Pfaden, etc.
-			//Das müsste eigentlich für HTTPS nicht gemacht werden.
-			String sConnectionType = sConnectionTypeIn.toLowerCase();			
-			if(sConnectionType.equalsIgnoreCase("https")) {
-				System.out.println("Bei HTTPS wird keine SSH Session Factory benötigt");
-				
-				//+++ HTTPS Zugriff sicherstellen
-				CredentialsProvider credentialsProvider = JgitUtilHTTPS.createCredentialsProviderByToken(this.getPersonalAccessToken());
-				System.out.println("Git Credentials Provider created done.");
-				this.setCredentialsProviderObject(credentialsProvider);
-			}else {				
-				JGitSshConfigZZZ.configure();
-				System.out.println("Konfigurierte Ssh Session Factory: " + SshSessionFactory.getInstance().getClass());
-			}			
+//			//0) SshSessionFactory ... mit den verwendeten Ids, Pfaden, etc.
+//			//Das müsste eigentlich für HTTPS nicht gemacht werden.
+//			String sConnectionType = sConnectionTypeIn.toLowerCase();			
+//			if(sConnectionType.equalsIgnoreCase("https")) {
+//				System.out.println("Bei HTTPS wird keine SSH Session Factory benötigt");
+//				
+//				//+++ HTTPS Zugriff sicherstellen
+//				CredentialsProvider credentialsProvider = JgitUtilHTTPS.createCredentialsProviderByToken(this.getPersonalAccessToken());
+//				System.out.println("Git Credentials Provider created done.");
+//				this.setCredentialsProviderObject(credentialsProvider);
+//			}else {				
+//				JGitSshConfigZZZ.configure();
+//				System.out.println("Konfigurierte Ssh Session Factory: " + SshSessionFactory.getInstance().getClass());
+//			}			
 			bReturn = true;
 		}//end main:
 		return bReturn;

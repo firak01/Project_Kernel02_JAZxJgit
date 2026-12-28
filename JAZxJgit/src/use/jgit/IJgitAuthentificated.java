@@ -30,7 +30,9 @@ public interface IJgitAuthentificated  extends IJgitLocal{
 	
 	//+++ Konfiguration mit Konfigurationsobjekt
 	public boolean configureGit(IConfigAuthentificatedJGIT objConfig) throws ExceptionZZZ;
+	
 	public boolean configureRepositoryLocal(IConfigAuthentificatedJGIT objConfig) throws ExceptionZZZ;
+	public boolean configureRepositoryCommon(IConfigAuthentificatedJGIT objConfig) throws ExceptionZZZ;
 	
 	//+++ Zusätzliche Konfiguration, z.B isBareRepository
 	//    Diese wird pro Klasse überschreibbar gemacht.

@@ -49,4 +49,10 @@ public class JgitRepositoryManagerRemoteHTTPS extends AbstractJgitRepositoryMana
 		}//end main:
 		return bReturn;
 	}
+
+	@Override
+	public boolean cloneRepositoryTo(File obFileDirectory) throws ExceptionZZZ {
+		// TODO Auto-generated method stub
+		return false;
+	}
 }

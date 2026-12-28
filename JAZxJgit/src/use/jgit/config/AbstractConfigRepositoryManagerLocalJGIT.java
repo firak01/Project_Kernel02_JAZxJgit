@@ -69,4 +69,18 @@ public abstract class AbstractConfigRepositoryManagerLocalJGIT extends AbstractC
 	public String readActionCloneToValue() throws ExceptionZZZ {
 		return readActionValue("cloneto");
 	}
+	
+	//Normale Argumente werden als Wert ausgelesen
+	@Override
+	public String readRepositoryRemoteUrl() throws ExceptionZZZ {
+		String sReturn = null;
+		main:{
+			GetOptZZZ objOpt = this.getOptObject();
+			if(objOpt==null) break main;
+			if(objOpt.getFlag("isLoaded")==false) break main;
+			
+			sReturn = objOpt.readValue("rr");			
+		}//end main:		
+		return sReturn;
+	}
 }

@@ -107,4 +107,6 @@ public class ConfigRepositoryManagerLocal4TestGIT_onAny  extends AbstractConfigR
 	public boolean isRepositoryBare() throws ExceptionZZZ {
 			return true;
 	}
+
+	
 }

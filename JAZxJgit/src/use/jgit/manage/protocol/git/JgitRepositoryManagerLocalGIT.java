@@ -5,6 +5,7 @@ import use.jgit.AbstractJgitRepositoryManagerLocalZZZ;
 import use.jgit.IJgitRepositoryManagerLocalJGIT;
 import use.jgit.config.IConfigRepositoryManagerLocalJGIT;
 import use.jgit.config.IConfigAuthentificatedJGIT;
+import use.jgit.config.IConfigLocalJGIT;
 import use.jgit.start.protocol.git.JgitStarterGIT;
 import use.jgit.util.JgitUtilGIT;
 
@@ -19,4 +20,8 @@ public class JgitRepositoryManagerLocalGIT extends AbstractJgitRepositoryManager
 		super();
 		this.setConfiguration(objConfig);
 	}
+
+	
+
+	
 }

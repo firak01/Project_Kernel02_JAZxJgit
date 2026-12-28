@@ -60,15 +60,18 @@ public interface IJgitLocal{
 	//    dann muss alles aus den Properties des Objekts selbst ausgelsen werden.
 	public boolean configureGit() throws ExceptionZZZ;
 	public boolean configureRepositoryLocal() throws ExceptionZZZ;
-
+	
 	//+++ Konfiguration mit Konfigurationsobjekt
 	public boolean configureGit(IConfigLocalJGIT objConfig) throws ExceptionZZZ;
+	
+	public boolean configureRepositoryCommon(IConfigLocalJGIT objConfig) throws ExceptionZZZ;
 	public boolean configureRepositoryLocal(IConfigLocalJGIT objConfig) throws ExceptionZZZ;
 	
 	//+++ Zusätzliche Konfiguration, z.B isBareRepository
 	//    Diese wird pro Klasse überschreibbar gemacht.
 	public boolean configureGitCustom() throws ExceptionZZZ;
 	public boolean configureGitCustom(IConfigLocalJGIT objConfig) throws ExceptionZZZ;
+	
 	
 
 }

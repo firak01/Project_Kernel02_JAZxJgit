@@ -213,7 +213,16 @@ public abstract class AbstractJgitLocal<T> extends AbstractObjectWithFlagZZZ<T> 
 		return bReturn;
 	}
 
-	
+	@Override
+	public boolean configureRepositoryCommon(IConfigLocalJGIT objConfig) throws ExceptionZZZ {
+		boolean bReturn = false;
+		main:{
+			//ab Authentifizierung kommt hier was mit der ssh Sesion factory rein etc.
+			
+			bReturn = true;
+		}//end main:
+		return bReturn;
+	}
 	
 	//###############################################
 	/* (non-Javadoc)
@@ -479,7 +488,9 @@ public abstract class AbstractJgitLocal<T> extends AbstractObjectWithFlagZZZ<T> 
 	@Override
 	public boolean configureGit(IConfigLocalJGIT objConfig) throws ExceptionZZZ{
 		boolean bReturn = false;
-		main:{				
+		main:{		
+			this.setConfiguration(objConfig);
+			
 			//### Soll das lokale Repository konfiguriert haben.			
 			//    Die benoetigten Parameter aus dem Argumenten des Aufrufs holen. Wiederverwendbare Methode nutzen.					
 			boolean bLocalRepositoryConfigured = this.configureRepositoryLocal(objConfig);
@@ -490,8 +501,16 @@ public abstract class AbstractJgitLocal<T> extends AbstractObjectWithFlagZZZ<T> 
 				//Wenn das so nicht geklappt hat, dann wurden die Details ggfs. einzeln übergeben... wir werden sehen.
 			}
 			
+			boolean bCommonRepositoryConfigured = this.configureRepositoryCommon(objConfig);
+			if(bCommonRepositoryConfigured) {
+				System.out.println("Lokales Repository (common) erfolgreich konfiguriert");
+			}else {
+				System.out.println("Lokales Repository (common) NICHT einzeln erfolgreich konfiguriert");
+				//Wenn das so nicht geklappt hat, dann wurden die Details ggfs. einzeln übergeben... wir werden sehen.
+			}
+			
 			bReturn = this.configureGitCustom(objConfig);
-			this.setConfiguration(objConfig);
+			
 			
 			bReturn = true;
 		}//end main:

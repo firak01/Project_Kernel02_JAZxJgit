@@ -14,6 +14,9 @@ public interface IJgitRepositoryManagerLocalJGIT extends IJgitRepositoryManagerZ
 	public boolean configureGitCustom(IConfigRepositoryManagerLocalJGIT objConfig) throws ExceptionZZZ;
 	
 	//METHODEN
+	//bisher nicht notwendind, das Lokale Repo ist ja vorhanden im Dateisystem, daher kommt man einfach an das Git-Objekt.
+	//public String computeRepositoryTotalLocal	
+	
 	//... s. unterschiedlich in Interfaces ...Local, bzw. ...Remote		
 	public boolean cloneRepositoryTo(IConfigRepositoryManagerLocalJGIT objConfig, File obFileDirectory) throws ExceptionZZZ;
 }

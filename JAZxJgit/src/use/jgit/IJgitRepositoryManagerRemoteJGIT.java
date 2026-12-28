@@ -12,17 +12,18 @@ public interface IJgitRepositoryManagerRemoteJGIT extends IJgitRepositoryManager
 	public File getFileDirectory() throws ExceptionZZZ;
 	public void setFileDirectory(File objFileDirectory) throws ExceptionZZZ;
 	
-	public String getRepositoryRemoteUrl() throws ExceptionZZZ;
-	public void setRepositoryRemoteUrl(String sUrl) throws ExceptionZZZ;
+//	public String getRepositoryRemoteUrl() throws ExceptionZZZ;
+//	public void setRepositoryRemoteUrl(String sUrl) throws ExceptionZZZ;
 	
 	public String computeRepositoryTotalRemote() throws ExceptionZZZ;
 	
 	//KONFIGURATION
 	//... s. unterschiedlich in Interfaces ...Local, bzw. ...Remote
 	public boolean configureGit(IConfigRepositoryManagerRemoteJGIT objConfig) throws ExceptionZZZ;
+	public boolean configureGitCustom(IConfigRepositoryManagerRemoteJGIT objConfig) throws ExceptionZZZ;
 	public boolean configureRepositoryLocal(IConfigRepositoryManagerRemoteJGIT objConfig) throws ExceptionZZZ;
 	public boolean configureRepositoryRemote(IConfigRepositoryManagerRemoteJGIT objConfig) throws ExceptionZZZ;	
-	public boolean configureGitCustom(IConfigRepositoryManagerRemoteJGIT objConfig) throws ExceptionZZZ;
+	
 
 	//METHODEN
 	//analog zu den Starter-Klassen, diesen Namen gewählt. Hier muss aber das Git Repository für das GIT-Object erst noch nach lokal gecloned werden

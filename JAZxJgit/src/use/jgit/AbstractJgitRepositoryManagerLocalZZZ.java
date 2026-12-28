@@ -66,7 +66,8 @@ public abstract class AbstractJgitRepositoryManagerLocalZZZ<T> extends AbstractJ
 			if(!StringZZZ.isEmpty(sReturn)) break main;
 			
 			//Falls nicht explizit übergeben wurde, neu ausrechnen
-			sReturn = this.computeRepositoryTotalRemote();
+			//Aber bisher nicht notwendig
+			//sReturn = this.computeRepositoryTotalLocal();
 		}//end main:
 		return sReturn;
 	}
