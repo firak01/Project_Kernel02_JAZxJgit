@@ -1,29 +1,19 @@
 package use.jgit;
 
 import java.io.File;
+import java.util.EnumSet;
 
 import org.eclipse.jgit.api.Git;
-import org.eclipse.jgit.api.InitCommand;
-import org.eclipse.jgit.api.errors.CheckoutConflictException;
 import org.eclipse.jgit.api.errors.GitAPIException;
 import org.eclipse.jgit.api.errors.InvalidRemoteException;
 import org.eclipse.jgit.api.errors.TransportException;
-import org.eclipse.jgit.lib.Repository;
-import org.eclipse.jgit.transport.CredentialsProvider;
-import org.eclipse.jgit.transport.SshSessionFactory;
 
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.reflection.code.ReflectCodeZZZ;
 import basic.zBasic.util.abstractArray.ArrayUtilZZZ;
 import basic.zBasic.util.datatype.string.StringZZZ;
 import basic.zBasic.util.file.FileEasyZZZ;
-import use.jgit.config.IConfigAuthentificatedJGIT;
-import use.jgit.config.IConfigLocalJGIT;
 import use.jgit.config.IConfigRepositoryManagerRemoteJGIT;
-import use.jgit.config.IConfigStarterRemoteJGIT;
-import use.jgit.start.protocol.ssh.JGitSshConfigZZZ;
-import use.jgit.start.protocol.ssh.JgitStarterSSH;
-import use.jgit.util.JgitUtilHTTPS;
 import use.jgit.util.JgitUtilZZZ;
 
 public abstract class AbstractJgitRepositoryManagerRemoteZZZ <T> extends AbstractJgitAuthentificatedStarter<T> implements IJgitRepositoryManagerRemoteJGIT, IJgitRepostioryMangerRemoteEnabledZZZ{
@@ -48,7 +38,7 @@ public abstract class AbstractJgitRepositoryManagerRemoteZZZ <T> extends Abstrac
 	public File getFileDirectory() throws ExceptionZZZ{
 		File objReturn = null;
 		main:{
-			
+			objReturn = this.objFileDirectory;
 		}//end main:
 		return objReturn;
 	}
@@ -96,23 +86,47 @@ public abstract class AbstractJgitRepositoryManagerRemoteZZZ <T> extends Abstrac
 			
 			*/
 			
-			//Ansonsten noch eine Prüfung machen
-			boolean bExists = FileEasyZZZ.exists(objFileDirectory);
-			if(!bExists) {
-				boolean bSuccess = FileEasyZZZ.createDirectory(objFileDirectory);
-				if(!bSuccess) {
-					ExceptionZZZ ez = new ExceptionZZZ("unable to create local directory: '" + objFileDirectory.getAbsolutePath() + "'", iERROR_RUNTIME, AbstractJgitRepositoryManagerRemoteZZZ.class, ReflectCodeZZZ.getPositionCurrent());
-					throw ez;
-				}								
-			}else {
-				boolean bDirectory = FileEasyZZZ.isDirectory(objFileDirectory);
-				if(!bDirectory){
-					ExceptionZZZ ez = new ExceptionZZZ("existing file is not a local directory: '" + objFileDirectory.getAbsolutePath() + "'", iERROR_PARAMETER_VALUE, AbstractJgitRepositoryManagerRemoteZZZ.class, ReflectCodeZZZ.getPositionCurrent());
-					throw ez;
-				}
+			
+			EnumSet<IJgitRepostioryMangerRemoteEnabledZZZ.FLAGZLOCAL> flags = EnumSet.of(
+					IJgitRepostioryMangerRemoteEnabledZZZ.FLAGZLOCAL.ENSURE_TARGETDIRECTORY,
+					IJgitRepostioryMangerRemoteEnabledZZZ.FLAGZLOCAL.USE_TARGETDIRECTORY_CREATE
+					);
 
-				//??? muss das Verzeichnis noch leer sein ???
-				//FileEasyZZZ.isDirectoryEmpty(objFileDirectory);				
+			
+			TODOGOON20261229
+			//Aber: Ziel soll sein ausserhalb dieser Stelle die Flagz zu setzen und hier nur auszuwerten
+			//Ergebnis bei ENSURE_TARGETDIRECTORY und USE_TARGETDRIRECTORY_EMPTY = 20
+			//         bei ENSURE_TARGETDIRECTORY und USE_TARGETDRIRECTORY_CREATE = 12
+			int mask = computeFlagMask(flags); 
+			if ((mask & IJgitRepostioryMangerRemoteEnabledZZZ.FLAGZLOCAL.USE_TARGETDIRECTORY_CREATE.getMask()) != 0) {
+
+					//Ansonsten noch eine Prüfung machen
+					boolean bExists = FileEasyZZZ.exists(objFileDirectory);
+					if(!bExists) {
+						boolean bSuccess = FileEasyZZZ.createDirectory(objFileDirectory);
+						if(!bSuccess) {
+							ExceptionZZZ ez = new ExceptionZZZ("unable to create local directory: '" + objFileDirectory.getAbsolutePath() + "'", iERROR_RUNTIME, AbstractJgitRepositoryManagerRemoteZZZ.class, ReflectCodeZZZ.getPositionCurrent());
+							throw ez;
+						}								
+					}else {
+						boolean bDirectory = FileEasyZZZ.isDirectory(objFileDirectory);
+						if(!bDirectory){
+							ExceptionZZZ ez = new ExceptionZZZ("existing file is not a local directory: '" + objFileDirectory.getAbsolutePath() + "'", iERROR_PARAMETER_VALUE, AbstractJgitRepositoryManagerRemoteZZZ.class, ReflectCodeZZZ.getPositionCurrent());
+							throw ez;
+						}
+		
+						//muss das Verzeichnis noch leer sein ???
+						//JA, Jgit setzt intern ein leeres Verzeichnis vorraus
+						//org.eclipse.jgit.api.errors.JGitInternalException: Destination path "temp" already exists and is not an empty directory
+						//at org.eclipse.jgit.api.CloneCommand.init(CloneCommand.java:162)
+						boolean bDirectoryEmpty = FileEasyZZZ.isDirectoryEmpty(objFileDirectory);
+						if(!bDirectoryEmpty){
+							//Ein automatisches Leeren des Verzeichnisses halte ich für gefährlich 
+							ExceptionZZZ ez = new ExceptionZZZ("existing directory is not empty: '" + objFileDirectory.getAbsolutePath() + "'", iERROR_PARAMETER_VALUE, AbstractJgitRepositoryManagerRemoteZZZ.class, ReflectCodeZZZ.getPositionCurrent());
+							throw ez;
+						}
+						
+					}
 			}
 			this.objFileDirectory = objFileDirectory;
 		}//end main:
@@ -311,7 +325,9 @@ public abstract class AbstractJgitRepositoryManagerRemoteZZZ <T> extends Abstrac
 
 			//########################################################
 			//### Das lokale Zielverzeichnis
-			TODOGOON20261228;
+			//wurde schon vorher als Eingagsvariable geholt
+			//String sDirectory = objConfig.readActionCloneToValue();
+			//File objFileDirectory = new File(sDirectory);
 			
 			bReturn = true;
 		}//end main:
@@ -416,6 +432,16 @@ public abstract class AbstractJgitRepositoryManagerRemoteZZZ <T> extends Abstrac
 	public boolean proofFlagLocalSetBefore(IJgitRepostioryMangerRemoteEnabledZZZ.FLAGZLOCAL objEnumFlag) throws ExceptionZZZ {
 		return this.proofFlagSetBefore(objEnumFlag.name());
 	}
+	
+	public static int computeFlagMask(EnumSet<IJgitRepostioryMangerRemoteEnabledZZZ.FLAGZLOCAL> flags) {
+	    int result = 0;
+
+	    for (IJgitRepostioryMangerRemoteEnabledZZZ.FLAGZLOCAL f : flags) {
+	        result |= f.getMask(); // Bit setzen
+	    }
+
+	    return result;
+		}
 
 	
 

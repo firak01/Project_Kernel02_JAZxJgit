@@ -125,10 +125,73 @@ public interface IJgitResolverEnabled {
 	// #############################################################
 	// ### FLAGZ und FLAG - BASIS METHODEN
 	// #############################################################
+	/* Idee: Dn Flags einen Wert zukommen lassen, damit soll man vermeiden können if-Konstrukte mit Bedinungen zu erstellen
+	 * 
+	 * Grundidee: Bitmasken
+		Jedes Flag bekommt genau ein Bit:
+	  public enum FLAGZ {
+	    MERGE_IGNORE_CHECKOUT_CONFLICTS      (1 << 0),
+	    USE_STRATEGY_MERGE_CONFLICT_OURS     (1 << 1),
+	    USE_STRATEGY_MERGE_CONFLICT_THEIRS   (1 << 2),
+	    USE_STRATEGY_MERGE_CONFLICT_NEWEST   (1 << 3),
+	    MERGE_AUTOSOLVE_CHECKOUT_CONFLICTS   (1 << 4);
+	
+	    private final int mask;
+	
+	    private FLAGZ(int mask) {
+	        this.mask = mask;
+	    }
+	
+	    public int getMask() {
+	        return mask;
+	    }
+	}
+	
+	Neue zentrale Methode: Flags → Integer
+	
+	public static int computeFlagMask(EnumSet<FLAGZ> flags) {
+    int result = 0;
+
+    for (FLAGZ f : flags) {
+        result |= f.getMask(); // Bit setzen
+    }
+
+    return result;
+	}
+	
+	//Verwendung im Code (ohne komplizierte ifs miteinander zu verschachteln)
+	Jetzt kannst du überall im Code sehr einfach prüfen:
+	
+	EnumSet<FLAGZ> flags = EnumSet.of(
+    FLAGZ.MERGE_IGNORE_CHECKOUT_CONFLICTS,
+    FLAGZ.USE_STRATEGY_MERGE_CONFLICT_OURS
+	);
+	int mask = computeFlagMask(flags);
+	
+	if ((mask & FLAGZ.MERGE_IGNORE_CHECKOUT_CONFLICTS.getMask()) != 0) {
+    	// ignore conflicts
+	}
+	
+	
+	oder im Einsatz:
+	public static Strategy4MergeConflict resolveStrategy(int mask) {
+	    if ((mask & FLAGZ.USE_STRATEGY_MERGE_CONFLICT_OURS.getMask()) != 0) {
+	        return Strategy4MergeConflict.OURS;
+	    }
+	    if ((mask & FLAGZ.USE_STRATEGY_MERGE_CONFLICT_THEIRS.getMask()) != 0) {
+	        return Strategy4MergeConflict.THEIRS;
+	    }
+	    if ((mask & FLAGZ.USE_STRATEGY_MERGE_CONFLICT_NEWEST.getMask()) != 0) {
+	        return Strategy4MergeConflict.NEWEST;
+	    }
+	    return null; // oder Default
+	}
+	
+	 */
 	public enum FLAGZLOCAL {
 		DUMMYFLAGZLOCAL (1 << 0), 		
 		USE_STRATEGY_MERGE_CONFLICT_OURS    (1 << 2),
-		USE_STRATEGY_MERGE_CONFLICT_THEIRS (1 << 3), 
+		USE_STRATEGY_MERGE_CONFLICT_THEIRS  (1 << 3), 
 		USE_STRATEGY_MERGE_CONFLICT_NEWEST  (1 << 4),
 		; //beim PULL / MERGE wird erst versucht zu Mischen. Konflikte werden danach gemäß Strategie aufgelöst was gewinnt.
 		

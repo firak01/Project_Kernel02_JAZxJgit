@@ -7,7 +7,12 @@ public interface IJgitRepostioryMangerRemoteEnabledZZZ  extends IFlagZEnabledZZZ
 	//Merke: Die Strategie, wie mit Konflikten umgegangen wird, ist in IJgitResolverEnabled	
 	
 	public enum FLAGZLOCAL {
-		DUMMYFLAGZLOCAL (1 << 0);
+		DUMMYFLAGZLOCAL (1 << 0),
+		ENSURE_TARGETDIRECTORY    (1 << 2),
+		USE_TARGETDIRECTORY_CREATE    (1 << 3),
+		USE_TARGETDIRECTORY_EMPTY    (1 << 4), 
+		//USE_STRATEGY_MERGE_CONFLICT_NEWEST  (1 << 5),
+		; //beim PULL / MERGE wird erst versucht zu M
 		
 		private final int mask;
 		
