@@ -42,6 +42,16 @@ public abstract class AbstractJgitStarterLocal<T> extends AbstractJgitAuthentifi
 	protected volatile String sCommentCommit=null; //Der per ArgumentString übergebene Kommentar sollte hier rein.
 	
 	
+	//##############################
+	public AbstractJgitStarterLocal() throws ExceptionZZZ{
+		super();
+	}
+	
+	public AbstractJgitStarterLocal(String[] saFlag) throws ExceptionZZZ{
+		super(saFlag);
+	}
+	
+	
 	//############ GETTER  / SETTER	
 
 	@Override 

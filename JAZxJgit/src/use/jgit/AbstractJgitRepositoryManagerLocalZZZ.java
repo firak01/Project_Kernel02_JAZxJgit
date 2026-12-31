@@ -54,7 +54,15 @@ public abstract class AbstractJgitRepositoryManagerLocalZZZ<T> extends AbstractJ
 	
 	protected boolean bRepositoryBare = false;
 	
-	//##########################################################
+	//##############################
+	public AbstractJgitRepositoryManagerLocalZZZ() throws ExceptionZZZ{
+		super();
+	}
+	
+	public AbstractJgitRepositoryManagerLocalZZZ(String[] saFlag) throws ExceptionZZZ{
+		super(saFlag);
+	}
+	
 	
 	//### aus IJgitLocal
 	//Überschriebene Methode, hier kann die Url ggfs. komplett übergeben worden sein

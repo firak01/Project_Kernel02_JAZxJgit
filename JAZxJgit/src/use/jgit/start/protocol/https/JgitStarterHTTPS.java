@@ -58,11 +58,21 @@ public class JgitStarterHTTPS<T> extends AbstractJgitStarterRemote<T> implements
 		super();			
 	}
 	
+	public JgitStarterHTTPS(String[] saFlag) throws ExceptionZZZ{	
+		super(saFlag);			
+	}
+	
 	public JgitStarterHTTPS(IConfigStarterRemoteJGIT objConfig) throws ExceptionZZZ {
 		super();
 		this.setConfiguration(objConfig);
 	}
+	
+	public JgitStarterHTTPS(IConfigStarterRemoteJGIT objConfig, String[] saFlag) throws ExceptionZZZ {
+		super(saFlag);
+		this.setConfiguration(objConfig);
+	}
 
+	//###########################################################
 	@Override
 	public boolean createGitCustom(InitCommand objInitCommand) throws ExceptionZZZ {		
 		return false;

@@ -1,18 +1,19 @@
 package use.jgit;
 
 import basic.zBasic.ExceptionZZZ;
+import basic.zKernel.flag.IFlagMaskZZZ;
 import basic.zKernel.flag.IFlagZEnabledZZZ;
 
 public interface IJgitRepostioryMangerRemoteEnabledZZZ  extends IFlagZEnabledZZZ{
 	//Merke: Die Strategie, wie mit Konflikten umgegangen wird, ist in IJgitResolverEnabled	
 	
-	public enum FLAGZLOCAL {
+	public enum FLAGZLOCAL implements IFlagMaskZZZ{
 		DUMMYFLAGZLOCAL (1 << 0),
 		ENSURE_TARGETDIRECTORY    (1 << 2),
 		USE_TARGETDIRECTORY_CREATE    (1 << 3),
 		USE_TARGETDIRECTORY_EMPTY    (1 << 4), 
 		//USE_STRATEGY_MERGE_CONFLICT_NEWEST  (1 << 5),
-		; //beim PULL / MERGE wird erst versucht zu M
+		; 
 		
 		private final int mask;
 		
@@ -20,6 +21,7 @@ public interface IJgitRepostioryMangerRemoteEnabledZZZ  extends IFlagZEnabledZZZ
 			this.mask = mask;
 		}
 		
+		@Override
 		public int getMask() {
 			return mask;
 		}

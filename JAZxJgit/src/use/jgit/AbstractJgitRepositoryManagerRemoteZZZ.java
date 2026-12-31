@@ -13,6 +13,8 @@ import basic.zBasic.reflection.code.ReflectCodeZZZ;
 import basic.zBasic.util.abstractArray.ArrayUtilZZZ;
 import basic.zBasic.util.datatype.string.StringZZZ;
 import basic.zBasic.util.file.FileEasyZZZ;
+import basic.zKernel.flag.FlagZHelperZZZ;
+import basic.zWin32.com.wmi.WMIZZZ;
 import use.jgit.config.IConfigRepositoryManagerRemoteJGIT;
 import use.jgit.util.JgitUtilZZZ;
 
@@ -22,6 +24,15 @@ public abstract class AbstractJgitRepositoryManagerRemoteZZZ <T> extends Abstrac
 	protected File objFileDirectory = null;
 	
 //	protected String sRepositoryRemoteUrl = null;
+	
+	//##############################
+	public AbstractJgitRepositoryManagerRemoteZZZ() throws ExceptionZZZ{
+		super();
+	}
+	
+	public AbstractJgitRepositoryManagerRemoteZZZ(String[] saFlag) throws ExceptionZZZ{
+		super(saFlag);
+	}
 	
 	//### aus IJgitRepositoryManagerZZZ
 	@Override
@@ -87,19 +98,19 @@ public abstract class AbstractJgitRepositoryManagerRemoteZZZ <T> extends Abstrac
 			*/
 			
 			
+			
 			EnumSet<IJgitRepostioryMangerRemoteEnabledZZZ.FLAGZLOCAL> flags = EnumSet.of(
 					IJgitRepostioryMangerRemoteEnabledZZZ.FLAGZLOCAL.ENSURE_TARGETDIRECTORY,
 					IJgitRepostioryMangerRemoteEnabledZZZ.FLAGZLOCAL.USE_TARGETDIRECTORY_CREATE
 					);
 
-			
-			TODOGOON20261229
-			//Aber: Ziel soll sein ausserhalb dieser Stelle die Flagz zu setzen und hier nur auszuwerten
 			//Ergebnis bei ENSURE_TARGETDIRECTORY und USE_TARGETDRIRECTORY_EMPTY = 20
 			//         bei ENSURE_TARGETDIRECTORY und USE_TARGETDRIRECTORY_CREATE = 12
-			int mask = computeFlagMask(flags); 
-			if ((mask & IJgitRepostioryMangerRemoteEnabledZZZ.FLAGZLOCAL.USE_TARGETDIRECTORY_CREATE.getMask()) != 0) {
-
+			//int mask = FlagZHelperZZZ.computeFlagZMask(flags); 
+			//int mask = FlagZHelperZZZ.computeFlagZLocalSetBeforeMask(this, flags);
+			//if ((mask & IJgitRepostioryMangerRemoteEnabledZZZ.FLAGZLOCAL.USE_TARGETDIRECTORY_CREATE.getMask()) != 0) {
+			boolean bMask = FlagZHelperZZZ.proofFlagZLocalAnySetBeforeMask(this, flags);
+			if (bMask) {
 					//Ansonsten noch eine Prüfung machen
 					boolean bExists = FileEasyZZZ.exists(objFileDirectory);
 					if(!bExists) {
@@ -114,16 +125,46 @@ public abstract class AbstractJgitRepositoryManagerRemoteZZZ <T> extends Abstrac
 							ExceptionZZZ ez = new ExceptionZZZ("existing file is not a local directory: '" + objFileDirectory.getAbsolutePath() + "'", iERROR_PARAMETER_VALUE, AbstractJgitRepositoryManagerRemoteZZZ.class, ReflectCodeZZZ.getPositionCurrent());
 							throw ez;
 						}
-		
+														
+						
 						//muss das Verzeichnis noch leer sein ???
 						//JA, Jgit setzt intern ein leeres Verzeichnis vorraus
 						//org.eclipse.jgit.api.errors.JGitInternalException: Destination path "temp" already exists and is not an empty directory
 						//at org.eclipse.jgit.api.CloneCommand.init(CloneCommand.java:162)
+						
+						
 						boolean bDirectoryEmpty = FileEasyZZZ.isDirectoryEmpty(objFileDirectory);
 						if(!bDirectoryEmpty){
-							//Ein automatisches Leeren des Verzeichnisses halte ich für gefährlich 
-							ExceptionZZZ ez = new ExceptionZZZ("existing directory is not empty: '" + objFileDirectory.getAbsolutePath() + "'", iERROR_PARAMETER_VALUE, AbstractJgitRepositoryManagerRemoteZZZ.class, ReflectCodeZZZ.getPositionCurrent());
-							throw ez;
+							
+							//Das Flag leeren?
+							//Ein automatisches Leeren des Verzeichnisses halte ich für gefährlich
+							
+							//Aber auch das kann per Flag geregelt werden
+							EnumSet<IJgitRepostioryMangerRemoteEnabledZZZ.FLAGZLOCAL> flags2 = EnumSet.of(
+									IJgitRepostioryMangerRemoteEnabledZZZ.FLAGZLOCAL.ENSURE_TARGETDIRECTORY,
+									IJgitRepostioryMangerRemoteEnabledZZZ.FLAGZLOCAL.USE_TARGETDIRECTORY_EMPTY
+									);
+							
+							boolean bMask2 = FlagZHelperZZZ.proofFlagZLocalAnySetBeforeMask(this, flags2);
+							if (bMask2) {
+								//Merke: In meiner WinXP Umgebung muss zuvor der TGitCache - Prozess beendet werden.
+								//Dauerhafter wäre: https://stackoverflow.com/questions/16773257/how-can-i-stop-and-start-tgitcache-exe-gracefully
+								WMIZZZ objWmi = new WMIZZZ();
+								boolean bRunning = objWmi.isProcessRunning("TGitCache.exe");
+								if(bRunning) {
+									objWmi.killProcessAll("TGitCache.exe");
+								}								
+								
+								//Erst wenn der blockierende Task entfernt ist, kann das bedenkenlos gelöscht werden.
+								boolean bSuccess = FileEasyZZZ.removeDirectoryContent(objFileDirectory);
+								if(!bSuccess) {
+									ExceptionZZZ ez = new ExceptionZZZ("unable to remove directory content: '" + objFileDirectory.getAbsolutePath() + "'", iERROR_PARAMETER_VALUE, AbstractJgitRepositoryManagerRemoteZZZ.class, ReflectCodeZZZ.getPositionCurrent());
+									throw ez;
+								}
+							}else { 
+								ExceptionZZZ ez = new ExceptionZZZ("existing directory is not empty: '" + objFileDirectory.getAbsolutePath() + "'", iERROR_PARAMETER_VALUE, AbstractJgitRepositoryManagerRemoteZZZ.class, ReflectCodeZZZ.getPositionCurrent());
+								throw ez;
+							}
 						}
 						
 					}
@@ -440,8 +481,8 @@ public abstract class AbstractJgitRepositoryManagerRemoteZZZ <T> extends Abstrac
 	        result |= f.getMask(); // Bit setzen
 	    }
 
-	    return result;
-		}
+	return result;
+	}
 
 	
 

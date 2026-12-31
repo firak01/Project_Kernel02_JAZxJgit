@@ -41,6 +41,14 @@ public abstract class AbstractJgitAuthentificated <T> extends AbstractJgitLocal<
 	protected volatile String sRepositoryRemoteAccount=null;
 	protected volatile String sRepositoryBaseRemote=null; //Basis URL	
 	
+	public AbstractJgitAuthentificated() throws ExceptionZZZ{
+		super();
+	}
+	
+	public AbstractJgitAuthentificated(String[] saFlag) throws ExceptionZZZ{
+		super(saFlag);
+	}
+	
 	
 	//############ GETTER  / SETTER
 	

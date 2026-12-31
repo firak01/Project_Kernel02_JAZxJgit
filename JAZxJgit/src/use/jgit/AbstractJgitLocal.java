@@ -56,6 +56,14 @@ public abstract class AbstractJgitLocal<T> extends AbstractObjectWithFlagZZZ<T> 
 //	protected volatile String sCommentCommit=null; //Der per ArgumentString übergebene Kommentar sollte hier rein.
 //	
 	
+	public AbstractJgitLocal() throws ExceptionZZZ {
+		super();
+	}
+	
+	public AbstractJgitLocal(String[] saFlag) throws ExceptionZZZ {
+		super(saFlag);
+	}
+	
 	//############ GETTER  / SETTER	
 	//### aus IJgitStarterLocal		
 	

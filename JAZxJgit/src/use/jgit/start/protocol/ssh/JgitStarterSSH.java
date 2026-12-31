@@ -48,10 +48,26 @@ public class JgitStarterSSH<T> extends AbstractJgitStarterRemote<T> implements I
 	public static final String sPROTOCOL="ssh";
 	
 	//### Konstruktor
-	public JgitStarterSSH() {	
+	public JgitStarterSSH() throws ExceptionZZZ{	
 		super();			
 	}
 	
+	public JgitStarterSSH(String[] saFlag) throws ExceptionZZZ{	
+		super(saFlag);			
+	}
+	
+	
+	public JgitStarterSSH(IConfigStarterRemoteJGIT objConfig) throws ExceptionZZZ {
+		super();
+		this.setConfiguration(objConfig);
+	}
+	
+	public JgitStarterSSH(IConfigStarterRemoteJGIT objConfig, String[] saFlag) throws ExceptionZZZ {
+		super(saFlag);
+		this.setConfiguration(objConfig);
+	}
+	
+	//####################################
 	@Override
 	public boolean createGitCustom(InitCommand objInitCommand) throws ExceptionZZZ {
 		return false;

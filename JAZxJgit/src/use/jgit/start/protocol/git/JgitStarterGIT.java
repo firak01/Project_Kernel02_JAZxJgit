@@ -59,11 +59,22 @@ public class JgitStarterGIT<T> extends AbstractJgitStarterRemote<T> implements I
 		super();			
 	}
 	
+	public JgitStarterGIT(String[] saFlag) throws ExceptionZZZ {	
+		super(saFlag);			
+	}
+	
 	public JgitStarterGIT(IConfigStarterRemoteJGIT objConfig) throws ExceptionZZZ {
 		super();
 		this.setConfiguration(objConfig);
 	}
 	
+	public JgitStarterGIT(IConfigStarterRemoteJGIT objConfig, String[] saFlag) throws ExceptionZZZ {
+		super(saFlag);
+		this.setConfiguration(objConfig);
+	}
+	
+	
+	//########################################
 	@Override
 	public boolean createGit(IConfigLocalJGIT objConfig) throws ExceptionZZZ{
 		boolean bReturn = false;

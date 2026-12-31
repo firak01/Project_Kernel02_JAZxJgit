@@ -48,6 +48,15 @@ import use.jgit.util.JgitUtilZZZ;
 public abstract class AbstractJgitStarterRemote<T> extends AbstractJgitAuthentificatedStarter<T> implements IJgitStarterRemoteJGIT{
 	private static final long serialVersionUID = -1998325674945232389L;
 	
+	//##############################
+	public AbstractJgitStarterRemote() throws ExceptionZZZ{
+		super();
+	}
+	
+	public AbstractJgitStarterRemote(String[] saFlag) throws ExceptionZZZ{
+		super(saFlag);
+	}
+
 	//Das hängt vom jeweiligen Protokol der Klasse ab, HTTPS / GIT und wird dort definiert
 	@Override
 	public abstract String computeRepositoryBaseRemote(String sHost, String sAccount) throws ExceptionZZZ;

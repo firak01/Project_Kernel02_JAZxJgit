@@ -5,10 +5,11 @@ import java.io.File;
 import basic.zBasic.ExceptionZZZ;
 import use.jgit.AbstractJgitRepositoryManagerRemoteZZZ;
 import use.jgit.IJgitRepositoryManagerRemoteJGIT;
-import use.jgit.config.IConfigLocalJGIT;
+import use.jgit.IJgitRepostioryMangerRemoteEnabledZZZ;
 import use.jgit.config.IConfigRepositoryManagerRemoteJGIT;
 
-public class JgitRepositoryManagerRemoteGIT extends AbstractJgitRepositoryManagerRemoteZZZ implements IJgitRepositoryManagerRemoteJGIT{
+//Merke: Wg. FlagLocal auch das ...EnabledInterface hier einbinden, sonst werden die Flags hier nicht gefunden.
+public class JgitRepositoryManagerRemoteGIT extends AbstractJgitRepositoryManagerRemoteZZZ implements IJgitRepositoryManagerRemoteJGIT, IJgitRepostioryMangerRemoteEnabledZZZ{
 	public static final String sPROTOCOL="git";
 	
 	public JgitRepositoryManagerRemoteGIT() throws ExceptionZZZ{
