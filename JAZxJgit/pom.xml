@@ -84,6 +84,12 @@
 	   	<version>4.5.7.201904151645-r</version>
 	</dependency>
 	
-
+	<!-- Source: https://mvnrepository.com/artifact/net.sf.jacob-project/jacob -->
+	<dependency>
+	    <groupId>net.sf.jacob-project</groupId>
+	    <artifactId>jacob</artifactId>
+	    <version>1.14.3</version>
+	    <scope>compile</scope>
+	</dependency>
   </dependencies>
 </project>

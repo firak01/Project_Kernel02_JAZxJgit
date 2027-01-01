@@ -2,14 +2,14 @@ package use.jgit;
 
 import java.io.File;
 import java.util.HashMap;
+import java.util.Map;
 
 import javax.ws.rs.NotSupportedException;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.eclipse.jgit.api.errors.CheckoutConflictException;
+import org.eclipse.jgit.api.Git;
 import org.eclipse.jgit.api.errors.JGitInternalException;
-import org.eclipse.jgit.api.errors.TransportException;
 
 import com.google.gson.Gson;
 
@@ -21,14 +21,8 @@ import basic.zBasic.util.abstractList.HashMapUtilZZZ;
 import basic.zBasic.util.datatype.string.StringZZZ;
 import basic.zKernel.flag.json.FlagContainerZZZ;
 import use.jgit.config.ConfigRepositoryManagerRemoteJGIT;
-import use.jgit.config.ConfigStarterRemoteJGIT;
-import use.jgit.config.IConfigStarterLocalJGIT;
-import use.jgit.config.IWorkspaceProjectJazXJgitZZZ;
 import use.jgit.manage.protocol.git.JgitRepositoryManagerRemoteGIT;
 import use.jgit.manage.protocol.https.JgitRepositoryManagerRemoteHTTPS;
-import use.jgit.start.protocol.git.JgitStarterGIT;
-import use.jgit.start.protocol.https.JgitStarterHTTPS;
-import use.jgit.start.protocol.ssh.JgitStarterSSH;
 
 
 	//Klone ein Repository nach lokal.
@@ -156,6 +150,9 @@ public class JgitManagerRemoteMain implements IConstantZZZ{
   			insteadOf = https://bitbucket.org/
 		 */
 		main:{
+			JgitRepositoryManagerRemoteHTTPS objRepoManagerHTTPS = null; 
+			JgitRepositoryManagerRemoteGIT objRepoManagerGIT = null;
+			JgitRepositoryManagerRemoteGIT objRepoManagerSSH = null;
 			try {	
 				//Umgebungsvariablen an die Methode des konkreten Projekts durchreichen
 				//Sie sind pro Maschine/Eclipse Instanz ggfs. unterschiedlich
@@ -273,13 +270,14 @@ public class JgitManagerRemoteMain implements IConstantZZZ{
 				//mit jeweils unterschiedlichem Remote Repository
 				//PAT nur bei HTTPS notwendig
 				
+				
 				boolean bReturn = false;				
 				switch(sConnectionType) {
 				case"git":								
 					
 					//##############################################################
 					//Starte die passende Klasse mit der passenden Methode
-					JgitRepositoryManagerRemoteGIT objRepoManagerGIT = new JgitRepositoryManagerRemoteGIT();
+					objRepoManagerGIT = new JgitRepositoryManagerRemoteGIT();
 					//objStarterGIT.setProjectStartingName(IWorkspaceProjectJazXJgitZZZ.sECLIPSE_PROJECT_NAME);
 					
 					//Ggfs. uebergebene Flags setzen
@@ -336,7 +334,7 @@ public class JgitManagerRemoteMain implements IConstantZZZ{
 											
 					//##############################################################
 					//Starte die passende Klasse mit der passenden Methode, GIT = SSH
-					JgitRepositoryManagerRemoteGIT objRepoManagerSSH = new JgitRepositoryManagerRemoteGIT();
+					objRepoManagerSSH = new JgitRepositoryManagerRemoteGIT();
 					//objStarterSSH.setProjectStartingName(IWorkspaceProjectJazXJgitZZZ.sECLIPSE_PROJECT_NAME);
 					
 					//Ggfs. uebergebene Flags setzen
@@ -393,7 +391,7 @@ public class JgitManagerRemoteMain implements IConstantZZZ{
 					
 					//##############################################################
 					//Starte die passende Klasse mit der passenden Methode
-					JgitRepositoryManagerRemoteHTTPS objRepoManagerHTTPS = new JgitRepositoryManagerRemoteHTTPS();
+					objRepoManagerHTTPS = new JgitRepositoryManagerRemoteHTTPS();
 					//objStarterHTTPS.setProjectStartingName(IWorkspaceProjectJazXJgitZZZ.sECLIPSE_PROJECT_NAME);
 					
 					//Ggfs. uebergebene Flags setzen
@@ -451,9 +449,6 @@ public class JgitManagerRemoteMain implements IConstantZZZ{
 					ExceptionZZZ ez = new ExceptionZZZ("Nicht behandelter Verbindungstyp '" + sConnectionType + "'", iERROR_PARAMETER_VALUE, JgitStarterMain.class, ReflectCodeZZZ.getMethodCurrentName());
 					throw ez;
 				}
-				
-				
-				
 			} catch (IllegalStateException e) {
 				e.printStackTrace();		
 			} catch (ExceptionZZZ e) {
@@ -462,7 +457,39 @@ public class JgitManagerRemoteMain implements IConstantZZZ{
 				e.printStackTrace();
 			} catch (NotSupportedException e) {
 				e.printStackTrace();
-			} 
+			} finally {
+				Git objGit = null;
+				if(objRepoManagerGIT!=null) {
+					try {
+						objGit = objRepoManagerGIT.getGitObject();
+					} catch (ExceptionZZZ e) {
+						e.printStackTrace();
+					}
+					if(objGit!=null) {
+						objGit.close();
+					}
+				}
+				if(objRepoManagerSSH!=null) {
+					try {
+						objGit = objRepoManagerSSH.getGitObject();
+					} catch (ExceptionZZZ e) {
+						e.printStackTrace();
+					}
+					if(objGit!=null) {
+						objGit.close();
+					}
+				}
+				if(objRepoManagerHTTPS!=null) {
+					try {
+						objGit = objRepoManagerHTTPS.getGitObject();
+					} catch (ExceptionZZZ e) {
+						e.printStackTrace();
+					}
+					if(objGit!=null) {
+						objGit.close();
+					}
+				}
+			}
 		}//end main:
 	}		
 }
