@@ -59,46 +59,7 @@ public abstract class AbstractJgitRepositoryManagerRemoteZZZ <T> extends Abstrac
 				this.objFileDirectory=null;
 				break main;
 			}
-			
-			/* Alternativ ggfs. mit dem WorkspaceZZZ-Objekt arbeiten 
-			String sRepositoryLocalBase = objConfig.readRepositoryLocalBaseDirectory();
-			if(StringZZZ.isEmpty(sRepositoryLocalBase)){
-				ExceptionZZZ ez = new ExceptionZZZ("Pfad zum lokalen Basis Repository", iERROR_PARAMETER_MISSING, JgitStarterSSH.class, ReflectCodeZZZ.getMethodCurrentName());
-				throw ez;
-			}
-			this.setRepositoryLocalBase(sRepositoryLocalBase);
-			
-			
-			String sRepositoryProjectName = objConfig.readRepositoryProjectName();
-			if(StringZZZ.isEmpty(sRepositoryProjectName) & !bRemoteAliasAvailable){
-				ExceptionZZZ ez = new ExceptionZZZ("Projektname der Repositories", iERROR_PARAMETER_MISSING, AbstractJgitLocal.class, ReflectCodeZZZ.getMethodCurrentName());
-				throw ez;
-			}
-			this.setRepositoryProjectName(sRepositoryProjectName);
-			
-			String sDirectoryRepositoryTotalLocal = FileEasyZZZ.joinFilePathName(sRepositoryLocalBase, sRepositoryProjectName);
-			File objDirectoryRepositoryLocalTotal = new File(sDirectoryRepositoryTotalLocal);
-			if(!objDirectoryRepositoryLocalTotal.exists()){
-				ExceptionZZZ ez = new ExceptionZZZ("Verzeichnis des Repositories existiert nicht '" + sDirectoryRepositoryTotalLocal + "'", iERROR_PARAMETER_VALUE, AbstractJgitLocal.class, ReflectCodeZZZ.getMethodCurrentName());
-				throw ez;
-			}
-			this.setRepositoryTotalLocal(sDirectoryRepositoryTotalLocal);
-			
-			
-			//Der Vollständigkeit halber: Eclipse Projektname
-			String sProjectNameLocal = objConfig.readProjectName();
-						
-			if(StringZZZ.isEmpty(sProjectNameLocal)){
-				ExceptionZZZ ez = new ExceptionZZZ("Projektname des Eclipse Projekts", iERROR_PARAMETER_MISSING, JgitStarterSSH.class, ReflectCodeZZZ.getMethodCurrentName());
-				throw ez;
-			}
-			this.setProjectName(sProjectNameLocal);
-			
-			
-			*/
-			
-			
-			
+
 			EnumSet<IJgitRepostioryMangerRemoteEnabledZZZ.FLAGZLOCAL> flags = EnumSet.of(
 					IJgitRepostioryMangerRemoteEnabledZZZ.FLAGZLOCAL.ENSURE_TARGETDIRECTORY,
 					IJgitRepostioryMangerRemoteEnabledZZZ.FLAGZLOCAL.USE_TARGETDIRECTORY_CREATE
