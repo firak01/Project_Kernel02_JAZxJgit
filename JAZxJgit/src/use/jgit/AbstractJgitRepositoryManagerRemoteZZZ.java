@@ -110,11 +110,16 @@ public abstract class AbstractJgitRepositoryManagerRemoteZZZ <T> extends Abstrac
 							if (bMask2) {
 								//Merke: In meiner WinXP Umgebung muss zuvor der TGitCache - Prozess beendet werden.
 								//Dauerhafter wäre: https://stackoverflow.com/questions/16773257/how-can-i-stop-and-start-tgitcache-exe-gracefully
-								WMIZZZ objWmi = new WMIZZZ();
-								boolean bRunning = objWmi.isProcessRunning("TGitCache.exe");
-								if(bRunning) {
-									objWmi.killProcessAll("TGitCache.exe");
-								}								
+								
+								//hier try-with-resources verwenden, damit sichergestellt, dass close() auch dann aufgerufen wird, wenn während der WMI-Abfrage eine Exception auftritt.
+								try(WMIZZZ objWmi = new WMIZZZ()){
+									boolean bRunning = objWmi.isProcessRunning("TGitCache.exe");
+									if(bRunning) {
+										objWmi.killProcessAll("TGitCache.exe");
+									}	
+									objWmi.close();
+								}
+								
 								
 								//Erst wenn der blockierende Task entfernt ist, kann das bedenkenlos gelöscht werden.
 								boolean bSuccess = FileEasyZZZ.removeDirectoryContent(objFileDirectory);
