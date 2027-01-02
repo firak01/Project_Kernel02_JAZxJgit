@@ -25,10 +25,14 @@ public class TestHelper implements IConstantZZZ, ITestHelperConstant {
 			
 			//Merke: In meiner WinXP Umgebung muss zuvor der TGitCache - Prozess beendet werden.
 			//Dauerhafter wäre: https://stackoverflow.com/questions/16773257/how-can-i-stop-and-start-tgitcache-exe-gracefully
-			WMIZZZ objWmi = new WMIZZZ();
-			bRunning = objWmi.isProcessRunning("TGitCache.exe");
-			if(bRunning) {
-				objWmi.killProcessAll("TGitCache.exe");
+			
+			//hier try-with-resources verwenden, damit sichergestellt, dass close() auch dann aufgerufen wird, wenn während der WMI-Abfrage eine Exception auftritt.
+			try(WMIZZZ objWmi = new WMIZZZ()){
+				bRunning = objWmi.isProcessRunning("TGitCache.exe");
+				if(bRunning) {
+					objWmi.killProcessAll("TGitCache.exe");
+				}
+				objWmi.close();
 			}
 			
 			//Lösche ggfs. in einem vorherigen Test erstellte Lokale Repositories.
@@ -49,9 +53,15 @@ public class TestHelper implements IConstantZZZ, ITestHelperConstant {
 			//#########################################################################
 
 			//Merke: In meiner WinXP Umgebung muss zuvor der TGitCache - Prozess beendet werden.
-			bRunning = objWmi.isProcessRunning("TGitCache.exe");
-			if(bRunning) {
-				objWmi.killProcessAll("TGitCache.exe");
+			//Dauerhafter wäre: https://stackoverflow.com/questions/16773257/how-can-i-stop-and-start-tgitcache-exe-gracefully
+			
+			//hier try-with-resources verwenden, damit sichergestellt, dass close() auch dann aufgerufen wird, wenn während der WMI-Abfrage eine Exception auftritt.
+			try(WMIZZZ objWmi = new WMIZZZ()){
+				bRunning = objWmi.isProcessRunning("TGitCache.exe");
+				if(bRunning) {
+					objWmi.killProcessAll("TGitCache.exe");
+				}
+				objWmi.close();
 			}
 			
 			//Lösche ggfs. in einem vorherigen Test erstellte Lokale Repositories.
@@ -72,9 +82,15 @@ public class TestHelper implements IConstantZZZ, ITestHelperConstant {
 			//#########################################################################
 
 			//Merke: In meiner WinXP Umgebung muss zuvor der TGitCache - Prozess beendet werden.
-			bRunning = objWmi.isProcessRunning("TGitCache.exe");
-			if(bRunning) {
-				objWmi.killProcessAll("TGitCache.exe");
+			//Dauerhafter wäre: https://stackoverflow.com/questions/16773257/how-can-i-stop-and-start-tgitcache-exe-gracefully
+			
+			//hier try-with-resources verwenden, damit sichergestellt, dass close() auch dann aufgerufen wird, wenn während der WMI-Abfrage eine Exception auftritt.
+			try(WMIZZZ objWmi = new WMIZZZ()){
+				bRunning = objWmi.isProcessRunning("TGitCache.exe");
+				if(bRunning) {
+					objWmi.killProcessAll("TGitCache.exe");
+				}
+				objWmi.close();
 			}
 			
 			//Lösche ggfs. in einem vorherigen Test erstellte Lokale Repositories.
